@@ -1052,6 +1052,9 @@ a.batch{display:inline-block;padding:3px 12px;border-radius:999px;background:rad
 .wk-chev{flex:none;margin-left:10px;font-weight:800;font-size:13px;opacity:.85}
 .wk-open{width:var(--uw,auto);margin-left:auto;margin-right:auto}
 @media print{.strain-body[hidden]{display:block!important}:root{--uw:100%!important}}
+.colorband,.wcsec,.wk-open{width:min(var(--uw,100%),100%)}
+.titlepage .sub{white-space:normal;max-width:100%}
+@media screen{html.fit-clip *{max-width:100%!important}}
 </style>
 </div>
 <script>
@@ -1314,17 +1317,17 @@ document.addEventListener('DOMContentLoaded',function(){
     a.innerHTML='<b>Batch</b> <b>#'+parts[0]+'</b>'+(parts.length>1?' \u00B7 '+parts.slice(1).join(' \u00B7 '):'');
   });
 });
-/* ---- uniform width: the widest title band sets --uw for every body container ---- */
+/* ---- uniform width: the widest title band sets --uw for every body container; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) ---- */
 (function(){
-  function measure(){
-    var wrap=document.querySelector('.wrap');
-    if(!wrap)return;
-    var cs=getComputedStyle(wrap);document.documentElement.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');
-  }
-  function go(){requestAnimationFrame(measure);}
+  var de=document.documentElement;
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
+  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
+  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'));if(isNaN(cur))cur=de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
+  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(measure,30);});
-  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(measure,180);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
 })();
 </script>
 <style id="wc-rev-202611">
@@ -2070,7 +2073,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 <style id="wc-responsive-print-standard">
 /* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
-html,body{overflow-x:clip}
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
 img,svg{max-width:100%}
 .panel .pbody{flex-wrap:wrap}
 .panel .pleft,.panel .pright{min-width:0}
