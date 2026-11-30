@@ -554,7 +554,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
   number is invented for it. <b>Sleep</b> (the black slice) is a first-class effect here: it has its own lane
   on the spectrum map below, and a strain's Sleep value is derived from its Calm and Analgesia scores —
   Sleep = (Calm + Analgesia) ÷ 2, rounded — the same derived value in the profiles, on the map, and on
-  the Kratom Picker's score bars. <b>Spectrum map:</b> every dot jumps to its strain's card and opens it;
+  the SpecBuddy's score bars. <b>Spectrum map:</b> every dot jumps to its strain's card and opens it;
   click the card itself to glide back to the map. One strain, Elite Red, carries no ratings, so it has
   no chart and no dots — nothing is invented for it.
 </div>
@@ -569,7 +569,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
 </div>
 
 <div class="wcqp gx" id="wkQuickPick">
-  <button type="button" class="wc-logbtn" id="wcLogBtn" title="See your Kratom Picker log">📓 Log</button>
+  <button type="button" class="wc-logbtn" id="wcLogBtn" title="See your SpecBuddy log">📓 Log</button>
   <h2>🌿 SpecBuddy</h2>
         <p class="sub">Tap How You Feel — Get the Pick · WestKoast Strains Only</p>
   
@@ -1513,7 +1513,7 @@ var COLORS = (function(){var fb={energy:'#FF6700',mood:'#0090FF',focus:'#FFE500'
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') modal.style.display='none'; });
 })();
 </script>
-<div id="logModal" class="wc-logmodal" hidden><div class="wc-logbox"><div class="wc-logbar"><span>📓 Your Kratom Picker Log</span><button class="iconbtn" type="button" id="logClose" aria-label="Close log"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></div><div class="wc-loglist" id="logList"></div><div class="wc-logfoot"><button type="button" class="wc-tbtn" id="logClear">Clear all</button><button type="button" class="wc-tbtn" id="logDone">Close</button></div></div></div>
+<div id="logModal" class="wc-logmodal" hidden><div class="wc-logbox"><div class="wc-logbar"><span>📓 Your SpecBuddy Log</span><button class="iconbtn" type="button" id="logClose" aria-label="Close log"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></div><div class="wc-loglist" id="logList"></div><div class="wc-logfoot"><button type="button" class="wc-tbtn" id="logClear">Clear all</button><button type="button" class="wc-tbtn" id="logDone">Close</button></div></div></div>
 
 <script>
 /* ---- theme: light is ALWAYS the default; dark lasts only for this visit, never persisted ---- */
@@ -1662,7 +1662,7 @@ function render(){var H=hist();var el=document.getElementById('logList');if(!el)
  Array.prototype.forEach.call(el.querySelectorAll('.wc-logdel'),function(b){b.addEventListener('click',function(){var h=hist();h.splice(parseInt(b.getAttribute('data-i'),10),1);save(h);render();});});}
 function open(){var m=document.getElementById('logModal');if(!m)return;render();m.hidden=false;}
 function close(){var m=document.getElementById('logModal');if(m)m.hidden=true;}
-document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('wcLogBtn');if(b)b.addEventListener('click',open);var c=document.getElementById('logClose');if(c)c.addEventListener('click',close);var dn=document.getElementById('logDone');if(dn)dn.addEventListener('click',close);var cl=document.getElementById('logClear');if(cl)cl.addEventListener('click',function(){if(window.confirm('Clear your whole Kratom Picker log on this device?')){save([]);render();}});var m=document.getElementById('logModal');if(m)m.addEventListener('click',function(e){if(e.target===m)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('wcLogBtn');if(b)b.addEventListener('click',open);var c=document.getElementById('logClose');if(c)c.addEventListener('click',close);var dn=document.getElementById('logDone');if(dn)dn.addEventListener('click',close);var cl=document.getElementById('logClear');if(cl)cl.addEventListener('click',function(){if(window.confirm('Clear your whole SpecBuddy log on this device?')){save([]);render();}});var m=document.getElementById('logModal');if(m)m.addEventListener('click',function(e){if(e.target===m)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});});
 })();
 </script>
 <script>
