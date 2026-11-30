@@ -1598,17 +1598,17 @@ document.addEventListener('DOMContentLoaded',function(){
     var hb=head.querySelector('.wk-headbtn');if(hb)hb.addEventListener('click',function(e){e.stopPropagation();body.hidden=!body.hidden;});
   });
 });
-/* ---- uniform width: the widest title band sets --uw for every body container ---- */
+/* ---- uniform width: the widest title band sets --uw for every body container; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) ---- */
 (function(){
-  function measure(){
-    var wrap=document.querySelector('.wrap');
-    if(!wrap)return;
-    var cs=getComputedStyle(wrap);document.documentElement.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');
-  }
-  function go(){requestAnimationFrame(measure);}
+  var de=document.documentElement;
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
+  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
+  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'));if(isNaN(cur))cur=de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
+  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(measure,30);});
-  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(measure,180);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
 })();
 </script>
 <script>
@@ -1937,32 +1937,13 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
 <style id="autofit-std">
 /* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
 :root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
-html,body{overflow-x:clip}
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
 img,svg{max-width:100%}
 .colorband{width:var(--uw,fit-content);margin-left:auto;margin-right:auto}
 .wcsec{width:var(--uw,auto);margin-left:auto;margin-right:auto}
 .index,.wcqp{width:var(--uw);max-width:100%}
-</style>
-<style id="wk-responsive-print-standard">
-/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
-html,body{overflow-x:clip}
-img,svg{max-width:100%}
-.panel .pbody{flex-wrap:wrap}
-.panel .pleft,.panel .pright{min-width:0}
-@media (max-width:640px){
-  .panels{grid-template-columns:1fr}
-  .panel .pbody{gap:10px;padding:12px;justify-content:center}
-  .panel .pleft,.panel .pright{font-size:12px}
-  .panel .pie{width:96px;height:96px}
-  .peffects{white-space:normal}
-  .wcsec{overflow-x:auto}
-  table{font-size:12px}
-  th,td{padding:5px 6px}
-}
-@media print{
-  .panels{grid-template-columns:1fr 1fr}
-  .panel .pbody{padding:10px;gap:10px}
-}
+.colorband,.wcsec,.wk-lead,.index,.legend,.panels,.wcqp,.wk-open{width:min(var(--uw,100%),100%)}
+@media screen{html.fit-clip *{max-width:100%!important}}
 </style>
 
 <script>
@@ -2105,5 +2086,26 @@ var LAW1={
 .iconbtn img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
 </style>
 <script type="application/json" id="a6-strain-data">{"guide": "westkoast-botanicals-guide.html", "strains": [{"id": "strain-red-fuzzy-blanket", "name": "Red Fuzzy Blanket", "vein": "red", "effects": [["sleep", 24], ["analgesia", 23], ["calm", 23], ["mood", 23], ["energy", 7]], "caption": "warm, heavy comfort red for the end of the day"}, {"id": "strain-red-bent", "name": "Red Bent", "vein": "red", "effects": [["calm", 24], ["mood", 23], ["sleep", 22], ["analgesia", 20], ["energy", 11]], "caption": "heavy-ferment red — half of the Pain Blend formula"}, {"id": "strain-red-magic", "name": "Red Magic", "vein": "red", "effects": [["calm", 23], ["mood", 23], ["sleep", 22], ["analgesia", 19], ["energy", 13]], "caption": "unfermented red — base leaf of Red Fuzzy Blanket"}, {"id": "strain-chocolate", "name": "Chocolate 🍫", "vein": "red", "effects": [["calm", 24], ["mood", 22], ["sleep", 22], ["analgesia", 21], ["energy", 11]], "caption": "Red Java-line house red, replaces Nano Red Java"}, {"id": "strain-elite-red", "name": "Elite Red"}, {"id": "strain-green-bali", "name": "Green Bali", "vein": "green", "effects": [["mood", 28], ["energy", 24], ["calm", 21], ["sleep", 18], ["analgesia", 9]], "caption": "classic balanced green: uplifted mood, clean energy"}, {"id": "strain-green-lightning", "name": "Green Lightning", "vein": "green", "effects": [["mood", 30], ["energy", 28], ["calm", 21], ["sleep", 13], ["analgesia", 8]], "caption": "uplifting mid, mood, focus — no jitters"}, {"id": "strain-mean-green", "name": "Mean Green", "vein": "green", "effects": [["mood", 28], ["energy", 23], ["calm", 22], ["sleep", 18], ["analgesia", 9]], "caption": "moderate energy, substantial analgesia — a workhorse"}, {"id": "strain-nano-green-devil", "name": "Nano Green Devil", "vein": "green", "effects": [["mood", 31], ["energy", 27], ["calm", 21], ["sleep", 13], ["analgesia", 8]], "caption": "zero anxiety, clean energy and mood boost"}, {"id": "strain-nano-green-vietnam", "name": "Nano Green Vietnam", "vein": "green", "effects": [["mood", 31], ["energy", 29], ["calm", 20], ["sleep", 13], ["analgesia", 7]], "caption": "fast-onset green — hits hard, very cerebral"}, {"id": "strain-nano-green-monster", "name": "Nano Green Monster", "vein": "green", "effects": [["mood", 30], ["energy", 27], ["calm", 22], ["sleep", 13], ["analgesia", 8]], "caption": "mid/fast mood green — nano grind"}, {"id": "strain-nano-green-maeng-da", "name": "Nano Green Maeng Da", "vein": "green", "effects": [["mood", 31], ["energy", 28], ["calm", 21], ["sleep", 13], ["analgesia", 7]], "caption": "potent, driven, clean — freshest in the game"}, {"id": "strain-white-hulk", "name": "White Hulk", "vein": "white", "effects": [["mood", 32], ["energy", 31], ["calm", 16], ["sleep", 14], ["analgesia", 7]], "caption": "get up and go without the jittery feeling"}, {"id": "strain-white-lemon", "name": "White Lemon", "vein": "white", "effects": [["mood", 31], ["energy", 30], ["calm", 18], ["sleep", 14], ["analgesia", 7]], "caption": "good energy without the jitters — uplifts mood"}, {"id": "strain-white-ultra", "name": "White Ultra", "vein": "white", "effects": [["energy", 33], ["mood", 30], ["calm", 16], ["sleep", 14], ["analgesia", 7]], "caption": "fast white — calm mood, short peak"}, {"id": "strain-black-md", "name": "Black MD", "vein": "gold", "effects": [["calm", 25], ["mood", 24], ["sleep", 21], ["analgesia", 19], ["energy", 11]], "caption": "coffee-ground-soaked leaf — most distinctive prep"}, {"id": "strain-yellow-boyan", "name": "Yellow Boyan", "vein": "gold", "effects": [["calm", 25], ["mood", 24], ["sleep", 22], ["analgesia", 16], ["energy", 13]], "caption": "slow, relaxing cozy — great mixed with reds"}, {"id": "strain-pain-blend-original", "name": "Pain Blend Original!", "vein": "blend", "effects": [["calm", 24], ["sleep", 24], ["mood", 22], ["analgesia", 21], ["energy", 9]], "caption": "red bent + yellow boyan — the pain blend"}, {"id": "strain-energy-mood", "name": "Energy Mood", "vein": "blend", "effects": [["mood", 30], ["energy", 29], ["calm", 20], ["sleep", 14], ["analgesia", 7]], "caption": "white and green blend"}, {"id": "strain-hug-the-kids", "name": "Hug The Kids", "vein": "blend", "effects": [["mood", 27], ["calm", 25], ["sleep", 17], ["energy", 16], ["analgesia", 15]], "caption": "warm prosocial blend — no written reports yet"}]}</script>
+<style id="wk-responsive-print-standard">
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
+img,svg{max-width:100%}
+.panel .pbody{flex-wrap:wrap}
+.panel .pleft,.panel .pright{min-width:0}
+@media (max-width:640px){
+  .panels{grid-template-columns:1fr}
+  .panel .pbody{gap:10px;padding:12px;justify-content:center}
+  .panel .pleft,.panel .pright{font-size:12px}
+  .panel .pie{width:96px;height:96px}
+  .peffects{white-space:normal}
+  .wcsec{overflow-x:auto}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
+@media print{
+  .panels{grid-template-columns:1fr 1fr}
+  .panel .pbody{padding:10px;gap:10px}
+}
+</style>
 </body>
 </html>
