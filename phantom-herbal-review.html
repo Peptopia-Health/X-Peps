@@ -607,8 +607,8 @@ html.dark .phan-order h3{color:#C9A6EC}
   </ol>
   <h3>Community Record</h3>
   <ol>
-    <li><b>r/TrueKratomReviews — “Phantom Kratom”</b> (u/TMVtaketheveil888, Oct 2025; product notes by u/slipperyspeciosa, Nov 2025): customer-service complaint; vendor named as “Kyle”; shilling accusation. No stable thread URL could be located during link vetting on 2026-11-02, so the name is printed unlinked.</li>
-    <li><b>r/kratomreview100 — “Anyone get a Phantom Herbal free sample?”</b> (u/AsscrackSoapSuds, Oct 2026): fulfillment complaints; White Maeng Da “garbage” report; Enhanced line praise. No stable thread URL could be located during link vetting on 2026-11-02, so the name is printed unlinked.</li>
+    <li><b>r/TrueKratomReviews — “Phantom Kratom”</b> (a Reddit member, Oct 2025; product notes by a Reddit member, Nov 2025): customer-service complaint; vendor named as “Kyle”; shilling accusation. No stable thread URL could be located during link vetting on 2026-11-02, so the name is printed unlinked.</li>
+    <li><b>r/kratomreview100 — “Anyone get a Phantom Herbal free sample?”</b> (a Reddit member, Oct 2026): fulfillment complaints; White Maeng Da “garbage” report; Enhanced line praise. No stable thread URL could be located during link vetting on 2026-11-02, so the name is printed unlinked.</li>
     <li><b>r/TrueKratomReviews — Phantom Pink Lips review</b> (u/JJ-1027, ~Aug 2026): red + white combination; balanced and uplifting; extract price note. No stable thread URL could be located during link vetting on 2026-11-02, so the name is printed unlinked.</li>
     <li><b>Discord — Phantom Vein Sleepy Phantom (red vein) review</b>: pain relief, mood, no sedation; grind and bitterness notes. No public URL exists for this review; the name is printed unlinked.</li>
     <li><b>r/NYStateOfMind — “New York takes action against dangerous herbal supplement kratom”</b> (Dec 2025): no Phantom Herbal mention; New York regulation news only, recorded for completeness. Printed unlinked.</li>
@@ -639,16 +639,16 @@ html.dark .phan-order h3{color:#C9A6EC}
 
 /* ==== Oct 31 review pass: uniform width + open-by-default model (David) ==== */
 :root{--uw:100%}
-.colorband{width:var(--uw,fit-content);margin-left:auto;margin-right:auto}
+.colorband{width:min(var(--uw,100%),100%);margin-left:auto;margin-right:auto}
 .colorband.open{box-shadow:0 0 0 3px rgba(234,88,12,.55)}
-.wcsec{width:var(--uw,auto);margin-left:auto;margin-right:auto}
+.wcsec{width:min(var(--uw,100%),100%);margin-left:auto;margin-right:auto}
 .strain{width:100%}
-.index,.wcqp{width:var(--uw);max-width:100%}
+.index,.wcqp{width:min(var(--uw,100%),100%);max-width:100%}
 a.batch{display:inline-block;padding:3px 12px;border-radius:999px;background:radial-gradient(circle at 32% 28%,#ffffff,#e6f2ea 55%,#bcd8c4);border:1.5px solid #08672B;color:#08672B;font-weight:800;font-size:12.5px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #08672B;cursor:pointer}
 .strain-head{cursor:pointer}
 .strain-body[hidden]{display:none}
 .wk-chev{flex:none;margin-left:10px;font-weight:800;font-size:13px;opacity:.85}
-.wk-open{width:var(--uw,auto);margin-left:auto;margin-right:auto}
+.wk-open{width:min(var(--uw,100%),100%);margin-left:auto;margin-right:auto}
 @media print{.strain-body[hidden]{display:block!important}:root{--uw:100%!important}}
 </style>
 </div>
@@ -1671,6 +1671,19 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
 .iconbtn{background:transparent;border:0;padding:0;cursor:pointer;line-height:0;border-radius:50%}
 .iconbtn img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
 </style>
+<style id="autofit-std">
+/* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
+img,svg{max-width:100%}
+</style>
+<style>
+@media screen{html.fit-clip *{max-width:100%!important}}
+</style>
+<style id="ax15-light">
+.titlepage .sub{white-space:normal!important;max-width:100%!important}
+.tblwrap{overflow-x:auto;max-width:100%}
+</style>
 <style id="wc-responsive-print-standard">
 /* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
 html,body{overflow-x:clip}
@@ -1710,5 +1723,19 @@ img,svg{max-width:100%}
 .wc-noscore-blurb{margin:0 0 10px;padding:9px 12px;background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;font-size:.94em}
 </style>
 <script type="application/json" id="a6-strain-data">{"guide": "phantom-herbal-strain-guide.html", "strains": [{"id": "strain-red-borneo", "name": "Red Borneo"}, {"id": "strain-red-indo", "name": "Red Indo"}, {"id": "strain-red-maeng-da", "name": "Red Maeng Da"}, {"id": "strain-red-sumatra", "name": "Red Sumatra"}, {"id": "strain-red-bentuangie", "name": "Red Bentuangie"}, {"id": "strain-super-red", "name": "Super Red"}, {"id": "strain-green-borneo", "name": "Green Borneo"}, {"id": "strain-green-maeng-da", "name": "Green Maeng Da"}, {"id": "strain-green-malay", "name": "Green Malay"}, {"id": "strain-green-vietnam", "name": "Green Vietnam"}, {"id": "strain-super-green", "name": "Super Green"}, {"id": "strain-white-bali", "name": "White Bali"}, {"id": "strain-white-maeng-da", "name": "White Maeng Da"}, {"id": "strain-white-malay", "name": "White Malay"}, {"id": "strain-white-sumatra", "name": "White Sumatra"}, {"id": "strain-super-white", "name": "Super White"}, {"id": "strain-sunrise-blend", "name": "Sunrise Blend", "vein": "green", "effects": [["energy", 21], ["mood", 29], ["focus", 29], ["calm", 14], ["relief", 7]], "caption": "The positioned blend — focus and mood, per the vendor’s only descriptive copy."}, {"id": "strain-sleepy-phantom", "name": "Sleepy Phantom", "vein": "red", "effects": [["energy", 7], ["mood", 20], ["focus", 13], ["calm", 33], ["relief", 27]], "caption": "The reviewed blend — calm and pain relief with a clear head, per the Discord review."}, {"id": "strain-happy-phantom", "name": "Happy Phantom", "vein": "green", "effects": [["energy", 21], ["mood", 29], ["focus", 21], ["calm", 21], ["relief", 8]], "caption": "The name-only blend — mood by name, with no published basis behind it."}, {"id": "strain-phantom-yellow-haze", "name": "Phantom Yellow Haze", "vein": "yellow", "effects": [["energy", 15], ["mood", 23], ["focus", 15], ["calm", 31], ["relief", 16]], "caption": "The yellow-named blend — a blend, not a yellow-vein strain."}, {"id": "strain-phantom-pink-lips", "name": "Phantom Pink Lips", "vein": "red", "effects": [["energy", 19], ["mood", 25], ["focus", 19], ["calm", 25], ["relief", 12]], "caption": "The balanced blend — red + white, relaxed and motivated, per its one reviewer."}, {"id": "strain-phantom-food", "name": "Phantom Food"}, {"id": "strain-free-red-sample", "name": "Free Red Sample", "vein": "red", "effects": [["energy", 8], ["mood", 17], ["focus", 8], ["calm", 33], ["relief", 34]], "caption": "The identified sample — a red, 10g, label-claimed 1.5–1.7% mitragynine."}, {"id": "strain-kratom-extract-60", "name": "Kratom Extract (60%)"}, {"id": "strain-mit-tablets-120mg", "name": "MIT Tablets — 120mg"}, {"id": "strain-phantom-blood-shot", "name": "Phantom Blood Shot"}, {"id": "strain-phantom-chill-shot", "name": "Phantom Chill Shot — Piña Colada"}, {"id": "strain-phantom-wraith-shot", "name": "Phantom Wraith Shot"}, {"id": "strain-kratom-capsules", "name": "Kratom Capsules"}, {"id": "strain-split-kilo-2-way", "name": "Split Your Kilo — 2 Way"}, {"id": "strain-split-kilo-4-way", "name": "Split Your Kilo — 4 Way"}]}</script>
+<script>
+/* AUTO-FIT: unified width — --uw set from the .wrap CONTENT box; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) */
+(function(){
+  var de=document.documentElement;
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
+  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
+  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'))||de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
+  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
+})();
+</script>
 </body>
 </html>
