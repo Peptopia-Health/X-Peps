@@ -267,14 +267,15 @@
 .chip-solid{background:var(--vc);color:#fff}
 .card-foot{margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .card-foot .btn{width:auto;flex:1;background:linear-gradient(135deg,var(--vcd),var(--vc))}
-.vendor-btn{flex:none;width:60px;height:60px;border-radius:50%;cursor:pointer;position:relative;
- border:2.5px solid var(--vcd);
- background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%),linear-gradient(145deg,var(--vc),var(--vcd));
- box-shadow:0 6px 14px rgba(15,23,42,.28),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -5px 8px rgba(0,0,0,.28);
- display:flex;align-items:center;justify-content:center;transition:transform .12s ease,box-shadow .12s ease,filter .2s ease}
-.vendor-btn svg{width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.vendor-btn{flex:none;width:41.75px;height:41.75px;border-radius:50%;cursor:pointer;position:relative;
+ border:none;
+ background:none;
+ box-shadow:none;
+ padding:0;
+ display:flex;align-items:center;justify-content:center;transition:transform .12s ease,filter .2s ease}
+.vendor-btn svg{width:41.75px;height:41.75px}
 .vendor-btn:hover{filter:brightness(1.08)}
-.vendor-btn:active{transform:translateY(3px) scale(.97);box-shadow:0 2px 5px rgba(15,23,42,.3),inset 0 3px 7px rgba(0,0,0,.35),inset 0 -1px 2px rgba(255,255,255,.25)}
+.vendor-btn:active{transform:translateY(3px) scale(.97);box-shadow:none}
 .vendor-btn:focus-visible{outline:3px solid var(--vc);outline-offset:3px}
 .vendor-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
 .vendor-modal[hidden]{display:none}
@@ -289,7 +290,7 @@ html.dark .vendor-modal-panel{background:#0F172A}
 .vm-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
 .vm-close{background:#fff;color:#1F2937;border-color:#fff}
 .vendor-modal iframe{flex:1;width:100%;border:0;background:#fff}
-@media(max-width:640px){.vendor-modal{padding:8px}.vendor-modal-panel{height:92vh}.vendor-btn{width:56px;height:56px}}
+@media(max-width:640px){.vendor-modal{padding:8px}.vendor-modal-panel{height:92vh}.vendor-btn{width:41.75px;height:41.75px}}
 @media print{.vendor-btn,.vendor-modal{display:none!important}}
 
 /* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
@@ -485,7 +486,7 @@ html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
 <style>
 .features-row{display:flex;justify-content:center;margin:4px 0 0;padding:0}
 .feature-icon{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;margin:0}
-.feature-icon svg{filter:drop-shadow(0 4px 10px rgba(46,16,101,.35));transition:transform .15s ease}
+.feature-icon svg{transition:transform .15s ease}
 .feature-icon img{display:block;transition:transform .15s ease}
 .feature-icon:hover img{transform:scale(1.08) rotate(-4deg)}
 .feature-icon:hover svg{transform:scale(1.08) rotate(-4deg)}
@@ -568,7 +569,7 @@ a.hdrbtn.b-purple{background:linear-gradient(135deg,#7E22CE,#9333EA);color:#fff!
 a.hdrbtn.b-emerald{background:linear-gradient(135deg,#059669,#10B981);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 a.hdrbtn.b-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.peptopia-iconbtn img{width:38px;height:38px;display:block;filter:drop-shadow(0 10px 16px rgba(15,23,42,.5)) drop-shadow(0 3px 5px rgba(15,23,42,.4))}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%;box-shadow:0 10px 16px rgba(15,23,42,.5),0 3px 5px rgba(15,23,42,.4)}
 .peptopia-iconbtn:active{transform:translateY(2px)}
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
@@ -590,12 +591,12 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 .v-dte .chip-solid{border-color:rgba(15,23,42,.28)}
 .v-dte .chip.dte-coas{text-transform:none}
 .coas-btn{text-transform:none}
-.vendor-btn svg.disc{width:38px;height:38px;filter:none}
+.vendor-btn svg.disc{width:41.75px;height:41.75px;filter:none}
 .v-dte .card-foot .btn{border:1.5px solid rgba(15,23,42,.28);border-radius:999px;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -4px 7px rgba(0,0,0,.34),0 9px 18px rgba(15,23,42,.38),0 2px 4px rgba(15,23,42,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .v-dte:active .card-foot .btn{transform:translateY(2px);box-shadow:inset 0 1px 2px rgba(255,255,255,.5),inset 0 -1px 3px rgba(0,0,0,.3),0 2px 4px rgba(15,23,42,.30)}
 /* Sizing correction (David, Nov 11, 2026): vendor button height = header pill height; globe icon = banner print/theme icon size */
-.v-dte .vendor-btn{background:none;border:none;box-shadow:none;padding:0;overflow:visible;height:25.84375px}
-.v-dte .vendor-btn img{width:38px;height:38px;display:block;filter:drop-shadow(0 10px 16px rgba(15,23,42,.5)) drop-shadow(0 3px 5px rgba(15,23,42,.4))}
+.v-dte .vendor-btn{background:none;border:none;box-shadow:none;padding:0;overflow:visible;width:43.75px;height:43.75px}
+.v-dte .vendor-btn img{width:43.75px;height:43.75px;display:block;border-radius:50%;box-shadow:0 10px 16px rgba(15,23,42,.5),0 3px 5px rgba(15,23,42,.4)}
 .v-dte .vendor-btn:hover{filter:none}
 .v-dte .vendor-btn:active{transform:translateY(2px);box-shadow:none}
 </style>
@@ -685,7 +686,7 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <p class="card-tag">Portland, Oregon</p>
 <p class="card-desc">Wild Borneo leaf from trees older than the republic — a focused six-strain catalog with every alkaloid number published.</p>
 <div class="chip-row"><span class="chip chip-solid">6 Strain Cards</span><span class="chip">50+ Year Wild Trees</span><span class="chip">Free Shipping</span></div>
-<div class="card-foot"><span class="btn">Read Review</span><button type="button" class="vendor-btn" aria-label="Visit Jaya Kratom website" title="Visit Jaya Kratom" data-vendor="Jaya Kratom" data-url="https://www.jayakratom.com/" data-vc="#EA580C" data-vcd="#7C2D12" onclick="event.preventDefault();event.stopPropagation();openVendor(this)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-3.9 0-6.5-2.4-6.5-5.7 0-2.5 1.6-4.6 3.9-5.4C10 2.7 11 2 12.3 2c2 0 3.6 1.3 4 3.1 2 .6 3.2 2.2 3.2 4.2 0 3.3-2.6 5.7-6.5 5.7z"/><path d="M8.5 22c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/></svg></button></div>
+<div class="card-foot"><span class="btn">Read Review</span><button type="button" class="vendor-btn" aria-label="Visit Jaya Kratom website" title="Visit Jaya Kratom" data-vendor="Jaya Kratom" data-url="https://www.jayakratom.com/" data-vc="#EA580C" data-vcd="#7C2D12" onclick="event.preventDefault();event.stopPropagation();openVendor(this)"><svg viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7"/><path d="M12 15c-3.9 0-6.5-2.4-6.5-5.7 0-2.5 1.6-4.6 3.9-5.4C10 2.7 11 2 12.3 2c2 0 3.6 1.3 4 3.1 2 .6 3.2 2.2 3.2 4.2 0 3.3-2.6 5.7-6.5 5.7z"/><path d="M8.5 22c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/></svg></button></div>
 </a>
 <a href="soap-korner-strain-guide.html" class="card v-soap">
 <div class="card-hdr"><h2>Soap Korner</h2></div>
