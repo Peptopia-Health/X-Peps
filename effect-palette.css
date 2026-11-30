@@ -2,6 +2,12 @@
    PEPTOPIA EFFECT PALETTE — THE SINGLE SOURCE OF TRUTH
    Finalized by David, Nov 26, 2026 (PERMANENT). Supersedes the
    Nov 1, 2026 effect standard (GUIDE_BUILD_SCRIPT §9).
+   REVISED Nov 30, 2026 (David, Nov 29, PERMANENT): Focus and
+   Mood SWAP colors — Focus is the YELLOW family (focus needs a
+   hot/warm color), Mood is the BLUE family (blue belongs to
+   mood/sleep/calm). SpecBuddy picker tiers (--sb-*) added:
+   the picker's DEFAULT disc fill + label per effect; the full
+   STANDARD color shows only while a disc is pressed.
 
    THIS FILE IS THE ONLY PLACE THE EFFECT PALETTE IS EDITED.
    Hosted copy: https://x-peps.com/effect-palette.css
@@ -16,6 +22,7 @@
      STANDARD  fills, bars, pies, selectors
      -dk DARK  text, borders, icons on light fills
      -lt LIGHT washes, card backgrounds
+   Plus the two SpecBuddy picker tiers (--sb-* fill / -label).
    No hand-lightening or darkening — a shade that is not in
    this file does not exist.
    ============================================================ */
@@ -24,19 +31,19 @@
   --fx-energy:#FF6700;
   --fx-energy-dk:#C25200;
   --fx-energy-lt:#FFD8AD;
-  /* Focus — electric blue */
-  --fx-focus:#0090FF;
-  --fx-focus-dk:#0057B8;
-  --fx-focus-lt:#C0E5FF;
-  /* Mood — neon yellow */
-  --fx-mood:#FFE500;
-  --fx-mood-dk:#8A6D00;
-  --fx-mood-lt:#FFF6A5;
+  /* Focus — neon yellow (swapped with Mood, Nov 29, 2026) */
+  --fx-focus:#FFE500;
+  --fx-focus-dk:#8A6D00;
+  --fx-focus-lt:#FFF6A5;
+  /* Mood — electric blue (swapped with Focus, Nov 29, 2026) */
+  --fx-mood:#0090FF;
+  --fx-mood-dk:#0057B8;
+  --fx-mood-lt:#C0E5FF;
   /* Calm — neon mint */
   --fx-calm:#00E065;
   --fx-calm-dk:#007A3D;
   --fx-calm-lt:#B5FFD9;
-  /* Pain — neon blood red */
+  /* Pain — neon blood red (the SpecBuddy picker calls it Relief) */
   --fx-analgesia:#FF073A;
   --fx-analgesia-dk:#8F0218;
   --fx-analgesia-lt:#FFC3CC;
@@ -44,8 +51,25 @@
   --fx-sleep:#9040FF;
   --fx-sleep-dk:#3D1FA8;
   --fx-sleep-lt:#DFD3FF;
-  /* Default — the unassigned/default color IS Focus blue (the old
-     cobalt #0070D0 / #004E96 default is RETIRED, Nov 26, 2026) */
+  /* Default — the unassigned/default color IS the blue #0090FF
+     (the old cobalt #0070D0 / #004E96 default is RETIRED,
+     Nov 26, 2026; the blue is Mood's standard since the swap) */
   --fx-default:#0090FF;
   --fx-default-dk:#0057B8;
+  /* SpecBuddy picker DEFAULT tiers — disc fill + label while
+     unpressed (standard raised one lightness step, saturation
+     untouched; labels darkened for contrast). Pressed = the
+     STANDARD color above. One graphic, identical both themes. */
+  --sb-energy:#FFA466;
+  --sb-energy-label:#8A3A00;
+  --sb-focus:#FFEF66;
+  --sb-focus-label:#6B5300;
+  --sb-mood:#66BCFF;
+  --sb-mood-label:#00458F;
+  --sb-calm:#47FF9A;
+  --sb-calm-label:#005E2F;
+  --sb-relief:#FF6D8B;
+  --sb-relief-label:#8F0218;
+  --sb-sleep:#CBA6FF;
+  --sb-sleep-label:#3D1FA8;
 }
