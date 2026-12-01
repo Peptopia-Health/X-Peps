@@ -445,6 +445,9 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <style id="hdr-width-clamp">
 /* Nov 23, 2026: header line == body content width */
 body .peptopia-hdr{width:100%}
+/* Dec 1, 2026: header content edges == body content edges at EVERY size (GLOBAL WIDTH STANDARD — header clamped to the same column as the body). The chrome media queries shrank header side padding to 10px (<=640px) and 8px (<=400px) while the body grid holds 16px under 768px, so on phones the header content ran 12-16px wider than the body; at 641-768px the header kept 24px against the body's 16px and ran 16px narrower. Side padding now follows the body's exactly: 24px, then 16px under 768px. */
+body .peptopia-hdr{padding-left:24px;padding-right:24px}
+@media(max-width:768px){body .peptopia-hdr{padding-left:16px;padding-right:16px}}
 </style>
 <style id="autofit-std">
 /* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
