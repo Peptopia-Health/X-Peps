@@ -49,8 +49,8 @@
         html.dark .theme-toggle .fa-sun{display:inline-block;color:#FBBF24}
         .hero{text-align:center;padding:0 24px 12px;max-width:800px;margin:0 auto}
         .hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;margin-bottom:6px}
-        .hero h1 span{background:linear-gradient(90deg,#0584B0 0%,#07876B 28%,#7C22CE 62%,#D9500E 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        html.dark .hero h1 span{background:linear-gradient(90deg,var(--cyan) 0%,var(--emerald) 28%,var(--violet) 62%,var(--orange) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero h1 span{background:linear-gradient(90deg,#0584B0 0%,#07876B 28%,#7C22CE 62%,#DB2777 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        html.dark .hero h1 span{background:linear-gradient(90deg,var(--cyan) 0%,var(--emerald) 28%,var(--violet) 62%,#F472B6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
         .hero p{font-size:1.1rem;color:var(--t2)}
         .grid{max-width:1200px;margin:0 auto;padding:0 24px 32px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.grid .card{flex:0 1 300px;max-width:340px}
         .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;text-decoration:none;color:var(--t1)}
@@ -310,98 +310,119 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
         <h1><span>Biohacking News</span></h1>
         <p>Smart drug news — the breakthroughs, the data, and what they mean.</p>
     </section>
+    <nav class="topic-legend" aria-label="Stories by topic">
+        <span class="tl-label">By topic</span>
+        <a href="#topic-glp"><span class="chip chip-glp">GLP-1 &amp; Metabolic</span></a>
+        <a href="#topic-frontier"><span class="chip chip-frontier">New Frontiers</span></a>
+        <a href="#topic-safety"><span class="chip chip-safety">Safety &amp; FDA</span></a>
+        <a href="#topic-longevity"><span class="chip chip-longevity">Longevity &amp; Aging</span></a>
+        <a href="#topic-policy"><span class="chip chip-policy">Policy &amp; Bans</span></a>
+    </nav>
     <main class="grid">
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-30-asc39.html" class="card c-emerald">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-30-asc39.html" class="card c-purple" id="topic-frontier">
+            <span class="chip chip-frontier">New Frontiers</span>
             <div class="ico"><i class="fa-solid fa-pills"></i></div>
             <h2>ASC39: The First Oral Amylin Pill Starts U.S. Trials</h2>
             <p>Ascletis&rsquo;s once-daily tablet is built to copy eloralintide — Lilly&rsquo;s injectable amylin drug that reached 20.1% weight loss in Phase 2 — and it matched the shot in the lab and edged it in rats. The first U.S. Phase I study is now underway.</p>
             <div class="date">Week of Nov 30 – Dec 6, 2026</div>
-            <span class="btn b-emerald"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-purple"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
 
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-30.html" class="card c-purple">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-30.html" class="card c-cyan" id="topic-glp">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4.9-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2z"/><path d="M5.8 12h2.7l1.6-3.2 2.6 5.4 1.6-2.2h3.9"/></svg></div>
             <h2>GLP-1s Cut Heart Risk in Serious Mental Illness</h2>
             <p>In 218,043 adults with serious mental illness, diabetes and obesity, GLP-1 users had 6.5 fewer deaths per 100 people at 3 years — plus fewer heart attacks and heart failure cases — in a peer-reviewed TriNetX study in the Journal of the American Heart Association.</p>
             <div class="date">Week of Nov 30 – Dec 6, 2026</div>
-            <span class="btn b-purple"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-23.html" class="card c-emerald">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-23.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3 13.3 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.4.9-1.5 2.6-2.4 4.3-2.4 2.5 0 4.7 1.9 4.7 4.8 0 4-4 7.2-9 11.2z"/><path d="M8.6 11.8l2.4 2.4 4.4-4.9"/></svg></div>
             <h2>GLP-1s Beat Metformin on Heart Events in Prediabetes</h2>
             <p>In 256,492 matched adults with prediabetes, GLP-1 starters progressed to diabetes far less than metformin starters (25.1% vs 37.0%) — with fewer heart attacks, strokes, heart failure cases and deaths, in a TriNetX analysis presented at AHA 2026.</p>
             <div class="date">Week of Nov 23 – 29, 2026</div>
-            <span class="btn b-emerald"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-16.html" class="card c-cyan">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-16.html" class="card c-red" id="topic-safety">
+            <span class="chip chip-safety">Safety &amp; FDA</span>
             <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/></svg></div>
             <h2>FDA Adds an Eye Warning to Every GLP-1 Label</h2>
             <p>On November 9, 2026, the FDA required NAION warnings on all GLP-1 medicines — semaglutide, tirzepatide, Trulicity and the rest — after cases were reported for every marketed product in the class.</p>
             <div class="date">Week of Nov 16 – 22, 2026</div>
-            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-red"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-09-science.html" class="card c-purple">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-09-science.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-brain"></i></div>
             <h2>Science Devotes a Whole Issue to GLP-1s Beyond Weight Change</h2>
             <p>The journal Science mapped three frontiers past metabolism — brain, addiction, cancer — including the 3,808-patient Alzheimer’s test that moved biomarkers but not the disease.</p>
             <div class="date">Week of Nov 3 – 9, 2026</div>
-            <span class="btn b-purple"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-02-retatrutide.html" class="card c-orange">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-02-retatrutide.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-bullseye"></i></div>
             <h2>Retatrutide Beats semaglutide in First Head-to-Head Trial</h2>
             <p>Lilly's triple agonist faced the highest approved dose of semaglutide head-on in phase 3 — A1C down 2.2 points and weight down 20.9%, more than double semaglutide's loss.</p>
             <div class="date">Week of Oct 27 – Nov 2, 2026</div>
-            <span class="btn b-orange"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-02-bariatric.html" class="card c-emerald">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-11-02-bariatric.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-weight-scale"></i></div>
             <h2>GLP-1s Help Shed Regained Weight After Bariatric Surgery</h2>
             <p>Patients who regained weight after bariatric surgery lost 14.8% of it on GLP-1 therapy at 12 months vs 8.1% without — with no added complication signal.</p>
             <div class="date">Week of Oct 27 – Nov 2, 2026</div>
-            <span class="btn b-emerald"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
         <a href="https://x-peps.com/X-Peps/glp-news-2026-11-02-outcomes.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-diagram-project"></i></div>
             <h2>GLP-1s vs Other Diabetes Drugs Across 181 Outcomes</h2>
             <p>A 70,982-patient target trial emulation across 181 outcomes found lower heart and kidney risk on GLP-1s — and higher osteoarthritis and fracture associations to weigh.</p>
             <div class="date">Week of Oct 27 – Nov 2, 2026</div>
             <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-10-26.html" class="card c-amber">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-10-26.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-syringe"></i></div>
             <h2>EloraTZP Beats Tirzepatide: 23.3% Weight Change</h2>
             <p>Lilly paired tirzepatide with eloralintide, an amylin agonist — and the combination left tirzepatide alone far behind on weight and blood sugar.</p>
             <div class="date">October 26, 2026</div>
-            <span class="btn b-amber"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/tiktok-peptide-bans-2026-10-21.html" class="card c-pink">
+        <a href="https://x-peps.com/X-Peps/tiktok-peptide-bans-2026-10-21.html" class="card c-slate" id="topic-policy">
+            <span class="chip chip-policy">Policy &amp; Bans</span>
             <div class="ico"><i class="fa-solid fa-ban"></i></div>
             <h2>TikTok Kills Peptide Sales</h2>
             <p>The hashtags are banned, peptide searches return zero results, and the shops are gone. TikTok's two-year enforcement shift — and what it does to availability.</p>
             <div class="date">October 21, 2026</div>
-            <span class="btn b-pink"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-slate"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glp-news-2026-10-19.html" class="card c-emerald">
+        <a href="https://x-peps.com/X-Peps/glp-news-2026-10-19.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-pills"></i></div>
             <h2>Foundayo: The Once-Daily GLP-1 Pill</h2>
             <p>Lilly's first non-peptide oral GLP-1 — no food or water restrictions, no needle, no fridge. New ACHIEVE data shows cardio protection plus 12.4% loss.</p>
             <div class="date">Week of Oct 19 – 25, 2026</div>
-            <span class="btn b-emerald"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
         <a href="https://x-peps.com/X-Peps/glp-news-2026-10-12.html" class="card c-cyan">
+            <span class="chip chip-glp">GLP-1 &amp; Metabolic</span>
             <div class="ico"><i class="fa-solid fa-chart-line"></i></div>
             <h2>Retatrutide's TRIUMPH-2: Triple Agonist Hits 18.8% Weight Change</h2>
             <p>Phase 3 results in type 2 diabetes: Lilly's triple-agonist delivered surgical-level weight change, 1.6-point A1C drops, and FDA filing planned for early 2027.</p>
             <div class="date">Week of Oct 12 – 18, 2026</div>
             <span class="btn b-cyan"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
-        <a href="https://x-peps.com/X-Peps/glps_and_aging.html" class="card c-purple">
+        <a href="https://x-peps.com/X-Peps/glps_and_aging.html" class="card c-pink" id="topic-longevity">
+            <span class="chip chip-longevity">Longevity &amp; Aging</span>
             <div class="ico"><i class="fa-solid fa-dna"></i></div>
             <h2>GLP-1s Reverse Biological Age — By Years</h2>
             <p>The Longevity Report: GLP-1 therapies are measurably reversing markers of biological aging — in study after study, by years.</p>
             <div class="date">Week of Oct 12 – 18, 2026</div>
-            <span class="btn b-purple"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
+            <span class="btn b-pink"><i class="fa-solid fa-newspaper"></i> Read the Story</span>
         </a>
     </main>
 
@@ -454,6 +475,33 @@ body .peptopia-hdr{padding-left:24px;padding-right:24px}
 :root{--fs-body:1rem;--fs-small:0.8125rem}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
+</style>
+<style id="topic-palette">
+/* ===== Topic palette — Dec 1, 2026 (David approved): news articles segmented by topic.
+   Spec: ~/workspace/news-palette.md — reuse verbatim on every news page.
+   GLP-1 & Metabolic = cyan (c-cyan) | New Frontiers = violet (c-purple) | Safety & FDA = red (c-red)
+   Longevity & Aging = magenta (c-pink) | Policy & Bans = slate with red accent (c-slate). ===== */
+.c-red::before{background:linear-gradient(90deg,#DC2626,rgba(220,38,38,.3))}
+.c-red .ico{background:rgba(220,38,38,.1);color:#DC2626}
+.b-red{background:linear-gradient(135deg,#B91C1C,#DC2626)}
+.c-slate::before{background:linear-gradient(90deg,#475569 55%,#DC2626)}
+.c-slate .ico{background:rgba(71,85,105,.12);color:#475569}
+html.dark .c-slate .ico{color:#94A3B8}
+.b-slate{background:linear-gradient(135deg,#334155,#64748B)}
+.card{scroll-margin-top:16px}
+.chip{display:inline-block;font-family:'Outfit',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#fff;padding:4px 10px;border-radius:999px;margin-bottom:14px;line-height:1.5}
+.chip-glp{background:#0E7490}
+.chip-frontier{background:#7E22CE}
+.chip-safety{background:#B91C1C}
+.chip-longevity{background:#BE185D}
+.chip-policy{background:#334155}
+.chip-policy::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#EF4444;margin-left:7px;vertical-align:1px}
+.topic-legend{max-width:1200px;margin:0 auto;padding:2px 24px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.topic-legend .tl-label{font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--t3);margin-right:2px}
+.topic-legend a{text-decoration:none}
+.topic-legend .chip{margin-bottom:0}
+.topic-legend a:hover .chip{filter:brightness(1.15)}
+@media (max-width:768px){.topic-legend{padding:2px 16px 16px}}
 </style>
 </body>
 </html>
