@@ -2494,7 +2494,6 @@ function showPick(sit){
   if(rot){
     if(lastSit){why.push('Rests <b>'+lastSit.n+'</b> (took it '+fmtD(lastSit.d)+')');if(rot.v!==lastSit.v)why.push('different line');}
     if(lastAny&&COLN[rot.col]!==COLN[lastAny.col])why.push('different color than your last pick');
-    if(!h.length)why.push('First logged pick starts your rotation history');
   }else{
     for(var j=0;j<rk.length;j++){if(rk[j]!==curWin&&(!lastSit||rk[j].n!==lastSit.n)){rot=rk[j];break;}}
     if(rot)why.push('Rotation rules relaxed — the catalog runs thin here');
