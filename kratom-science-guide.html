@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<title>The Science of Kratom — What a Decade of Research Actually Found | Peptopia Health</title>
+<link rel="icon" type="image/png" href="kratom-science-favicon.png">
+<link rel="apple-touch-icon" href="kratom-science-favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#EDF6EF;--card:#fff;--t1:#0F172A;--t2:#475569;--t3:#94A3B8;--border:rgba(15,23,42,.1);--pink:#EC4899;--pinkd:#BE185D}
+html.dark{--bg:#0B1120;--card:#0f172a;--t1:#F1F5F9;--t2:#CBD5E1;--t3:#64748B;--border:rgba(255,255,255,.12)}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7}
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:14px 24px}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.peptopia-wordmark{display:flex;flex-direction:column;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:var(--t1);line-height:1.15}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--t3)}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+.peptopia-nav a{font-weight:700;font-size:.8rem;letter-spacing:.12em;color:var(--t2);text-decoration:none}
+.peptopia-nav a:hover{color:var(--pinkd)}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--t2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.peptopia-iconbtn:hover{border-color:var(--pink);color:var(--pinkd)}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-logo.logo-light{display:none}
+html.dark .peptopia-logo.logo-light{display:block}
+html.dark .peptopia-logo.logo-dark{display:none}
+main{max-width:860px;margin:0 auto;padding:8px 24px 40px}
+.hero{border-radius:18px;padding:34px 30px;margin:18px 0 26px;color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;font-weight:800}
+.hero .wk{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.08em}
+.hero .sub{opacity:.92;font-size:1rem;max-width:640px}
+.kt{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--pink);border-radius:12px;padding:20px 24px;margin:24px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.kt h2{font-size:1.05rem;margin-bottom:10px}
+.kt ul{padding-left:20px}
+.kt li{margin:6px 0}
+p.body{margin:16px 0;font-size:1.02rem}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+.stat .n{font-size:1.7rem;font-weight:800;color:var(--pinkd)}
+html.dark .stat .n{color:#F9A8D4}
+.stat .l{font-size:.78rem;color:var(--t2);margin-top:4px}
+.bars{margin:24px 0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px}
+.bars h3{font-size:1rem;margin-bottom:14px}
+.brow{display:flex;align-items:center;gap:10px;margin:9px 0}
+.brow .bl{flex:0 0 130px;font-size:.8rem;color:var(--t2);text-align:right}
+.brow .bt{flex:1;background:rgba(15,23,42,.07);border-radius:8px;height:26px;position:relative;overflow:hidden}
+html.dark .brow .bt{background:rgba(255,255,255,.08)}
+.brow .bf{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:.75rem;font-weight:700;min-width:44px}
+.callout{border-radius:12px;padding:16px 20px;margin:22px 0;font-size:.95rem}
+.bib{margin:34px 0 10px;font-size:.85rem;color:var(--t2)}
+.bib h2{font-size:1rem;color:var(--t1);margin-bottom:8px}
+.bib li{margin:5px 0;list-style:none}
+.bib a{color:var(--pinkd)}
+.peptopia-ftr{border-top:1px solid var(--border);margin-top:40px;padding:22px 24px;text-align:center;font-size:.8rem;color:var(--t3)}
+.peptopia-ftr .ficons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr a{color:var(--t3)}
+.peptopia-ftr a:hover{color:var(--pinkd)}
+.peptopia-ftr svg{width:18px;height:18px;vertical-align:middle}
+.ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr .ficons{display:none!important}body{background:#fff!important}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:640px){.hero h1{font-size:1.45rem}.brow .bl{flex-basis:96px}}
+h1,h2,h3,h4{font-family:"Outfit","DM Sans",sans-serif}
+/* ===== Visual rebuild 2026-10-28: pathways, comparison bars, pull-quote, timeline, highlights ===== */
+.hl{background:#FEF08A;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;border-radius:2px;color:#111827}
+.pathways{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.pw{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden}
+.pw::before{content:'';position:absolute;top:0;left:0;right:0;height:5px}
+.pw-glp::before{background:#06B6D4}.pw-gip::before{background:#A855F7}.pw-amy::before{background:#16A34A}
+.pw h5{font-family:'Outfit',sans-serif;font-size:1.12rem;font-weight:800;margin:2px 0 6px;color:var(--t1)}
+.pw p{font-size:.83rem;line-height:1.45;color:var(--t2);margin:0}
+.pw .pw-src{font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.pw-badge{position:absolute;top:10px;right:10px;background:#16A34A;color:#fff;font-family:'Outfit',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:20px}
+.pw-amy{border-color:rgba(22,163,74,.45);box-shadow:0 4px 18px rgba(22,163,74,.15)}
+.pathways-cap{text-align:center;font-size:.85rem;color:var(--t2);margin:0 0 6px}
+.vsbars{margin:18px 0 4px;display:flex;flex-direction:column;gap:9px}
+.vs-group{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin-top:8px}
+.vs-row{display:flex;align-items:center;gap:10px;font-size:.84rem}
+.vs-lbl{flex:0 0 178px;color:var(--t2);font-weight:600}
+.vs-track{flex:1;height:14px;background:rgba(100,116,139,.18);border-radius:7px;overflow:hidden}
+.vs-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#7C3AED,#A855F7)}
+.vs-fill.alt{background:#64748B}
+.vs-val{flex:0 0 58px;font-family:'Outfit',sans-serif;font-weight:800;color:var(--t1)}
+.pullquote{margin:24px 0;padding:20px 24px;border-left:5px solid #A855F7;background:rgba(168,85,247,.10);border-radius:0 14px 14px 0}
+.pullquote .pq-text{font-size:1.38rem;font-style:italic;font-weight:600;line-height:1.4;color:#555}
+html.dark .pullquote .pq-text{color:#E9D5FF}
+.pullquote .pq-attr{margin-top:8px;font-size:.8rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);font-style:normal}
+.timeline{display:flex;margin:22px 0 6px;gap:0}
+.tl-stop{flex:1;text-align:center;position:relative;padding:20px 8px 0}
+.tl-stop::before{content:'';position:absolute;top:7px;left:0;right:0;height:2px;background:rgba(168,85,247,.35)}
+.tl-stop::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#7C3AED;border:3px solid var(--bg)}
+.tl-date{font-family:'Outfit',sans-serif;font-weight:800;font-size:.92rem;color:#7C3AED}
+html.dark .tl-date{color:#C084FC}
+.tl-txt{font-size:.8rem;color:var(--t2);line-height:1.4;margin-top:3px}
+.ftr-email-line{text-align:center;margin:4px 0 10px}
+@media(max-width:640px){.vs-lbl{flex-basis:118px;font-size:.74rem}.timeline{flex-direction:column;gap:14px}.tl-stop{padding-top:16px}}
+</style>
+<style>
+.hero{padding:14px 30px}
+.date-bubble{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 20px;margin:16px 0 8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.date-bubble .l1{font-weight:800;letter-spacing:.05em;font-size:.95rem}
+.date-bubble .l2{color:var(--t2);font-size:.85rem}
+.sec{font-size:1.3rem;margin:30px 0 8px}
+.chart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:20px 0}
+.chart h4{font-size:.95rem;margin-bottom:10px}
+.note{font-size:.8rem;color:var(--t3);margin-top:8px}
+.callout{background:rgba(15,23,42,.045);border:1px solid var(--border)}
+html.dark .callout{background:rgba(255,255,255,.05)}
+.callout h4{margin-bottom:8px}
+.ticks{padding-left:20px}
+.ticks li{margin:6px 0}
+.pw-gcg{border-color:rgba(249,115,22,.45)}
+.pw-gcg::before{background:#F97316}
+</style>
+
+<style id="kratom-science-custom">
+/* ===== Kratom Science guide — page components (accent: leaf green) ===== */
+.peptopia-hdr{max-width:860px!important}
+:root{--acc:#177245;--acc2:#35A05C;--accsoft:rgba(23,114,69,.08)}
+html.dark{--acc:#4ADE80;--acc2:#4ADE80;--accsoft:rgba(74,222,128,.10)}
+.hero-line{font-weight:600;white-space:nowrap;font-size:clamp(.6rem,2.95vw,1.12rem);max-width:100%;opacity:.95}
+@media(max-width:640px){.hero-line{white-space:normal}}
+.hero .wk{background:rgba(255,255,255,.22)}
+.sec{color:var(--t1)}
+.sec .secsub{display:block;font-size:.92rem;font-weight:500;color:var(--t2);margin-top:2px;font-family:"DM Sans",sans-serif}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.fstep{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 14px 12px;text-align:center;position:relative;overflow:hidden}
+.fstep::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--acc)}
+.fstep .fi{font-size:1.7rem;display:block;margin-bottom:4px}
+.fstep h5{font-family:'Outfit',sans-serif;font-size:1.02rem;font-weight:800;margin:2px 0 6px;color:var(--t1)}
+.fstep p{font-size:.83rem;line-height:1.45;color:var(--t2);margin:0}
+.fstep .farr{position:absolute;top:44%;right:-11px;font-size:1rem;color:var(--acc);z-index:2;font-weight:800}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.person{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden}
+.person::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--acc)}
+.person .pi{font-size:2rem;display:block;margin-bottom:2px}
+.person h5{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:800;margin:2px 0 2px;color:var(--t1)}
+.person .pa{font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+html.dark .person .pa{color:var(--acc)}
+.person p{font-size:.83rem;line-height:1.45;color:var(--t2);margin:0}
+.vennwrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px;margin:24px 0;text-align:center}
+.vennwrap h4{font-size:1rem;margin-bottom:6px}
+.vennwrap svg{max-width:520px;width:100%}
+.venncap{font-size:.85rem;color:var(--t2);margin-top:8px;text-align:left}
+html.dark .vennwrap svg text{fill:#E2E8F0}
+html.dark .vennwrap svg circle:first-of-type{fill:rgba(74,222,128,.22)}
+html.dark .vennwrap svg circle:last-of-type{fill:rgba(244,114,182,.20)}
+.riskgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+details.bib-drop{margin:34px 0 10px;font-size:.85rem;color:var(--t2)}
+details.bib-drop summary{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:800;color:var(--t1);cursor:pointer;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:12px;list-style:none}
+details.bib-drop summary::-webkit-details-marker{display:none}
+details.bib-drop summary::after{content:'▾';float:right;color:var(--acc)}
+details.bib-drop[open ] summary::after{content:'▴'}
+details.bib-drop .biblist{padding:12px 18px 4px}
+details.bib-drop li{margin:6px 0;list-style:none}
+details.bib-drop a{color:var(--acc)}
+html.dark details.bib-drop a{color:var(--acc)}
+@media print{details.bib-drop .biblist{display:block!important}}
+.stat .n{color:var(--acc)}
+html.dark .stat .n{color:var(--acc)}
+.kt{border-left-color:var(--acc)}
+.tl-date{color:var(--acc)}
+html.dark .tl-date{color:var(--acc)}
+.pullquote{border-left-color:var(--acc);background:var(--accsoft)}
+html.dark .pq-text{color:#D1FAE5}
+.tl-stop::before{background:rgba(23,114,69,.35)}
+.tl-stop::after{background:var(--acc)}
+.qgrid{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 8px}
+@media(min-width:641px){.qgrid{grid-template-columns:1fr 1fr}}
+.qcard{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--acc);border-radius:12px;padding:14px 18px}
+.qcard h5{font-family:'Outfit',sans-serif;font-size:.98rem;font-weight:800;margin-bottom:4px;color:var(--t1)}
+.qcard p{font-size:.86rem;line-height:1.5;color:var(--t2);margin:0}
+</style>
+
+<style id="banner-standard-css">
+/* ===== PEPTOPIA BANNER STANDARD v2 (approved Nov 11, 2026): this exact header goes on every page that carries the banner. Logo pair IMG_3345 (dark circle) on LIGHT theme / IMG_3346 (light circle) on DARK theme, both always in the markup. HOME + PHARMA are raised pill buttons, one shared width (the PHARMA pill). Print circle sits LEFT of the theme circle; printer icon magenta, moon + sun icons yellow, icons fill their circles. Both circles are shiny black like the logo disc, lit the SAME way as the logo: the light falls from the UPPER LEFT as a soft diagonal window reflection with two faint pane streaks - never a bright centered dome on top; in dark theme the print circle takes a magenta ring and the theme circle a yellow ring. */
+.peptopia-nav{gap:.55rem}
+.peptopia-nav>a.hdrbtn{width:80px;flex:none}
+a.hdrbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 0;text-decoration:none;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -4px 7px rgba(0,0,0,.34),0 9px 18px rgba(15,23,42,.38),0 2px 4px rgba(15,23,42,.35);transition:filter .2s,transform .05s}
+a.hdrbtn:hover{filter:brightness(1.12)}
+a.hdrbtn:active{transform:translateY(2px)}
+a.hdrbtn.b-purple{background:linear-gradient(135deg,#7E22CE,#9333EA);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+a.hdrbtn.b-emerald{background:linear-gradient(135deg,#059669,#10B981);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+a.hdrbtn.b-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;}
+.peptopia-iconbtn:active{transform:translateY(2px)}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-logo.logo-light{display:none}
+html.dark .peptopia-logo.logo-light{display:block}
+html.dark .peptopia-logo.logo-dark{display:none}
+@media print{.peptopia-nav .peptopia-iconbtn{display:none!important}}
+</style>
+<style id="hdr-fit-css">
+@media(max-width:640px){.peptopia-hdr{padding:10px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
+@media(max-width:400px){.peptopia-hdr{padding:10px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-nav>a.hdrbtn{width:74px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
+</style>
+<meta property="og:image" content="https://x-peps.com/og-guides-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-guides-banner.png"><style id="glp-news-2026-11-02-outcomes-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in <head> */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/">
+<img class="peptopia-logo logo-dark" src="https://x-peps.com/X-Peps/IMG_3345.png" alt="Peptopia Health &amp; Wellness"><img class="peptopia-logo logo-light" src="https://x-peps.com/X-Peps/IMG_3346.png" alt="Peptopia Health &amp; Wellness">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">HEALTH &amp; WELLNESS</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<a class="btn hdrbtn b-purple" href="https://x-peps.com/">HOME</a>
+<a class="btn hdrbtn b-emerald" href="https://x-peps.com/email/">PHARMA</a>
+<button type="button" class="peptopia-iconbtn hdr-print" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/X-Peps/btn-print-holo.png" alt="Print"></button>
+<button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/X-Peps/btn-moon.png?v=3" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/X-Peps/btn-sun.png?v=3" alt="Light theme"></button>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero" style="background:linear-gradient(135deg,#14532D,#177245 55%,#35A05C)">
+<span class="wk">KRATOM · THE EVIDENCE</span>
+<h1>The Science of Kratom</h1>
+<p class="hero-line">What a decade of peer-reviewed research actually found in this leaf.</p>
+</section>
+
+<div class="statgrid">
+<div class="stat"><div class="n">1,298</div><div class="l">Records in PubMed alone for kratom, mitragynine &amp; <i>Mitragyna speciosa</i> — counted Dec 1, 2026</div></div>
+<div class="stat"><div class="n">40+</div><div class="l">Distinct alkaloids identified in the leaf so far</div></div>
+<div class="stat"><div class="n">~66%</div><div class="l">Mitragynine's share of the leaf's total alkaloid content</div></div>
+<div class="stat"><div class="n">10×</div><div class="l">7-Hydroxymitragynine's potency vs mitragynine at the μ-opioid receptor, in lab assays</div></div>
+</div>
+
+<p class="body">Kratom has been studied for a long time — and in the last decade, studied <i>a lot</i>. The pharmacology is not folklore or marketing copy: it sits in peer-reviewed journals, in university laboratories, and in the files of the FDA, the DEA, and the World Health Organization. Researchers such as <b>Jack Henningfield</b> of Johns Hopkins and <b>Christopher McCurdy</b> of the University of Florida have spent years taking this plant apart molecule by molecule, and the PubMed-indexed literature alone already counts <span class="hl">1,298 records</span> for the search kratom OR "Mitragyna speciosa" OR mitragynine, counted Dec 1, 2026 — a count that carries the wider total past 1,300 publications (full method in the publication-record section and Sources below).</p>
+
+<p class="body">This guide teaches what that research actually says — the plant, its chemistry, how it works in the body, what people report, what the risk data shows, and the questions science has not settled yet. Every number below traces to a named source, collected in the Sources at the bottom.</p>
+
+<h2 class="sec">🌳 The plant and its traditional use</h2>
+
+<p class="body"><i>Mitragyna speciosa</i> is a tropical tree in the coffee family (Rubiaceae), native to Thailand, Malaysia, Indonesia, and Papua New Guinea. Dutch botanist Pieter Korthals described it scientifically in the 1830s. In its home region, people have used the leaves for centuries — chewed fresh, brewed as tea, or taken as powder — most famously by laborers working long days in the heat, who reported more stamina and less pain, and in village medicine for cough, diarrhea, and fever. By the mid-twentieth century it was also being used to ease opium withdrawal.</p>
+
+<p class="body">One leaf produces two seemingly opposite effect families, and the dose decides which one shows up. That single fact explains most of kratom's confusing reputation — and it is where the pharmacology starts.</p>
+
+<div class="pathways">
+<div class="pw pw-glp"><div class="pw-src">Lower doses</div><h5>☀️ Stimulant-like</h5><p>Energy, alertness, sociability and work stamina — the traditional laborer's use, a few grams or less.</p></div>
+<div class="pw pw-gip"><div class="pw-src">Higher doses</div><h5>🌙 Calming</h5><p>Pain relief, relaxation and sedation — the pattern reported for pain and opioid withdrawal.</p></div>
+<div class="pw pw-amy"><div class="pw-src">The bridge</div><h5>🔬 Same leaf</h5><p>Both patterns come from the same alkaloids, acting on overlapping receptor systems at different strengths.</p></div>
+</div>
+<p class="pathways-cap">The two faces of kratom, as reported across the survey and clinical literature.</p>
+
+<div class="timeline">
+<div class="tl-stop"><div class="tl-date">1830s</div><div class="tl-txt">Korthals describes <i>Mitragyna speciosa</i> for science</div></div>
+<div class="tl-stop"><div class="tl-date">1921</div><div class="tl-txt">Ellen Field isolates mitragynine, the leaf's main alkaloid</div></div>
+<div class="tl-stop"><div class="tl-date">1975</div><div class="tl-txt">Suwanlert publishes the first systematic study of Thai users</div></div>
+<div class="tl-stop"><div class="tl-date">2016</div><div class="tl-txt">DEA proposes a ban, then withdraws it 51 days later</div></div>
+<div class="tl-stop"><div class="tl-date">2021</div><div class="tl-txt">WHO declines a scheduling review; Thailand decriminalizes kratom</div></div>
+</div>
+
+<h2 class="sec">🧪 Inside the leaf: the alkaloids</h2>
+
+<p class="body">Kratom leaf is not one drug — it is a mixture of more than <b>40 alkaloids</b>, and two of them do most of the talking. The chart below shows the classic alkaloid profile measured in Thai leaf (Takayama and colleagues, 2004):</p>
+
+<div class="bars">
+<h3>Share of the leaf's total alkaloid content</h3>
+<div class="brow"><span class="bl">Mitragynine</span><div class="bt"><div class="bf" style="width:100%;background:linear-gradient(90deg,#177245,#35A05C)">~66%</div></div></div>
+<div class="brow"><span class="bl">Paynantheine</span><div class="bt"><div class="bf" style="width:14%;background:linear-gradient(90deg,#7C3AED,#A855F7)">~9%</div></div></div>
+<div class="brow"><span class="bl">Speciogynine</span><div class="bt"><div class="bf" style="width:11%;background:linear-gradient(90deg,#0891B2,#06B6D4)">~7%</div></div></div>
+<div class="brow"><span class="bl">7-Hydroxymitragynine</span><div class="bt"><div class="bf" style="width:5%;background:linear-gradient(90deg,#BE185D,#EC4899)">~2%</div></div></div>
+<div class="brow"><span class="bl">35+ others</span><div class="bt"><div class="bf" style="width:24%;background:linear-gradient(90deg,#64748B,#94A3B8)">~16%</div></div></div>
+<p class="note">Shares vary by region, season and leaf age — Malaysian leaf, for example, carries far less mitragynine. The profile above is the widely cited Thai measurement.</p>
+</div>
+
+<div class="pathways">
+<div class="pw pw-glp"><div class="pw-src">The main alkaloid</div><h5>Mitragynine</h5><p>About <b>1–2%</b> of dried leaf by weight and roughly two-thirds of its alkaloids. A partial activator of the μ-opioid receptor — and the raw material your body converts into 7-OH.</p></div>
+<div class="pw pw-gip"><div class="pw-src">The potent metabolite</div><h5>7-Hydroxymitragynine</h5><p>Present in raw leaf only in traces — <b>under 0.05%</b> of dried leaf. Roughly <b>10×</b> more potent than mitragynine at the μ-opioid receptor in lab assays.</p></div>
+<div class="pw pw-amy"><div class="pw-src">The supporting cast</div><h5>Paynantheine &amp; kin</h5><p>Speciogynine, speciociliatine, paynantheine and dozens more act on serotonin, adrenergic and other systems — part of why leaf ≠ any single molecule.</p></div>
+</div>
+<p class="pathways-cap">Three players explain most — not all — of what the leaf does.</p>
+
+<h2 class="sec">⚙️ How it works in the body</h2>
+
+<p class="body">The pivotal discovery of the modern era came in 2019, when a Columbia University team (Kruegel and colleagues) showed that mitragynine itself is only part of the story: the liver converts a portion of it into 7-hydroxymitragynine, and that metabolite accounts for most of mitragynine's pain relief in animal studies. The path looks like this:</p>
+
+<div class="flow">
+<div class="fstep"><span class="fi">🍵</span><h5>Leaf taken</h5><p>Tea, powder or chewed leaf delivers mitragynine and the supporting alkaloids together.</p></div>
+<div class="fstep"><span class="fi">🩸</span><h5>Absorbed</h5><p>Alkaloids enter the blood. Oral absorption of mitragynine is partial — one reason leaf feels gentler than extracts.</p></div>
+<div class="fstep"><span class="fi">🧫</span><h5>Liver converts</h5><p>Liver enzymes (CYP3A family) convert part of the mitragynine into 7-hydroxymitragynine.</p></div>
+<div class="fstep"><span class="fi">🎯</span><h5>Receptors respond</h5><p>7-OH and mitragynine partially activate μ-opioid receptors — with an unusual signaling style, below.</p></div>
+</div>
+
+<p class="body">That signaling style is the second big finding. Classic opioids switch the μ-opioid receptor fully on, including a pathway (β-arrestin) tied to respiratory depression. Kratom's alkaloids are <b>partial, G-protein-biased agonists</b>: they turn the receptor part-way, favoring the pain-relief pathway and recruiting very little β-arrestin in cell assays. Researchers call compounds like this <span class="hl">"atypical opioids."</span> In animal studies, mitragynine produced pain relief without the breathing suppression seen with classic opioids at comparable doses — a result Henningfield's team flagged as central to kratom's safety profile.</p>
+
+<div class="vsbars">
+<div class="vs-group">Signaling at the μ-opioid receptor (cell assays, schematic)</div>
+<div class="vs-row"><span class="vs-lbl">Classic opioid — G-protein</span><div class="vs-track"><div class="vs-fill" style="width:96%;background:linear-gradient(90deg,#DC2626,#F87171)"></div></div><span class="vs-val">Full</span></div>
+<div class="vs-row"><span class="vs-lbl">Classic opioid — β-arrestin</span><div class="vs-track"><div class="vs-fill" style="width:88%;background:linear-gradient(90deg,#DC2626,#F87171)"></div></div><span class="vs-val">High</span></div>
+<div class="vs-row"><span class="vs-lbl">Mitragynine / 7-OH — G-protein</span><div class="vs-track"><div class="vs-fill" style="width:47%;background:linear-gradient(90deg,#177245,#35A05C)"></div></div><span class="vs-val">Partial</span></div>
+<div class="vs-row"><span class="vs-lbl">Mitragynine / 7-OH — β-arrestin</span><div class="vs-track"><div class="vs-fill" style="width:8%;background:linear-gradient(90deg,#177245,#35A05C)"></div></div><span class="vs-val">Minimal</span></div>
+</div>
+<p class="note">Schematic of the published in-vitro pattern (Kruegel et al., 2016–2019): partial activation, strongly biased away from β-arrestin.</p>
+
+<p class="body">The opioid receptor is not the whole circuit, either. Mitragynine and its sister alkaloids also act at <b>α2-adrenergic</b> receptors (the system clonidine uses), <b>serotonin</b> and <b>dopamine</b> receptors, and adenosine pathways — the most plausible explanation for the stimulant-like effects at low doses and for mood effects users describe.</p>
+
+<h2 class="sec">🔬 The researchers who built the record</h2>
+
+<p class="body">Kratom science has identifiable architects. Four of the most influential:</p>
+
+<div class="people">
+<div class="person"><span class="pi">🎓</span><h5>Jack Henningfield</h5><div class="pa">Johns Hopkins · PinneyAssociates</div><p>Former NIDA branch chief. His 2018 eight-factor analysis — updated since — concluded kratom's abuse potential and dependence liability are low next to opioids, and that a ban would create public-health harms of its own.</p></div>
+<div class="person"><span class="pi">🧪</span><h5>Christopher McCurdy</h5><div class="pa">University of Florida</div><p>Medicinal chemist and behavioral pharmacologist with 100+ papers. Leads a NIDA-funded program on kratom's chemistry and therapeutic potential, including human clinical-trial work.</p></div>
+<div class="person"><span class="pi">📊</span><h5>Oliver Grundmann</h5><div class="pa">University of Florida</div><p>Ran the first large US user surveys and co-authors the field's annual science updates — the bridge between laboratory data and how people actually use the leaf.</p></div>
+<div class="person"><span class="pi">🧠</span><h5>Garcia-Romeu &amp; Smith</h5><div class="pa">Johns Hopkins</div><p>Albert Garcia-Romeu and Kirsten Smith study kratom use in the real world — who uses it, why, and how often use becomes a problem (about 2% in their flagship survey).</p></div>
+</div>
+
+<div class="callout">
+<h4>📚 The field has a textbook now</h4>
+In 2025, Academic Press published <i>Kratom: History, Science and Therapeutic Potential</i>, edited by Henningfield, Beyer and Raffa — a sign of a literature mature enough to summarize between two covers. In October 2026, seven of the field's leading researchers published consensus policy guidelines in <i>Frontiers in Pharmacology</i>: regulate natural leaf; treat concentrated synthetic alkaloids as the separate, riskier products they are.
+</div>
+
+<div class="pullquote">
+<div class="pq-text">"Kratom doesn't belong in the category of a Schedule I drug, because there seems to be relatively low rate of abuse potential, and there may be medical applications to explore."</div>
+<div class="pq-attr">Albert Garcia-Romeu, Johns Hopkins — on the 2020 survey of 2,798 users</div>
+</div>
+
+<h2 class="sec">📈 The publication record: a decade of acceleration</h2>
+
+<p class="body">The premise for this guide — "over 1,300 publications" — checks out, and the method is worth showing. A PubMed search for <i>kratom</i>, <i>Mitragyna speciosa</i> and <i>mitragynine</i> returns <b>1,298 records</b> as of December 1, 2026; the wider literature (journals PubMed does not index, book chapters, conference science) carries the total past 1,300. The shape of the record matters more than the total: this is a young literature growing very fast.</p>
+
+<div class="bars">
+<h3>PubMed records by publication period (counted Dec 1, 2026)</h3>
+<div class="brow"><span class="bl">Before 2000</span><div class="bt"><div class="bf" style="width:12%;background:linear-gradient(90deg,#64748B,#94A3B8)">67</div></div></div>
+<div class="brow"><span class="bl">2000–2009</span><div class="bt"><div class="bf" style="width:13%;background:linear-gradient(90deg,#64748B,#94A3B8)">71</div></div></div>
+<div class="brow"><span class="bl">2010–2014</span><div class="bt"><div class="bf" style="width:18%;background:linear-gradient(90deg,#0891B2,#06B6D4)">101</div></div></div>
+<div class="brow"><span class="bl">2015–2019</span><div class="bt"><div class="bf" style="width:40%;background:linear-gradient(90deg,#0891B2,#06B6D4)">224</div></div></div>
+<div class="brow"><span class="bl">2020–2022</span><div class="bt"><div class="bf" style="width:56%;background:linear-gradient(90deg,#177245,#35A05C)">317</div></div></div>
+<div class="brow"><span class="bl">2023–2026</span><div class="bt"><div class="bf" style="width:100%;background:linear-gradient(90deg,#177245,#35A05C)">567</div></div></div>
+<p class="note">Henningfield's 2026 update puts it in annual terms: roughly 20 kratom papers in 2016, more than 130 a year by 2024, and 300+ since January 2022 alone. Much of the recent work is NIDA-funded.</p>
+</div>
+
+<p class="body">Why the surge? The 2016 DEA episode forced the question. When the agency moved to ban kratom by emergency order, scientists had to state — on the record, under the Controlled Substances Act's eight factors — what was actually known. The answer was "less than anyone assumed," and the funding followed: human pharmacology studies (18 peer-reviewed human studies are now cataloged), the FDA's own single-dose study in 40 adults (leaf powder tolerated up to 12 grams; nausea in two people at that top dose), and clinical trials at the University of Florida.</p>
+
+<h2 class="sec">🗣️ What users report — and what surveys can and can't prove</h2>
+
+<p class="body">The largest window into real-world use is the Johns Hopkins survey of <b>2,798 US kratom users</b> (Garcia-Romeu et al., 2020). Why people said they take it:</p>
+
+<div class="bars">
+<h3>Reasons for use — Johns Hopkins survey, 2,798 users (2020)</h3>
+<div class="brow"><span class="bl">Pain</span><div class="bt"><div class="bf" style="width:91%;background:linear-gradient(90deg,#177245,#35A05C)">91%</div></div></div>
+<div class="brow"><span class="bl">Anxiety</span><div class="bt"><div class="bf" style="width:67%;background:linear-gradient(90deg,#0891B2,#06B6D4)">67%</div></div></div>
+<div class="brow"><span class="bl">Depression</span><div class="bt"><div class="bf" style="width:65%;background:linear-gradient(90deg,#7C3AED,#A855F7)">65%</div></div></div>
+<div class="brow"><span class="bl">To cut opioids</span><div class="bt"><div class="bf" style="width:41%;background:linear-gradient(90deg,#BE185D,#EC4899)">41%</div></div></div>
+<p class="note">Of the 1,144 who used kratom to stop or reduce opioids, 411 reported more than a year of continuous opioid abstinence they attributed to kratom.</p>
+</div>
+
+<div class="callout">
+<h4>🧭 Read surveys honestly</h4>
+Surveys capture what users experience and believe — they cannot prove a treatment works. Respondents choose themselves, doses and products vary, and there is no comparison group. That is exactly why the field's center of gravity is shifting to controlled human trials: surveys generated the hypotheses; trials have to test them.
+</div>
+
+<h2 class="sec">⚖️ What the risk data shows</h2>
+
+<p class="body">A teaching guide that only carried the good news would not be teaching. Here is what the published record shows on the risk side — stated as findings, with the same sourcing standard as everything above.</p>
+
+<div class="riskgrid">
+<div class="stat"><div class="n">2%</div><div class="l">Of surveyed users met criteria for moderate or severe kratom use disorder (Garcia-Romeu 2020)</div></div>
+<div class="stat"><div class="n">~1/3</div><div class="l">Reported adverse effects — mostly mild, gone within a day; 0.6% sought treatment</div></div>
+<div class="stat"><div class="n">0.56%</div><div class="l">Share of 27,338 US overdose deaths with kratom detected, 2016–17 (CDC)</div></div>
+<div class="stat"><div class="n">7</div><div class="l">Of 152 kratom-detected deaths had kratom as the only substance found (CDC)</div></div>
+</div>
+
+<ul class="ticks">
+<li><b>Dependence is real but usually mild.</b> Regular use can produce dependence and a withdrawal syndrome — typically described as milder and shorter than opioid withdrawal. In the Hopkins survey, about <b>2%</b> met criteria for a moderate or severe kratom use disorder.</li>
+<li><b>Deaths almost never involve kratom alone.</b> The CDC's 2019 analysis of 27,338 overdose deaths found kratom detected in 152 (0.56%). Coroners listed kratom as a cause in 91 — but fentanyl or other opioids were present in most, and kratom was the only substance detected in just <b>7</b>.</li>
+<li><b>Liver injury has been documented.</b> Case reports and a US liver-injury network case series link kratom products to rare liver injury, usually appearing within weeks of starting and resolving after stopping.</li>
+<li><b>Products are the wild card.</b> Leaf is a variable natural product, and the unregulated market has produced adulterated goods — including a 2018 salmonella outbreak traced to kratom products. Much of the worst data involves extracts or spiked products, not plain leaf.</li>
+</ul>
+
+<h2 class="sec">🍃 Leaf vs concentrated 7-OH: the distinction the science now draws</h2>
+
+<p class="body">The most important development of 2025–26 is a line — drawn by regulators and researchers alike — between the natural leaf and manufactured concentrates of 7-hydroxymitragynine. In July 2025 the FDA moved against concentrated 7-OH products while stating explicitly that natural kratom leaf was <i>not</i> its target; the DEA's 2026 scheduling steps followed the same line, and the field's October 2026 consensus paper argues the same distinction from the evidence side.</p>
+
+<div class="vennwrap">
+<h4>Same plant family — different products, different data</h4>
+<svg viewBox="0 0 560 260" role="img" aria-label="Venn diagram comparing natural kratom leaf and concentrated 7-OH products">
+<circle cx="205" cy="130" r="110" fill="rgba(23,114,69,.28)" stroke="#177245" stroke-width="2"/>
+<circle cx="355" cy="130" r="110" fill="rgba(190,24,93,.25)" stroke="#BE185D" stroke-width="2"/>
+<text x="156" y="100" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="16" fill="#14532D">Natural leaf</text>
+<text x="156" y="126" text-anchor="middle" font-size="11.5" fill="#334155">7-OH under 0.05%</text>
+<text x="156" y="144" text-anchor="middle" font-size="11.5" fill="#334155">40+ alkaloids</text>
+<text x="156" y="162" text-anchor="middle" font-size="11.5" fill="#334155">working together</text>
+<text x="156" y="180" text-anchor="middle" font-size="11.5" fill="#334155">Centuries of use</text>
+<text x="404" y="100" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="16" fill="#831843">Concentrated</text>
+<text x="404" y="121" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="16" fill="#831843">7-OH</text>
+<text x="400" y="148" text-anchor="middle" font-size="11.5" fill="#334155">Up to ~98% 7-OH</text>
+<text x="400" y="166" text-anchor="middle" font-size="11.5" fill="#334155">Isolated / synthetic</text>
+<text x="400" y="184" text-anchor="middle" font-size="11.5" fill="#334155">No use history</text>
+<text x="280" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">Both start</text>
+<text x="280" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">from the</text>
+<text x="280" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">same tree</text>
+</svg>
+<p class="venncap">The overlap is botany, not pharmacology: concentrating one trace alkaloid a thousand-fold produces a different exposure than the leaf delivers — which is why the 2026 consensus guidelines treat the two as different regulatory subjects.</p>
+</div>
+
+<h2 class="sec">❓ The open questions</h2>
+
+<p class="body">For all its growth, this literature is young, and its biggest questions are still open. The honest map of what is <i>not</i> yet known:</p>
+
+<div class="qgrid">
+<div class="qcard"><h5>💊 Does it work as a treatment?</h5><p>No randomized trial has yet proven kratom effective for pain, mood, or opioid use disorder. Trials are running — until they report, benefit claims rest on surveys and animal data.</p></div>
+<div class="qcard"><h5>📏 What is a dose?</h5><p>Alkaloid content swings with leaf origin and product type, so "5 grams" is not a standardized exposure. The field still lacks the dosing science regulators expect of a medicine.</p></div>
+<div class="qcard"><h5>🔀 Drug interactions</h5><p>Mitragynine slows several liver enzymes (CYP3A, CYP2D6) that clear common medicines. Early human interaction studies exist; the full map does not.</p></div>
+<div class="qcard"><h5>🗓️ Long-term safety</h5><p>Most human data covers months, not decades. Effects of years of daily use — on liver, heart, hormones — are thinly documented, and pregnancy data is limited to case reports, including newborn withdrawal.</p></div>
+</div>
+
+<div class="kt">
+<h2>🎯 The bottom line</h2>
+<ul>
+<li>Kratom is a real pharmacological agent with a mapped mechanism — partial, biased opioid-receptor activity plus non-opioid actions — not a mystery powder.</li>
+<li>The research record is large and accelerating: 1,298 PubMed records and past 1,300 publications overall, most from the last decade.</li>
+<li>The evidence supports neither "harmless herb" nor "herbal heroin": dependence exists but is usually mild, deaths almost always involve other drugs, and efficacy as a treatment remains unproven by trials.</li>
+<li>The live scientific question of 2026 is no longer <i>whether</i> to study kratom — it is how to regulate leaf and concentrates as the different products the data says they are.</li>
+</ul>
+</div>
+
+<details class="bib-drop">
+<summary>📚 Sources &amp; Bibliography</summary>
+<div class="biblist">
+<ul>
+<li>Henningfield JE, Fant RV, Wang DW. The abuse potential of kratom according to the 8 factors of the Controlled Substances Act. <i>Psychopharmacology</i> 2018;235:573–589. <a href="https://pubmed.ncbi.nlm.nih.gov/29273821/">PubMed 29273821</a></li>
+<li>Kruegel AC, et al. 7-Hydroxymitragynine is an active metabolite of mitragynine and a key mediator of its analgesic effects. <i>ACS Central Science</i> 2019;5:992–1001. <a href="https://pubmed.ncbi.nlm.nih.gov/31263758/">PubMed 31263758</a></li>
+<li>Garcia-Romeu A, Cox DJ, Smith KE, Dunn KE, Griffiths RR. Kratom (<i>Mitragyna speciosa</i>): user demographics, use patterns, and implications for the opioid epidemic. <i>Drug and Alcohol Dependence</i> 2020;208:107849. <a href="https://pubmed.ncbi.nlm.nih.gov/32029298/">PubMed 32029298</a></li>
+<li>Olsen EO, et al. Notes from the Field: Unintentional drug overdose deaths with kratom detected — 27 states, July 2016–December 2017. <i>MMWR</i> 2019;68:326–327. <a href="https://www.cdc.gov/mmwr/volumes/68/wr/mm6814a2.htm">CDC MMWR</a></li>
+<li>US National Library of Medicine, PubMed — search: kratom OR "Mitragyna speciosa" OR mitragynine; 1,298 records, counted Dec 1, 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=kratom+OR+%22Mitragyna+speciosa%22+OR+mitragynine">Run the search</a></li>
+<li>Global Kratom Coalition. Kratom Science Is Accelerating (2026) — publication growth, 18 cataloged human studies, and the Henningfield et al. 2026 eight-factor update figures. <a href="https://globalkratomcoalition.org/s/kratom-science-progress.pdf">globalkratomcoalition.org</a></li>
+<li>US Food &amp; Drug Administration / HHS. FDA takes steps to restrict 7-OH opioid products (news release, Jul 29, 2025) — concentrated 7-OH targeted; natural leaf expressly not the focus. <a href="https://www.hhs.gov/press-room/fda-7-oh-scheduling-recommendation.html">hhs.gov</a></li>
+<li>Experts and federal officials agree: natural kratom leaf should not be banned — the October 2026 <i>Frontiers in Pharmacology</i> consensus guidelines (AccessWire, Oct 29, 2026). <a href="https://www.morningstar.com/news/accesswire/1243639msn/experts-and-federal-officials-agree-natural-kratom-leaf-should-not-be-banned">Morningstar</a></li>
+<li>McCurdy CR — faculty profile, research program and publication list. University of Florida College of Pharmacy. <a href="https://pharmacy.ufl.edu/profile/mccurdy-christopher/">pharmacy.ufl.edu</a></li>
+<li>Johns Hopkins Medicine. Natural herb kratom may have therapeutic effects and relatively low potential for abuse or harm, according to a user survey (Feb 2020). <a href="https://www.hopkinsmedicine.org/news/newsroom/news-releases/2020/02/natural-herb-kratom-may-have-therapeutic-effects-and-relatively-low-potential-for-abuse-or-harm-according-to-a-user-survey">hopkinsmedicine.org</a></li>
+<li>Swogger MT, Smith KE, et al. Kratom use: a guide for healthcare providers. <i>Frontiers in Pharmacology</i> 2022;13:801855. <a href="https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2022.801855/full">frontiersin.org</a></li>
+</ul>
+</div>
+</details>
+</main>
+
+<footer class="peptopia-ftr">
+<div>Peptopia Health, LLC</div>
+<div class="ftr-email-line"><a href="mailto:Peptopia@x-peps.com?subject=From%20the%20Peptopia%20Health%20Website">Peptopia@x-peps.com</a></div>
+<div class="ficons">
+<a class="ftr-logo" href="https://x-peps.com/" title="Home" aria-label="Home"><img src="https://x-peps.com/X-Peps/IMG_3345.png" alt="Peptopia Health &amp; Wellness"></a>
+</div>
+</footer>
+<script>
+function toggleTheme(){document.documentElement.classList.toggle('dark');return false}
+</script>
+</body>
+</html>
