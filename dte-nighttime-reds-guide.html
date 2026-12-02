@@ -172,7 +172,7 @@ img,svg{max-width:100%}
 </style>
 </head><body>
 <div class="wrap">
-<div class="nr-toprow"><a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" title="Kratom Reviews" aria-label="Kratom Reviews"><img src="https://x-peps.com/btn-home-holo.png" alt="Kratom Reviews"></a><button type="button" class="gd-ico" id="gdSearch" title="Search this guide" aria-label="Search">🔍</button><span class="gd-date" title="Date built">📅 Nov 30, 2026</span><button type="button" class="gd-ico" id="gdTheme" title="Toggle dark theme" aria-label="Toggle theme">🌙</button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button></div>
+<header class="nr-toprow"><a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" title="Kratom Reviews" aria-label="Kratom Reviews"><img src="https://x-peps.com/btn-home-holo.png" alt="Kratom Reviews"></a><button type="button" class="gd-ico" id="gdSearch" title="Search this guide" aria-label="Search">🔍</button><span class="gd-date" title="Date built">📅 Nov 30, 2026</span><button type="button" class="gd-ico theme-toggle" id="gdTheme" title="Toggle dark theme" aria-label="Toggle theme">🌙</button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button></header>
 
 
 <div class="hdr">
@@ -345,4 +345,8 @@ res.addEventListener('click',function(){box.classList.remove('open');});
 document.getElementById('gdTheme').addEventListener('click',function(){document.documentElement.classList.toggle('dark');});
 })();
 </script>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #1E3A5F */
+html:not(.dark) body,html[data-theme="light"] body{background:#E2E5EA !important}
+</style>
 </body></html>
