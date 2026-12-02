@@ -235,12 +235,16 @@ table{max-width:100%}
     <li><a href="#epidemiology">Epidemiology</a></li>
     <li><a href="#etiology">Etiology — Why It Happens</a></li>
     <li><a href="#presentation">Clinical Presentation — The Alter System</a></li>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
     <li><a href="#course">Developmental Course</a></li>
     <li><a href="#differential">Differential Diagnosis</a></li>
     <li><a href="#ptsd">Comorbidity Focus — PTSD</a></li>
     <li><a href="#assessment">Assessment</a></li>
     <li><a href="#treatment">Treatment — Phase-Oriented Trauma Therapy</a></li>
     <li><a href="#cases">Famous Cases</a></li>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
     <li><a href="#nursing">Nursing Care — VA Inpatient Focus</a></li>
     <li><a href="#takeaways">Key Takeaways — Exam Review</a></li>
     <li><a href="#sources">Sources &amp; Further Reading</a></li>
@@ -394,6 +398,8 @@ table{max-width:100%}
 <div class="colorband" id="course">
   <h2>Developmental Course</h2>
   <p>Onset at Five to Ten, Recognition in Adulthood</p>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
   <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">⏱️</button>
 </div>
 <div class="wcsec">
@@ -630,7 +636,8 @@ table{max-width:100%}
 
 <!-- ================= 14. SOURCES ================= -->
 <div class="colorband" id="sources">
-  <h2>Sources &amp; Further Reading</h2>
+  <details class="sources-details sweep-sources"><summary>Sources &amp; Further Reading</summary>
+<h2>Sources &amp; Further Reading</h2>
   <p>Guidelines · Reviews · Classic Case Literature</p>
   <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">📚</button>
 </div>
@@ -725,5 +732,10 @@ window.addEventListener('load',fitBands);
 window.addEventListener('resize',fitBandsSoon);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBandsSoon);
 </script>
+
+</details>
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #3D2A6E */
+html:not(.dark) body,html[data-theme="light"] body{background:#E3E1EA !important}
+</style>
 </body>
 </html>

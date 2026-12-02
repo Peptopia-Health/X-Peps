@@ -193,7 +193,7 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 
 <div class="hero">
 <h1>💊 Foundayo: The Once-Daily GLP-1 Pill</h1>
-<p class="sub">Lilly's orforglipron is the first non-peptide oral GLP-1 — no needle, no fridge, no food or water rules. New ACHIEVE data adds cardio protection to 12.4% weight change.</p>
+<p class="sub">Lilly&rsquo;s orforglipron (Foundayo) is the first non-peptide oral GLP-1 &mdash; no needle, no fridge, no food or water rules.</p>
 </div>
 
 <div class="statgrid">
@@ -237,10 +237,13 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 </div>
 
 <p class="body">The access story may be bigger than the trial story. Foundayo's pill formulation is covered under Medicare's Bridge pilot at a flat $50/month copay — no injection training, no cold chain, no prior-auth maze through individual Part D plans. For the 20 million seniors who could be eligible, a once-daily pill at $50 a month changes the math completely.</p>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
 
 <p class="body">What to watch: real-world uptake against the injectables, whether commercial payers match the Bridge pricing, and how fast Lilly can scale small-molecule manufacturing — the one bottleneck peptides never had to solve.</p>
 
 <div class="bib">
+<details class="sources-details sweep-sources"><summary>Sources</summary>
 <h2>Sources</h2>
 <ul>
 <li>Orforglipron FDA approval overview: <a href="https://peptideshive.com/blog/orforglipron-oral-glp1-fda-approval-2026">peptideshive.com</a></li>
@@ -248,6 +251,8 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <li>Ongoing trial coverage: <a href="https://www.biotechreality.com/tag/orforglipron">biotechreality.com/tag/orforglipron</a></li>
 </ul>
 </div>
+
+</details>
 </main>
 <footer class="peptopia-ftr">
 <div>&copy; 2026 Peptopia Health &bull; All rights reserved</div>
@@ -263,5 +268,8 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 /* Peptopia theme: light default, visit-only toggle (never persisted) */
 function toggleTheme(){document.documentElement.classList.toggle('dark');return false}
 </script>
-<style>.peptopia-hdr{max-width:940px!important}</style></body>
+<style>.peptopia-hdr{max-width:940px!important}</style><style id="sweep-tint">/* pastel page tint (light theme only) — theme #14B8A6 */
+html:not(.dark) body,html[data-theme="light"] body{background:#DFF5F0 !important}
+</style>
+</body>
 </html>
