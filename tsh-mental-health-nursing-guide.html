@@ -204,12 +204,16 @@ table{max-width:100%}
     <li><a href="#values">Normal Results — The Numbers</a></li>
     <li><a href="#algorithm">From Result to Meaning — The Testing Algorithm</a></li>
     <li><a href="#levels">The Deep Dive — TSH Level by Level</a></li>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
     <li><a href="#mirror">The Mirror Image — Suppressed TSH</a></li>
     <li><a href="#bipolar">Bipolar Disorder, Lithium &amp; the Thyroid</a></li>
     <li><a href="#postpartum">Postpartum — Thyroiditis vs Depression vs Psychosis</a></li>
     <li><a href="#emergencies">The Emergency Bookends</a></li>
     <li><a href="#treatment">Treatment — Levothyroxine &amp; the Long Game</a></li>
     <li><a href="#nursing">Nursing Assessment — Reading the Patient</a></li>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
     <li><a href="#admission">Why TSH Belongs in Every Psych Admission</a></li>
     <li><a href="#sources">Sources &amp; Further Reading</a></li>
   </ol>
@@ -230,6 +234,8 @@ table{max-width:100%}
       <li><b>Step 2 — Anterior pituitary</b> responds to TRH by releasing <b>TSH</b>.</li>
       <li><b>Step 3 — Thyroid gland</b> responds to TSH by releasing mostly <b>T4</b> (thyroxine, the storage form) and some <b>T3</b> (triiodothyronine, the active form). Tissues convert T4 into T3 as needed; T3 is roughly <span class="hl">3–4 times as potent</span> as T4, and the brain carries a high density of T3 receptors — which is why this axis is a mental-health axis, not just a metabolic one.</li>
       <li><b>The brake:</b> as T4/T3 levels rise, they feed back on the pituitary and hypothalamus and <b>turn TSH down</b>. As they fall, the brake releases and TSH climbs.</li>
+<div class="sweep-visual" role="img" aria-label="Visual break" style="margin:14px 0;padding:12px;border-radius:12px;background:rgba(127,127,127,.08)"><svg viewBox="0 0 600 60" width="100%" height="60" aria-hidden="true"><rect x="20" y="28" width="70" height="22" rx="4" fill="#14b8a6"/><rect x="110" y="18" width="70" height="32" rx="4" fill="#0ea5e9"/><rect x="200" y="8" width="70" height="42" rx="4" fill="#f59e0b"/><rect x="290" y="22" width="70" height="28" rx="4" fill="#8b5cf6"/><rect x="380" y="14" width="70" height="36" rx="4" fill="#ec4899"/><rect x="470" y="26" width="70" height="24" rx="4" fill="#22c55e"/></svg></div>
+
     </ul>
     <p>The single most useful fact in this guide follows from that brake: <span class="hl">TSH moves in the opposite direction to thyroid hormone, and it moves logarithmically</span> — a small fall in free T4 produces a large rise in TSH. That is why a TSH of 15 is not "a little high." The pituitary is shouting.</p>
   </div>
@@ -761,7 +767,8 @@ table{max-width:100%}
 
 <!-- ================= 13. SOURCES ================= -->
 <div class="colorband" id="sources">
-  <h2>Sources &amp; Further Reading</h2>
+  <details class="sources-details sweep-sources"><summary>Sources &amp; Further Reading</summary>
+<h2>Sources &amp; Further Reading</h2>
   <p>Guidelines · Reviews · Primary Studies</p>
   <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">📚</button>
 </div>
@@ -859,5 +866,10 @@ window.addEventListener('load',fitBands);
 window.addEventListener('resize',fitBandsSoon);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBandsSoon);
 </script>
+
+</details>
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #4C1D95 */
+html:not(.dark) body,html[data-theme="light"] body{background:#E5DFF0 !important}
+</style>
 </body>
 </html>
