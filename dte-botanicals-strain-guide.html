@@ -449,10 +449,10 @@ html.dark .vtc-calm{fill:#00E065}
 .specmark{position:absolute;top:-3px;width:4px;height:26px;background:#111;border-radius:2px;transform:translateX(-50%)}
 .specends{display:flex;justify-content:space-between;font:700 .72rem 'Outfit',sans-serif;color:var(--muted);margin-top:2px}
 .spectag{font-size:.85rem;color:var(--muted);margin-top:2px}
-.tl-legend2{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 16px;margin:10px 0 4px}
-.tl-legend2 .tl-leg{display:flex;align-items:center;gap:7px;font-size:.92rem}
+.tl-legend2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 16px;margin:10px 0 4px}
+.tl-legend2 .tl-leg{display:flex;align-items:center;gap:7px;font-size:.92rem;min-width:0}
 .tl-legend2 .tl-leg i{width:15px;height:15px;border-radius:50%;display:inline-block;flex:none;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -2px 3px rgba(0,0,0,.25);border:1.5px solid rgba(0,0,0,.25)}
-@media(max-width:640px){.tl-legend2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tl-legend2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .basedline{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
 .basedline .legalink{margin-left:auto;color:#08672B}
 .intro-top{border:2.5px solid var(--ib)!important;border-bottom:none!important;border-radius:12px 12px 0 0!important;margin-bottom:0!important}
@@ -2326,7 +2326,7 @@ document.querySelectorAll('.iconrow span').forEach(function(sp){
 
 /* ==== Oct 31 review pass: uniform width + open-by-default model (David) ==== */
 :root{--uw:100%}
-.colorband{width:min(916px,calc(100% - 44px));max-width:100%;margin-left:auto;margin-right:auto}
+.colorband{width:auto;max-width:100%;margin-left:0;margin-right:0}
 .colorband.open{box-shadow:0 0 0 3px rgba(234,88,12,.55)}
 .wcsec{width:var(--uw,auto);max-width:100%;margin-left:auto;margin-right:auto}
 .strain{width:100%}
@@ -3262,7 +3262,7 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
 :root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
-.colorband{width:min(916px,calc(100% - 44px));max-width:100%;margin-left:auto;margin-right:auto}
+.colorband{width:auto;max-width:100%;margin-left:0;margin-right:0}
 .wcsec{width:var(--uw,auto);max-width:100%;margin-left:auto;margin-right:auto}
 .index,.wcqp{width:var(--uw);max-width:100%}
 </style>
@@ -3592,6 +3592,7 @@ details.w8-sources>summary{cursor:pointer;font:700 1rem 'Outfit',sans-serif;padd
 /* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
+.wcsec{overflow-x:auto}
 .panel .pbody{flex-wrap:wrap}
 .panel .pleft,.panel .pright{min-width:0}
 @media (max-width:640px){
