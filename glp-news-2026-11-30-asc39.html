@@ -10,10 +10,10 @@
 <link rel="apple-touch-icon" href="/X-Peps/btn-guides-holo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#F4F6FA;--card:#fff;--t1:#0F172A;--t2:#475569;--t3:#94A3B8;--border:rgba(15,23,42,.1);--pink:#EC4899;--pinkd:#BE185D}
-html.dark{--bg:#0B1120;--card:#0f172a;--t1:#F1F5F9;--t2:#CBD5E1;--t3:#64748B;--border:rgba(255,255,255,.12)}
+:root{--hdr:#c9d4f6;--bg:#e9edfb;--card:#fff;--t1:#0F172A;--t2:#475569;--t3:#94A3B8;--border:rgba(15,23,42,.1);--pink:#EC4899;--pinkd:#BE185D}
+html.dark{--hdr:#0f172a;--bg:#0B1120;--card:#0f172a;--t1:#F1F5F9;--t2:#CBD5E1;--t3:#64748B;--border:rgba(255,255,255,.12)}
 body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7}
-.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:14px 24px}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:5px 24px}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .peptopia-logo{width:46px;height:46px;border-radius:50%;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
 .peptopia-wordmark{display:flex;flex-direction:column;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:var(--t1);line-height:1.15}
@@ -190,8 +190,8 @@ html.dark .peptopia-logo.logo-dark{display:none}
 @media print{.peptopia-nav .peptopia-iconbtn{display:none!important}}
 </style>
 <style id="hdr-fit-css">
-@media(max-width:640px){.peptopia-hdr{padding:10px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
-@media(max-width:400px){.peptopia-hdr{padding:10px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-nav>a.hdrbtn{width:74px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
+@media(max-width:640px){.peptopia-hdr{padding:5px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
+@media(max-width:400px){.peptopia-hdr{padding:5px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-nav>a.hdrbtn{width:74px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -410,7 +410,7 @@ function toggleTheme(){document.documentElement.classList.toggle('dark');return 
 @media(min-width:641px){.hero h1{white-space:nowrap;font-size:clamp(.66rem,2.308vw,1.9rem)}.hero .sub{white-space:nowrap;font-size:clamp(.66rem,1.07vw,1rem)}}
 </style>
 <style id="sweep-tint">/* pastel page tint (light theme only) — theme #14B8A6 */
-html:not(.dark) body,html[data-theme="light"] body{background:#DFF5F0 !important}
+html:not(.dark) body,html[data-theme="light"] body{background:#e9edfb !important}
 </style>
 </body>
 </html>
