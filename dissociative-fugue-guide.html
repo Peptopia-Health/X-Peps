@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FAF8FF; --paper2:#F1EDFB; --ink:#2B2440; --muted:#6E6590;
+  --paper:#e9edfb; --paper2:#F1EDFB; --ink:#2B2440; --muted:#6E6590;
   --purp:#5B21B6; --purp-dk:#4C1D95; --purp-deep:#3B1470;
   --lav:#EDE9FE; --lav2:#DCD0FA; --lavline:#D8CCF5;
   --accent:#EA580C; --line:#DCD2F2;
@@ -183,15 +183,14 @@ html.dark .tlstep::before{border-color:#171126}
 
 <!-- ================= TITLE PAGE ================= -->
 <div class="titlepage" id="top">
-  <header class="wc-toprow">
+  <div class="wc-toprow">
     <div class="kicker">Nursing Education · Mental Health</div>
     <div class="wc-topbtns">
       <span class="wc-tbtn static">📅 October 2026</span>
       <button type="button" class="wc-tbtn" id="fugueThemeBtn" title="Switch light / dark theme">🌙 Theme</button>
-      <a class="wc-tbtn" href="https://x-peps.com/" title="Home" style="text-decoration:none">&#127968; Home</a>
       <button type="button" class="wc-tbtn" onclick="window.print()" title="Print or save as PDF">🖨 Print / PDF</button>
     </div>
-  </header>
+  </div>
   <h1>Dissociative Fugue</h1>
   <div class="subtitle">Health Psychology · Study Guide 01 · Dissociative Disorders</div>
   <p class="sub">Reversible amnesia for identity + sudden unexpected travel + possible new identity.</p>
@@ -665,7 +664,12 @@ table{max-width:100%}
 
 </details>
 <style id="sweep-tint">/* pastel page tint (light theme only) — theme #3D2A6E */
-html:not(.dark) body,html[data-theme="light"] body{background:#E3E1EA !important}
+html:not(.dark) body,html[data-theme="light"] body{background:#e9edfb !important}
+</style>
+
+<style id="hdr397">
+.titlepage{border-radius:14px}
+.wc-toprow{padding-top:5px!important;padding-bottom:5px!important}
 </style>
 </body>
 </html>

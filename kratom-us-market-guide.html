@@ -22,7 +22,7 @@
  --fx-analgesia:#FF073A;--fx-analgesia-dk:#8F0218;--fx-analgesia-lt:#FFC3CC;
  --fx-sleep:#9040FF;--fx-sleep-dk:#3D1FA8;--fx-sleep-lt:#DFD3FF;
  --fx-default:#0090FF;--fx-default-dk:#0057B8;
- --paper:#F7F4EC;--card:#FFFFFF;--ink:#1C2420;--muted:#5A6660;--line:#D9D2C0;
+ --paper:#e7f4e4;--card:#FFFFFF;--ink:#1C2420;--muted:#5A6660;--line:#D9D2C0;
  --accent:#08672B;--deep:#1E4D3B;--orange:var(--fx-energy);--link:#0B5CAD;
  --band-ink:#FFFFFF;--wash:#EFF3EA;--chips-nolaw:#E8E6DF;
  --c-money:var(--fx-energy-dk);--c-money-b:var(--fx-energy);--c-money-lt:var(--fx-energy-lt);
@@ -234,15 +234,14 @@ img,svg{max-width:100%}
 <body id="top">
 
 <div class="titlepage">
- <header class="wc-toprow">
+ <div class="wc-toprow">
   <div class="kicker">Independent Customer Research</div>
   <div class="wc-topbtns">
    <button type="button" class="wc-tbtn" title="November 2026">📅 11/26</button>
    <button type="button" class="wc-tbtn" id="mktThemeBtn" title="Switch light / dark theme" aria-label="Switch light or dark theme">🌙</button>
-   <a class="peptopia-iconbtn" href="https://x-peps.com/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home" width="38" height="38"></a>
-      <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
+   <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
   </div>
- </header>
+ </div>
  <h1>The U.S. <span class="o">Kratom</span> Market</h1>
  <div class="sub">Sales are climbing, users are holding — and the map is redrawing where kratom can be sold.</div>
  <div class="badges">
@@ -660,7 +659,12 @@ var STLAW={"AL":{"name":"Alabama","cite":"Ala. Code § 20-2-23 (2016)","detail":
 })();
 </script>
 <style id="sweep-tint">/* pastel page tint (light theme only) — theme #0A2C4A */
-html:not(.dark) body,html[data-theme="light"] body{background:#DCE1E5 !important}
+html:not(.dark) body,html[data-theme="light"] body{background:#e7f4e4 !important}
+</style>
+
+<style id="hdr397">
+.titlepage{border-radius:14px}
+.wc-toprow{padding-top:5px!important;padding-bottom:5px!important}
 </style>
 </body>
 </html>
