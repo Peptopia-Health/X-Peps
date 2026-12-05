@@ -507,5 +507,36 @@ function toggleTheme(){var d=document.documentElement.classList.toggle('dark');i
 /* Nov 23, 2026: header line == body content width */
 body .peptopia-hdr{width:100%;max-width:900px}
 </style>
+<!-- ===== PGT FLOATING DUO (item 3 adaptation for interactive tools: return + up, no index) ===== -->
+<style id="pgt-duo-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-stack .toc-top{position:static !important;flex:none;margin:0}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-disc{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#a7d3b4 46%,#7fb069);border:2px solid #23402f !important;color:#23402f;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.35)}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+@media print{.pgt-stack{display:none !important}}
+</style>
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-disc pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><svg viewBox="0 0 24 24" width="19" height="19" style="display:block" aria-hidden="true"><g transform="rotate(-90 12 12)"><path d="M12 2.5 21.5 12h-6v9.5h-7V12h-6Z" fill="currentColor"/></g></svg></button>
+  <button type="button" class="pgt-btn pgt-disc pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="19" height="19" style="display:block" aria-hidden="true"><path d="M12 2.5 21.5 12h-6v9.5h-7V12h-6Z" fill="currentColor"/></svg></button>
+</div>
+<script>
+(function(){
+  var stack=document.getElementById('pgtStack'); if(!stack||stack.dataset.done) return; stack.dataset.done='1';
+  var up=document.getElementById('pgtUp');
+  var toc=document.querySelector('.toc-top');
+  if(toc){ stack.appendChild(toc); } else if(up){ up.hidden=false; }
+  if(up){ up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  var ret=document.getElementById('pgtReturn'), pos=null;
+  try{ var sv=sessionStorage.getItem('pgtPos'); if(sv!==null && sv!==''){ var n=parseInt(sv,10); if(!isNaN(n)){ pos=n; ret.hidden=false; } } }catch(e){}
+  function arm(){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; try{ sessionStorage.setItem('pgtPos',String(pos)); }catch(e){} }
+  document.addEventListener('click',function(ev){
+    var t=ev.target; var a=(t&&t.closest)?t.closest('a[href^="#"]'):null;
+    if(a && !a.classList.contains('toc-top')) arm();
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null){ window.scrollTo({top:pos,behavior:'smooth'}); } });
+})();
+</script>
+<!-- ===== /PGT FLOATING DUO ===== -->
 </body>
 </html>
