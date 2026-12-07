@@ -133,8 +133,8 @@ table.grid tr:nth-child(even) td{background:#fbf9f3}
 .biblio li{margin:6px 0;font-size:14px}
 .biblio a{color:var(--accent);word-break:break-all}
 footer.site{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 40px}
-.toc-top{position:fixed;bottom:18px;right:18px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#a7d3b4 46%,#7fb069);border:2px solid #08672B;color:#08672B;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.35);z-index:50}
-@media print{.toc-top,.print-btn{display:none}.strain,.panel{break-inside:avoid}}
+
+@media print{.print-btn{display:none}.strain,.panel{break-inside:avoid}}
 .print-btn{position:fixed;top:18px;right:18px;background:#08672B;color:#fff;border:0;border-radius:999px;
   padding:12px 20px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
   box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50}
@@ -152,85 +152,44 @@ footer.site{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 4
 .subtitle{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:600;font-size:clamp(20px,3vw,30px);color:#1f6f5c;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px}
 .affil{display:inline-block;margin-top:18px;font-size:13.5px;color:var(--muted);border:1px dashed #c9bd9d;border-radius:999px;padding:7px 18px;background:#fff}
 .leafdiv{text-align:center;color:#b9ac8d;font-size:20px;letter-spacing:14px;margin:30px 0 10px}
-/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
-.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:14px 24px;position:relative;z-index:50}
-.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
-.peptopia-wordmark{display:flex;flex-direction:column;font:800 1.02rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
+/* ===== STANDARD HEADER — slim rounded bar, guides soft-leaf family (Dec 4, 2026 standard; chrome ruling: this is the ONLY header system in the file) ===== */
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#c2e2ba;border-radius:14px;padding:5px 12px;margin:0 auto 10px;max-width:960px;box-sizing:border-box}
+html.dark .peptopia-hdr{background:#131711}
+.peptopia-brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.peptopia-logo{width:38px;height:38px;border-radius:50%;flex:none;display:block}
+.peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 'Outfit',sans-serif;letter-spacing:.14em;color:#1e1b4b}
 html.dark .peptopia-wordmark{color:#f1f5f9}
-.peptopia-tagline{font-size:.6rem;font-weight:600;letter-spacing:.3em;color:#64748b}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82}
 html.dark .peptopia-tagline{color:#94a3b8}
-.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
-.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
-html.dark .peptopia-nav>a{color:#cbd5e1}
-.peptopia-nav>a:hover{color:#be185d}
-.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
-html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
-.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
-.peptopia-iconbtn svg{width:17px;height:17px}
-.peptopia-hdr .peptopia-nav,.peptopia-ftr .peptopia-ftr-icons{display:none!important}
-
-/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
-.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:14px 24px;position:relative;z-index:50}
-.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
-/* Dark logo (dark circle) shows on LIGHT theme; light logo (light circle) shows on DARK theme */
-.peptopia-logo.logo-light,.ftr-logo .logo-light{display:none}
-html.dark .peptopia-logo.logo-light,html.dark .ftr-logo .logo-light{display:block}
-html.dark .peptopia-logo.logo-dark,html.dark .ftr-logo .logo-dark{display:none}
-.peptopia-wordmark{display:flex;flex-direction:column;font:800 1.02rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
-html.dark .peptopia-wordmark{color:#f1f5f9}
-.peptopia-tagline{font-size:.6rem;font-weight:600;letter-spacing:.3em;color:#64748b}
-html.dark .peptopia-tagline{color:#94a3b8}
-.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
-.peptopia-hdr{padding:10px 12px;gap:8px}
-.peptopia-brand{gap:8px}
-.peptopia-logo{width:38px;height:38px}
-.peptopia-wordmark{font-size:.85rem}
-.peptopia-nav{gap:.6rem}
-.peptopia-nav>a{font-size:.7rem;letter-spacing:.08em}
-.peptopia-iconbtn{width:34px;height:34px;flex:none}
-.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
-html.dark .peptopia-nav>a{color:#cbd5e1}
-.peptopia-nav>a:hover{color:#be185d}
-.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
-.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
-.peptopia-iconbtn svg{width:17px;height:17px}
-.peptopia-nav .peptopia-iconbtn,.peptopia-ftr-icons{display:none!important}
-/* injected standard header CSS */
+.peptopia-nav{display:flex;align-items:center;gap:.55rem}
+.peptopia-hdr .gd-date{font:600 .72rem 'DM Sans',sans-serif;color:#23402f;background:rgba(255,255,255,.55);border-radius:999px;padding:4px 10px;white-space:nowrap}
+html.dark .peptopia-hdr .gd-date{color:#e8f2ea;background:rgba(255,255,255,.08)}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+@media print{.peptopia-hdr{display:none!important}}
 /* ===== Emphatic highlights (David 2026-10-24) ===== */
 .hlr,.hlg,.hlw,.hly,.hlb{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px;border-radius:2px}
 .hlr{background:#fbe3de}.hlg{background:#e0f1e4}.hlw{background:#eef4dc}.hly{background:#fdf0cd}.hlb{background:#e9e2f7}
 /* ===== Raised circular icon buttons (David 2026-10-24) ===== */
 .icobtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--bb) 46%,var(--bm));border:2px solid var(--bd);color:var(--bd);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 2px 4px rgba(0,0,0,.35);font-size:19px;line-height:1}
 /* ---------- Soap Korner flagship additions (wc-) ---------- */
-/* wc-toolbar-fix: keep header theme/print controls visible */
-.peptopia-hdr .peptopia-nav{display:flex!important}
-.peptopia-nav .peptopia-iconbtn{display:inline-flex!important}
 @page{size:Letter;margin:13mm}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.peptopia-hdr,#donut-modal,.wc-datepill{display:none!important}.strain,.wc-card,.wc-stat,.panel,.quote,.popbox,.wc-ev,table,tr{break-inside:avoid!important;page-break-inside:avoid!important}h1,h2,h3,h4{break-after:avoid!important;page-break-after:avoid!important}p,li{orphans:3;widows:3}body{background:#fff!important}a{color:inherit;text-decoration:none}}
 .colorband .bigicon{opacity:1;font-size:42px;background:#F7F4EC;border:2px solid rgba(13,27,20,.45);border-radius:50%;width:78px;height:78px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .titlepage .sub{white-space:nowrap;font-size:clamp(.68rem,3.2vw,1.05rem);max-width:none;font-weight:600;color:#08672B}
 html.dark .titlepage .sub{color:#9CC7A8}
-.wc-datepill{position:fixed;top:18px;right:186px;z-index:9998;background:#08672B;color:#F7F4EC;border-radius:999px;padding:11px 18px;font:700 .85rem/1 'Outfit',system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 4px 14px rgba(20,40,30,.35)}
-@media(max-width:560px){.wc-datepill{right:auto;left:14px;top:66px;padding:8px 14px;font-size:.78rem}}
 .badges a.pill{text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
 .badges a.pill:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(30,77,59,.35)}
 .wc-card[id],.colorband[id],.strain[id]{scroll-margin-top:96px}
 .wc-lablink{display:inline-block;margin-top:6px;font-weight:700;color:#08672B;text-decoration:underline;text-underline-offset:3px}
-.index{min-height:96px;box-sizing:border-box}
-.index ol{display:none}
-.index.open ol{display:block}
-.index .idx-hint{font-size:.78rem;color:#5c6b62;font-weight:600}
-.index.open .idx-hint{display:none}
+.index{display:none}
 .index h2 .icobtn{cursor:pointer}
 .panel .pbody{justify-content:center}
 .peffects{white-space:nowrap;text-align:center;font-weight:700;font-size:clamp(.64rem,1.8vw,.8rem);color:#263238;padding:2px 0 7px}
 .peffects b{color:#08672B}
 .vw-r{color:#E01020;font-weight:800}.vw-w{color:#607D8B;font-weight:800}.vw-g{color:#398555;font-weight:800}.vw-y{color:#B8860B;font-weight:800}
-@media print{.index ol{display:block!important}.index .idx-hint{display:none!important}}
+@media print{.index{display:block!important}.index ol{display:block!important}.index .idx-hint{display:none!important}}
 .wc-stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .wc-stat{flex:1;min-width:140px;background:#fff;border:1px solid var(--line);border-top:5px solid #08672B;border-radius:12px;padding:14px 16px;text-align:center}
 .wc-stat b{display:block;font-size:26px;color:#08672B;line-height:1.1}
@@ -472,9 +431,16 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
 <div id="labModal" class="wc-labmodal" hidden><div class="wc-labbox"><div class="wc-labbar"><span id="labTitle">Lab report</span><span><a id="labOpen" href="#" target="_blank" rel="noopener">Open in a new tab ↗</a><button class="iconbtn" type="button" id="labClose" aria-label="Close lab report"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></span></div><iframe id="labFrame" title="Lab report"></iframe></div></div>
 <div id="logModal" class="wc-logmodal" hidden><div class="wc-logbox"><div class="wc-logbar"><span>📓 Your SpecBuddy Log</span><button class="iconbtn" type="button" id="logClose" aria-label="Close log"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></div><div class="wc-loglist" id="logList"></div><div class="wc-logfoot"><button type="button" class="wc-tbtn" id="logClear">Clear all</button><button type="button" class="wc-tbtn" id="logDone">Close</button></div></div></div>
 <div id="factModal" class="wc-labmodal" hidden><div class="wc-factbox"><div class="wc-labbar"><span id="factTitle">✓ Fact check</span><span><a id="factOpen" href="#" target="_blank" rel="noopener">Open the source ↗</a><button class="iconbtn" type="button" id="factClose" aria-label="Close fact check"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></span></div><div class="wc-factbody"><blockquote id="factQuote"></blockquote><p class="wc-factsrc" id="factSrc"></p></div></div></div>
-<button type="button" class="toc-back" id="wcBackBtn" title="Back to where you were reading" hidden><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><defs><marker id="wcRetArr" viewBox="0 0 16 16" refX="12" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L15 8L1 15z" fill="#08672B"/></marker></defs><path d="M29.1 9.9 A15 15 0 1 1 13.4 13.4" fill="none" stroke="#08672B" stroke-width="6.5" stroke-linecap="round" marker-end="url(#wcRetArr)"/></svg></button>
-<a class="toc-top" href="#top" title="Back to top"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><path d="M24 43 V15" stroke="#08672B" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24 3 L11 20 H37 Z" fill="#08672B"/></svg></a>
+
+
 <div class="wrap">
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/">
+<img class="peptopia-logo" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM GUIDES</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site"><span class="gd-date" title="Guide built November 30, 2026">📅 11/30</span></nav>
+</header>
 
 <!-- ================= TITLE PAGE ================= -->
 <header><div class="titlepage" id="top">
@@ -548,7 +514,6 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
   <h2><button type="button" class="icobtn idx-btn" style="--bb:#e6f2ea;--bm:#9cc7a8;--bd:#08672B" title="Open the index">📖</button> Index <span class="idx-hint">— tap the book to open</span></h2>
   <ol>
     <li><a href="#howto">How to Use This Guide &amp; the Color Map</a></li>
-    <li><a href="#science">Vein Color Feedback</a></li>
     <li><a href="#company">The Company</a></li>
     <li><a href="#catalog">Catalog Snapshot</a></li>
     <li>Strain analyses
@@ -565,19 +530,9 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
     <li><a href="#voices">What Buyers Say</a></li>
     <li><a href="#ordering">Buying, Shipping &amp; Policies</a></li>
     <li><a href="#verdict">The Verdict — Scorecard</a></li>
+    <li><a href="#nova">The Nova Kratom Connection</a></li>
     <li><a href="#biblio">Sources &amp; Bibliography</a></li>
   </ol>
-    </li>
-    <li><a href="#matrix">Master Comparison Matrix</a></li>
-    <li><a href="#coa">Alkaloid &amp; Lab Reference (COAs)</a></li>
-    <li><a href="#sourcing">Sourcing — Where the Leaf Grows</a></li>
-    <li><a href="#value">Price &amp; Value — What a Gram Costs</a></li>
-    <li><a href="#voices">What Buyers Say</a></li>
-    <li><a href="#ordering">Buying, Shipping &amp; Policies</a></li>
-    <li><a href="#verdict">The Verdict — Scorecard</a></li>
-    <li><a href="#biblio">Sources &amp; Bibliography</a></li>
-  </ol>
-  </div>
 </div>
 
 <!-- ================= HOW TO USE ================= -->
@@ -672,38 +627,6 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
   </ul>
 </div>
 
-<!-- ================= SCIENCE NOTE ================= -->
-<div class="colorband band-neutral" id="science">
-  <h2>Vein Color Feedback</h2>
-  <p>Community Reports · Recorded as Fact</p>
-  <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">🔬</button>
-</div>
-<div class="catintro">
-  <p>The color system is the community's own language: <span class="vw-r">reds</span> for winding down, <span class="vw-w">whites</span> for lift-off, <span class="vw-g">greens</span> for
-  the all-day middle, <span class="vw-y">golds and yellows</span> for mellow warmth. Across years of community reports on this leaf, consumers consistently describe <span class="hlg">distinct, reproducible
-  effect profiles per color</span>. Those reports are <b>the factual record this guide is built on</b>.</p>
-  <p><b>What lab work adds to the picture:</b> Soap Korner keeps a public <b>lab-test archive</b> of dated
-third-party reports — alkaloid and heavy-metals panels, strain by strain — and states that it participates in the
-<b>American Kratom Association’s GMP Standards Program</b>. The archive’s newest entries are from <b>2024</b>, and the
-product pages themselves carry <b>no mitragynine percentage</b>, so the numbers in this guide are thinner than the
-vendor’s reputation suggests. Where the vendor has put a batch figure on the public record — answering a buyer review
-in May 2026, it cited <b>Green MD at approximately 1.86% mitragynine</b> against <b>Super Red at approximately
-0.96%</b> — the spread itself is the finding: <span class="hlg">batch potency at this vendor varies, measurably</span>.
-That is a measured finding about <i>major-alkaloid percentages</i>, not a verdict on the colors themselves. Why leaf
-presents so differently by color in consumers’ hands — minor alkaloids, curing, grind, leaf maturity — remains an open
-research question. The community’s answer is simpler: <b><span class="hlg">the colors present differently, reliably,
-and usefully.</span></b> This guide treats those consumer reports as its primary evidence and presents them without
-speculation.</p>
-<p><b>One more thing the community itself repeats:</b> effects vary — often significantly — from one person to the next. Hydration, hours of sleep, other medications, body chemistry, tolerance, and even a recent meal all change how the same leaf from the same harvest presents. Two buyers can split one bag and file two different reports, and both are telling the truth. Read every profile in this guide — this section included — as the center of a range, not a promise.</p>
-<table class="wc-table">
-<tr><th>Vein</th><th>How the Community Describes It</th></tr>
-<tr><td><span class="vw-r"><b>Reds</b></span></td><td>For winding down</td></tr>
-<tr><td><span class="vw-w"><b>Whites</b></span></td><td>For lift-off</td></tr>
-<tr><td><span class="vw-g"><b>Greens</b></span></td><td>The all-day middle</td></tr>
-<tr><td><span class="vw-y"><b>Golds &amp; Yellows</b></span></td><td>For mellow warmth</td></tr>
-</table>
-</div>
-
 <!-- ================= COMPANY ================= -->
 <div class="colorband band-neutral" id="company">
   <h2>The Company</h2>
@@ -733,7 +656,7 @@ whole so the reader can weigh both parts of it.</p>
 <tr><td><b>Selling kratom since</b></td><td><b>2014</b> — family-owned and operated</td></tr>
 <tr><td><b>Home</b></td><td>Colorado Springs, Colorado</td></tr>
 <tr><td><b>Storefront</b></td><td>1530 S Nevada Ave, Colorado Springs, CO 80905</td></tr>
-<tr><td><b>Ships from</b></td><td>1510 Quail Lake Loop Ste. B, Colorado Springs, CO 80906 — the from-address printed on our invoice</td></tr>
+<tr><td><b>Ships from</b></td><td>1510 Quail Lake Loop Ste. B, Colorado Springs, CO 80906 — the vendor’s published ship-from address</td></tr>
 <tr><td><b>Catalog</b></td><td><b>82</b> products · <b>40+</b> strains (December 7, 2026 re-check)</td></tr>
 <tr><td><b>Buyer record</b></td><td><b>4.9 out of 5</b> across roughly <b>4,368</b> Trustpilot reviews</td></tr>
 <tr><td><b>Lab record</b></td><td>Public archive of dated third-party reports; newest entries from <b>2024</b></td></tr>
@@ -753,9 +676,7 @@ whole so the reader can weigh both parts of it.</p>
 <li><b>House originals</b> — named blends and proprietary strains (Maui Kanu, Trifecta, Big Kahuna, Night Cap) that exist nowhere else.</li>
 <li><b>Beyond kratom</b> — hemp products and the soaps and body care the company is named for.</li>
 </ul>
-<p><b>5 strain cards</b> follow — the five strains in our first Soap Korner order (order Soap138618, November 29,
-2026), chosen off the powder shelf and the house-originals list. The full 40+ strain catalog is the vendor’s;
-this guide cards what we have actually bought, and says so.</p>
+<p><b>5 strain cards</b> follow — five strains chosen off the powder shelf and the house-originals list. The full 40+ strain catalog is the vendor’s; this guide cards a representative five, and says so plainly.</p>
 <h4>Also in the Family — The Rest of the Powder Shelf</h4>
 <p>Every other powder listing in the live catalog at the December 7, 2026 re-check — <b>37 listings</b> that carry no card of their own in this guide, recorded here so no strain the vendor sells is simply absent. Forms are as listed on the vendor's own store.</p>
 <table class="wc-table">
@@ -804,17 +725,17 @@ this guide cards what we have actually bought, and says so.</p>
   <p>White Koa · Super Green · Gold Maeng Da</p>
   <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">🌿</button>
 </div>
-<div class="catintro"><b>The Powder Shelf</b> is the classic kratom shelf — single strains by vein color, the same shelf every vendor in this series is judged on. Soap Korner stocks 40+ of them; the three cards below are the three that came home in our first order: the white, the green, and the gold.</div>
+<div class="catintro"><b>The Powder Shelf</b> is the classic kratom shelf — single strains by vein color, the same shelf every vendor in this series is judged on. Soap Korner stocks 40+ of them; the three cards below are the white, the green, and the gold.</div>
 <div class="strain white" id="strain-white-koa">
   <div class="strain-head"><h3><span class="donut-trigger" data-strain="{&quot;vein&quot;: &quot;white&quot;, &quot;effects&quot;: [[&quot;mood&quot;, 30], [&quot;energy&quot;, 38], [&quot;calm&quot;, 16], [&quot;relief&quot;, 16]], &quot;caption&quot;: &quot;the bright white \u2014 a finely milled morning leaf&quot;}" title="View effect chart" style="cursor:pointer;margin-right:8px;"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;" aria-hidden="true"><path d="M12 2 A10 10 0 0 1 22 12 L17.5 12 A5.5 5.5 0 0 0 12 6.5 Z" style="fill:var(--fx-energy)" stroke="#9a9a9a" stroke-width="0.8"/><path d="M22 12 A10 10 0 0 1 12 22 L12 17.5 A5.5 5.5 0 0 0 17.5 12 Z" style="fill:var(--fx-mood)"/><path d="M12 22 A10 10 0 0 1 2 12 L6.5 12 A5.5 5.5 0 0 0 12 17.5 Z" style="fill:var(--fx-focus)"/><path d="M2 12 A10 10 0 0 1 12 2 L12 6.5 A5.5 5.5 0 0 0 6.5 12 Z" style="fill:var(--fx-calm)"/></svg></span>White Koa</h3><a class="batch" href="#powders" title="Jump to this line">White Vein · Single Strain</a></div>
   <div class="strain-body"><div class="tplt-gfx"><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect wheel"><circle cx="170" cy="183" r="155" fill="#fff" stroke="#e7e7e7" stroke-width="2"/><path d="M170,183 L170.0,28.0 A155,155 0 0 1 317.4,230.9 Z" fill="#0090FF"/><path d="M170,183 L317.4,230.9 A155,155 0 0 1 29.8,249.0 Z" fill="#FF6700"/><path d="M170,183 L29.8,249.0 A155,155 0 0 1 39.1,99.9 Z" fill="#00E065"/><path d="M170,183 L39.1,99.9 A155,155 0 0 1 170.0,28.0 Z" fill="#FF073A"/><text x="246.9" y="127.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="246.9" y="149.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">30%</text><text x="176.0" y="277.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="176.0" y="299.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">38%</text><text x="75.2" y="177.0" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="75.2" y="199.0" text-anchor="middle" font-size="17" font-weight="700" fill="#111">16%</text><text x="124.2" y="99.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="124.2" y="121.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">16%</text></svg></div><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect bubble cluster"><circle cx="236.5" cy="131.9" r="59.2" fill="#0090FF" fill-opacity=".88" stroke="#0057B8" stroke-width="1.5"/><text x="236.5" y="127.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="236.5" y="149.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">30%</text><circle cx="171.3" cy="249.2" r="75.0" fill="#FF6700" fill-opacity=".88" stroke="#C25200" stroke-width="1.5"/><text x="171.3" y="245.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="171.3" y="267.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">38%</text><circle cx="92.4" cy="177.4" r="31.6" fill="#00E065" fill-opacity=".88" stroke="#007A3D" stroke-width="1.5"/><text x="92.4" y="173.4" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="92.4" y="195.4" text-anchor="middle" font-size="17" font-weight="700" fill="#111">16%</text><circle cx="145.7" cy="142.5" r="31.6" fill="#FF073A" fill-opacity=".88" stroke="#8F0218" stroke-width="1.5"/><line x1="145.7" y1="111.0" x2="145.7" y2="30" stroke="#111" stroke-width="1.6"/><circle cx="145.7" cy="111.0" r="2.6" fill="#111"/><text x="145.7" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief 16%</text></svg></div></div><div class="tplt-bars"><div class="tplt-bartitle">Speed</div><div class="tplt-bar tplt-speed"><div class="tplt-dot" style="left:85%"></div></div><div class="tplt-scaleline"><span>🐢 SLOW</span><span class="tplt-mid">Guide spectrum position: <b><a href="#specmap" style="color:inherit;text-decoration:underline dotted">Fast</a></b></span><span>FAST ⚡</span></div><div class="tplt-bartitle">Hours · 3–4h</div><div class="tplt-bar tplt-hours"><div class="tplt-dot" style="left:70%"></div></div><div class="tplt-ticks"><span style="left:0%">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:99%">5</span></div></div>
     
-    <p>Powder — <b>250G</b> arrived <b>free</b> in our first order (a $0.00 line — the vendor’s free-sample habit at full-bag size) · catalog range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
+    <p>Powder — <b>250G</b> at <b>$25</b> list · the free-sample habit reviewers describe is documented at full-bag size · catalog range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
     <h4>🌿 The leaf</h4>
     <p>The vendor’s own description is a study in restraint: a finely milled, single-ingredient powder from carefully selected Southeast Asian leaf, dried and ground with no additives, fillers, or artificial ingredients, and packaged with an emphasis on cleanliness and consistency. White-vein leaf is the community’s morning color — the brisk, bright end of the spectrum — and White Koa is Soap Korner’s entry on that shelf.</p>
     <h4>💬 What the community reports</h4>
     <p>No strain-specific reviews were found for this strain in the public record — the buyer file on Soap Korner covers the company, not this leaf (see <a href="#voices">What Buyers Say</a>). This card rests on the vendor’s own published description and the vein’s community color profile.</p>
-    <div class="popbox">The free bag: our first White Koa arrived as a $0.00 line on the order — the free-sample habit reviewers describe, at full <b>250G</b> size.</div>
+    <div class="popbox">The free bag: buyer reviews repeatedly mention a free sample in the box — a habit the vendor’s own pages do not promise.</div>
     <h4><a class="wc-labref" href="#coa">🧪 Lab notes</a></h4>
     <div class="coa-note">Soap Korner publishes dated third-party lab reports on its <a href="https://soapkorner.com/lab-tests/" target="_blank" rel="noopener">Lab Tests page</a>; no report for this strain is in the current archive and the product page carries no mitragynine percentage. The blank is recorded as published, not filled in.</div>
   </div>
@@ -823,7 +744,7 @@ this guide cards what we have actually bought, and says so.</p>
   <div class="strain-head"><h3><span class="donut-trigger" data-strain="{&quot;vein&quot;: &quot;green&quot;, &quot;effects&quot;: [[&quot;mood&quot;, 32], [&quot;energy&quot;, 30], [&quot;calm&quot;, 20], [&quot;relief&quot;, 18]], &quot;caption&quot;: &quot;the house best-seller \u2014 vivid green, finely ground&quot;}" title="View effect chart" style="cursor:pointer;margin-right:8px;"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;" aria-hidden="true"><path d="M12 2 A10 10 0 0 1 22 12 L17.5 12 A5.5 5.5 0 0 0 12 6.5 Z" style="fill:var(--fx-energy)" stroke="#9a9a9a" stroke-width="0.8"/><path d="M22 12 A10 10 0 0 1 12 22 L12 17.5 A5.5 5.5 0 0 0 17.5 12 Z" style="fill:var(--fx-mood)"/><path d="M12 22 A10 10 0 0 1 2 12 L6.5 12 A5.5 5.5 0 0 0 12 17.5 Z" style="fill:var(--fx-focus)"/><path d="M2 12 A10 10 0 0 1 12 2 L12 6.5 A5.5 5.5 0 0 0 6.5 12 Z" style="fill:var(--fx-calm)"/></svg></span>Super Green</h3><a class="batch" href="#powders" title="Jump to this line">Green Vein · The Top Seller</a></div>
   <div class="strain-body"><div class="tplt-gfx"><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect wheel"><circle cx="170" cy="183" r="155" fill="#fff" stroke="#10c000" stroke-width="2"/><path d="M170,183 L170.0,28.0 A155,155 0 0 1 310.2,249.0 Z" fill="#0090FF"/><path d="M170,183 L310.2,249.0 A155,155 0 0 1 63.9,296.0 Z" fill="#FF6700"/><path d="M170,183 L63.9,296.0 A155,155 0 0 1 29.8,117.0 Z" fill="#00E065"/><path d="M170,183 L29.8,117.0 A155,155 0 0 1 170.0,28.0 Z" fill="#FF073A"/><text x="250.2" y="132.1" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="250.2" y="154.1" text-anchor="middle" font-size="17" font-weight="700" fill="#111">32%</text><text x="187.8" y="276.3" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="187.8" y="298.3" text-anchor="middle" font-size="17" font-weight="700" fill="#111">30%</text><text x="76.7" y="200.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="76.7" y="222.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">20%</text><text x="119.1" y="102.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="119.1" y="124.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">18%</text></svg></div><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect bubble cluster"><circle cx="228.4" cy="127.2" r="75.0" fill="#0090FF" fill-opacity=".88" stroke="#0057B8" stroke-width="1.5"/><text x="228.4" y="123.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="228.4" y="145.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">32%</text><circle cx="192.1" cy="267.7" r="70.3" fill="#FF6700" fill-opacity=".88" stroke="#C25200" stroke-width="1.5"/><text x="192.1" y="263.7" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="192.1" y="285.7" text-anchor="middle" font-size="17" font-weight="700" fill="#111">30%</text><circle cx="111.6" cy="182.6" r="46.9" fill="#00E065" fill-opacity=".88" stroke="#007A3D" stroke-width="1.5"/><text x="111.6" y="178.6" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="111.6" y="200.6" text-anchor="middle" font-size="17" font-weight="700" fill="#111">20%</text><circle cx="116.0" cy="93.7" r="42.2" fill="#FF073A" fill-opacity=".88" stroke="#8F0218" stroke-width="1.5"/><line x1="116.0" y1="51.5" x2="116.0" y2="30" stroke="#111" stroke-width="1.6"/><circle cx="116.0" cy="51.5" r="2.6" fill="#111"/><text x="116.0" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief 18%</text></svg></div></div><div class="tplt-bars"><div class="tplt-bartitle">Speed</div><div class="tplt-bar tplt-speed"><div class="tplt-dot" style="left:68%"></div></div><div class="tplt-scaleline"><span>🐢 SLOW</span><span class="tplt-mid">Guide spectrum position: <b><a href="#specmap" style="color:inherit;text-decoration:underline dotted">Mid</a></b></span><span>FAST ⚡</span></div><div class="tplt-bartitle">Hours · 3–4h</div><div class="tplt-bar tplt-hours"><div class="tplt-dot" style="left:70%"></div></div><div class="tplt-ticks"><span style="left:0%">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:99%">5</span></div></div>
     
-    <p>Powder — <b>250G</b> <b>$15</b> (our order, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
+    <p>Powder — <b>250G</b> <b>$15</b> (build-day sale price, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
     <h4>🌿 The leaf</h4>
     <p>Soap Korner calls out the color first: a vivid, intense green the vendor reads as the sign of a rich alkaloid makeup, processed to highlight the strain’s potent characteristics — “an enhanced version of the traditional Green strains.” It is, by the vendor’s own account in a public review reply, the company’s top-selling strain.</p>
     <h4>💬 What the community reports</h4>
@@ -837,7 +758,7 @@ this guide cards what we have actually bought, and says so.</p>
   <div class="strain-head"><h3><span class="donut-trigger" data-strain="{&quot;vein&quot;: &quot;gold&quot;, &quot;effects&quot;: [[&quot;mood&quot;, 28], [&quot;energy&quot;, 14], [&quot;calm&quot;, 30], [&quot;relief&quot;, 28]], &quot;caption&quot;: &quot;the premium gold \u2014 a specialized cure, built for seasoned users&quot;}" title="View effect chart" style="cursor:pointer;margin-right:8px;"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;" aria-hidden="true"><path d="M12 2 A10 10 0 0 1 22 12 L17.5 12 A5.5 5.5 0 0 0 12 6.5 Z" style="fill:var(--fx-energy)" stroke="#9a9a9a" stroke-width="0.8"/><path d="M22 12 A10 10 0 0 1 12 22 L12 17.5 A5.5 5.5 0 0 0 17.5 12 Z" style="fill:var(--fx-mood)"/><path d="M12 22 A10 10 0 0 1 2 12 L6.5 12 A5.5 5.5 0 0 0 12 17.5 Z" style="fill:var(--fx-focus)"/><path d="M2 12 A10 10 0 0 1 12 2 L12 6.5 A5.5 5.5 0 0 0 6.5 12 Z" style="fill:var(--fx-calm)"/></svg></span>Gold Maeng Da</h3><a class="batch" href="#powders" title="Jump to this line">Gold Vein · Maeng Da</a></div>
   <div class="strain-body"><div class="tplt-gfx"><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect wheel"><circle cx="170" cy="183" r="155" fill="#fff" stroke="#0090ff" stroke-width="2"/><path d="M170,183 L170.0,28.0 A155,155 0 0 1 322.3,212.0 Z" fill="#0090FF"/><path d="M170,183 L322.3,212.0 A155,155 0 0 1 244.7,318.8 Z" fill="#FF6700"/><path d="M170,183 L244.7,318.8 A155,155 0 0 1 17.7,212.0 Z" fill="#00E065"/><path d="M170,183 L17.7,212.0 A155,155 0 0 1 170.0,28.0 Z" fill="#FF073A"/><text x="243.2" y="122.4" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="243.2" y="144.4" text-anchor="middle" font-size="17" font-weight="700" fill="#111">28%</text><text x="246.9" y="238.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="246.9" y="260.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">14%</text><text x="129.6" y="269.0" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="129.6" y="291.0" text-anchor="middle" font-size="17" font-weight="700" fill="#111">30%</text><text x="96.8" y="122.4" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="96.8" y="144.4" text-anchor="middle" font-size="17" font-weight="700" fill="#111">28%</text></svg></div><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect bubble cluster"><circle cx="227.6" cy="137.9" r="70.0" fill="#0090FF" fill-opacity=".88" stroke="#0057B8" stroke-width="1.5"/><text x="227.6" y="133.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="227.6" y="155.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">28%</text><circle cx="248.4" cy="240.9" r="35.0" fill="#FF6700" fill-opacity=".88" stroke="#C25200" stroke-width="1.5"/><circle cx="139.0" cy="253.1" r="75.0" fill="#00E065" fill-opacity=".88" stroke="#007A3D" stroke-width="1.5"/><text x="139.0" y="249.1" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="139.0" y="271.1" text-anchor="middle" font-size="17" font-weight="700" fill="#111">30%</text><circle cx="89.2" cy="116.9" r="70.0" fill="#FF073A" fill-opacity=".88" stroke="#8F0218" stroke-width="1.5"/><text x="89.2" y="112.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="89.2" y="134.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">28%</text><line x1="248.4" y1="205.9" x2="248.4" y2="30" stroke="#111" stroke-width="1.6"/><circle cx="248.4" cy="205.9" r="2.6" fill="#111"/><text x="248.4" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy 14%</text></svg></div></div><div class="tplt-bars"><div class="tplt-bartitle">Speed</div><div class="tplt-bar tplt-speed"><div class="tplt-dot" style="left:30%"></div></div><div class="tplt-scaleline"><span>🐢 SLOW</span><span class="tplt-mid">Guide spectrum position: <b><a href="#specmap" style="color:inherit;text-decoration:underline dotted">Slow</a></b></span><span>FAST ⚡</span></div><div class="tplt-bartitle">Hours · 3–4h</div><div class="tplt-bar tplt-hours"><div class="tplt-dot" style="left:70%"></div></div><div class="tplt-ticks"><span style="left:0%">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:99%">5</span></div></div>
     
-    <p>Powder — <b>250G</b> <b>$15</b> (our order, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
+    <p>Powder — <b>250G</b> <b>$15</b> (build-day sale price, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
     <h4>🌿 The leaf</h4>
     <p>The premium of the three singles: a Maeng Da — the “top-grade” name in the kratom trade — carried through a specialized curing technique the vendor says heightens its alkaloid profile, “offering a premium experience for enthusiasts” and a “robust profile” aimed at seasoned users. Gold-vein leaf sits at the mellow end of the community’s color map, and this is the slowest card on the powder shelf.</p>
     <h4>💬 What the community reports</h4>
@@ -857,7 +778,7 @@ this guide cards what we have actually bought, and says so.</p>
   <div class="strain-head"><h3><span class="donut-trigger" data-strain="{&quot;vein&quot;: &quot;blend&quot;, &quot;effects&quot;: [[&quot;mood&quot;, 31], [&quot;energy&quot;, 25], [&quot;calm&quot;, 23], [&quot;relief&quot;, 21]], &quot;caption&quot;: &quot;the house original \u2014 the one with a lab report old enough to be a track record&quot;}" title="View effect chart" style="cursor:pointer;margin-right:8px;"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;" aria-hidden="true"><path d="M12 2 A10 10 0 0 1 22 12 L17.5 12 A5.5 5.5 0 0 0 12 6.5 Z" style="fill:var(--fx-energy)" stroke="#9a9a9a" stroke-width="0.8"/><path d="M22 12 A10 10 0 0 1 12 22 L12 17.5 A5.5 5.5 0 0 0 17.5 12 Z" style="fill:var(--fx-mood)"/><path d="M12 22 A10 10 0 0 1 2 12 L6.5 12 A5.5 5.5 0 0 0 12 17.5 Z" style="fill:var(--fx-focus)"/><path d="M2 12 A10 10 0 0 1 12 2 L12 6.5 A5.5 5.5 0 0 0 6.5 12 Z" style="fill:var(--fx-calm)"/></svg></span>Maui Kanu</h3><a class="batch" href="#blends" title="Jump to this line">House Original · Vein Not Stated</a></div>
   <div class="strain-body"><div class="tplt-gfx"><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect wheel"><circle cx="170" cy="183" r="155" fill="#fff" stroke="#6A4C93" stroke-width="2"/><path d="M170,183 L170.0,28.0 A155,155 0 0 1 314.1,240.1 Z" fill="#0090FF"/><path d="M170,183 L314.1,240.1 A155,155 0 0 1 112.9,327.1 Z" fill="#FF6700"/><path d="M170,183 L112.9,327.1 A155,155 0 0 1 19.9,144.5 Z" fill="#00E065"/><path d="M170,183 L19.9,144.5 A155,155 0 0 1 170.0,28.0 Z" fill="#FF073A"/><text x="248.6" y="129.6" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="248.6" y="151.6" text-anchor="middle" font-size="17" font-weight="700" fill="#111">31%</text><text x="207.7" y="270.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="207.7" y="292.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">25%</text><text x="85.4" y="226.1" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="85.4" y="248.1" text-anchor="middle" font-size="17" font-weight="700" fill="#111">23%</text><text x="111.8" y="107.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="111.8" y="129.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">21%</text></svg></div><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect bubble cluster"><circle cx="228.1" cy="143.3" r="75.0" fill="#0090FF" fill-opacity=".88" stroke="#0057B8" stroke-width="1.5"/><text x="228.1" y="139.3" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="228.1" y="161.3" text-anchor="middle" font-size="17" font-weight="700" fill="#111">31%</text><circle cx="210.1" cy="277.5" r="60.5" fill="#FF6700" fill-opacity=".88" stroke="#C25200" stroke-width="1.5"/><text x="210.1" y="273.5" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="210.1" y="295.5" text-anchor="middle" font-size="17" font-weight="700" fill="#111">25%</text><circle cx="114.5" cy="211.5" r="55.6" fill="#00E065" fill-opacity=".88" stroke="#007A3D" stroke-width="1.5"/><text x="114.5" y="207.5" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="114.5" y="229.5" text-anchor="middle" font-size="17" font-weight="700" fill="#111">23%</text><circle cx="108.3" cy="105.2" r="50.8" fill="#FF073A" fill-opacity=".88" stroke="#8F0218" stroke-width="1.5"/><text x="108.3" y="101.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="108.3" y="123.2" text-anchor="middle" font-size="17" font-weight="700" fill="#111">21%</text></svg></div></div><div class="tplt-bars"><div class="tplt-bartitle">Speed</div><div class="tplt-bar tplt-speed"><div class="tplt-dot" style="left:56%"></div></div><div class="tplt-scaleline"><span>🐢 SLOW</span><span class="tplt-mid">Guide spectrum position: <b><a href="#specmap" style="color:inherit;text-decoration:underline dotted">Mid</a></b></span><span>FAST ⚡</span></div><div class="tplt-bartitle">Hours · 3–4h</div><div class="tplt-bar tplt-hours"><div class="tplt-dot" style="left:70%"></div></div><div class="tplt-ticks"><span style="left:0%">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:99%">5</span></div></div>
     
-    <p>Powder — <b>250G</b> <b>$15</b> (our order took two bags, $30.00) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
+    <p>Powder — <b>250G</b> <b>$15</b> (build-day sale price, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
     <h4>🌿 The leaf</h4>
     <p>A Soap Korner original with a Hawaiian name and a Southeast Asian leaf: finely milled, single-ingredient, no additives or fillers, sourced and quality-controlled under the same practices as the rest of the line. The vendor publishes no vein and no effect claims for it — the profile on this card is the balanced middle a house strain is built to occupy, and the card’s evidence note below is part of the record.</p>
     <h4>💬 What the community reports</h4>
@@ -871,7 +792,7 @@ this guide cards what we have actually bought, and says so.</p>
   <div class="strain-head"><h3><span class="donut-trigger" data-strain="{&quot;vein&quot;: &quot;blend&quot;, &quot;effects&quot;: [[&quot;mood&quot;, 29], [&quot;energy&quot;, 25], [&quot;calm&quot;, 24], [&quot;relief&quot;, 22]], &quot;caption&quot;: &quot;the three-strain harmony \u2014 built to be balanced&quot;}" title="View effect chart" style="cursor:pointer;margin-right:8px;"><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;" aria-hidden="true"><path d="M12 2 A10 10 0 0 1 22 12 L17.5 12 A5.5 5.5 0 0 0 12 6.5 Z" style="fill:var(--fx-energy)" stroke="#9a9a9a" stroke-width="0.8"/><path d="M22 12 A10 10 0 0 1 12 22 L12 17.5 A5.5 5.5 0 0 0 17.5 12 Z" style="fill:var(--fx-mood)"/><path d="M12 22 A10 10 0 0 1 2 12 L6.5 12 A5.5 5.5 0 0 0 12 17.5 Z" style="fill:var(--fx-focus)"/><path d="M2 12 A10 10 0 0 1 12 2 L12 6.5 A5.5 5.5 0 0 0 6.5 12 Z" style="fill:var(--fx-calm)"/></svg></span>Trifecta</h3><a class="batch" href="#blends" title="Jump to this line">House Blend · Three-Strain Mix</a></div>
   <div class="strain-body"><div class="tplt-gfx"><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect wheel"><circle cx="170" cy="183" r="155" fill="#fff" stroke="#6A4C93" stroke-width="2"/><path d="M170,183 L170.0,28.0 A155,155 0 0 1 320.1,221.5 Z" fill="#0090FF"/><path d="M170,183 L320.1,221.5 A155,155 0 0 1 131.5,333.1 Z" fill="#FF6700"/><path d="M170,183 L131.5,333.1 A155,155 0 0 1 17.7,154.0 Z" fill="#00E065"/><path d="M170,183 L17.7,154.0 A155,155 0 0 1 170.0,28.0 Z" fill="#FF073A"/><text x="245.1" y="124.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="245.1" y="146.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">29%</text><text x="218.4" y="264.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="218.4" y="286.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">25%</text><text x="89.8" y="233.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="89.8" y="255.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">24%</text><text x="109.4" y="109.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="109.4" y="131.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">22%</text></svg></div><div class="tplt-box"><svg viewBox="0 0 340 340" style="width:100%;height:100%;display:block" role="img" aria-label="Effect bubble cluster"><circle cx="226.6" cy="133.8" r="75.0" fill="#0090FF" fill-opacity=".88" stroke="#0057B8" stroke-width="1.5"/><text x="226.6" y="129.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Mood</text><text x="226.6" y="151.8" text-anchor="middle" font-size="17" font-weight="700" fill="#111">29%</text><circle cx="227.2" cy="273.3" r="64.7" fill="#FF6700" fill-opacity=".88" stroke="#C25200" stroke-width="1.5"/><text x="227.2" y="269.3" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Energy</text><text x="227.2" y="291.3" text-anchor="middle" font-size="17" font-weight="700" fill="#111">25%</text><circle cx="113.8" cy="217.0" r="62.1" fill="#00E065" fill-opacity=".88" stroke="#007A3D" stroke-width="1.5"/><text x="113.8" y="213.0" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Calm</text><text x="113.8" y="235.0" text-anchor="middle" font-size="17" font-weight="700" fill="#111">24%</text><circle cx="99.5" cy="98.9" r="56.9" fill="#FF073A" fill-opacity=".88" stroke="#8F0218" stroke-width="1.5"/><text x="99.5" y="94.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Pain relief</text><text x="99.5" y="116.9" text-anchor="middle" font-size="17" font-weight="700" fill="#111">22%</text></svg></div></div><div class="tplt-bars"><div class="tplt-bartitle">Speed</div><div class="tplt-bar tplt-speed"><div class="tplt-dot" style="left:50%"></div></div><div class="tplt-scaleline"><span>🐢 SLOW</span><span class="tplt-mid">Guide spectrum position: <b><a href="#specmap" style="color:inherit;text-decoration:underline dotted">Mid</a></b></span><span>FAST ⚡</span></div><div class="tplt-bartitle">Hours · 3–4h</div><div class="tplt-bar tplt-hours"><div class="tplt-dot" style="left:70%"></div></div><div class="tplt-ticks"><span style="left:0%">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:99%">5</span></div></div>
     
-    <p>Powder — <b>250G</b> <b>$15</b> (our order, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
+    <p>Powder — <b>250G</b> <b>$15</b> (build-day sale price, Nov 29, 2026) · full range <b>1 oz</b>–<b>1 kilo</b> at <b>$8–$100</b> list (the build-day sale pricing, $4.80–$60, had ended at the November 30, 2026 re-check) · <b>125G</b> also offered · <span class="avail">In the live catalog</span></p>
     <h4>🌿 The leaf</h4>
     <p>The blend of the five: three premium strains combined, in the vendor’s words, for “a versatile and balanced kratom experience” — “the ultimate blend,” each strain “contributing to a balanced profile.” The components and their proportions are not published, which is the house-blend convention across the industry; what is sold is the balance itself.</p>
     <h4>💬 What the community reports</h4>
@@ -969,8 +890,7 @@ adds a fact (a specialized cure for the Gold Maeng Da, a three-strain recipe for
 <tr><td><b>Kratom Kilos (storefront listing)</b></td><td>—</td><td>—</td><td>—</td><td><b>$50</b> sale (list $90)</td><td>$0.05</td></tr>
 </table>
 <p>The math is the pitch: a <b>$50–$100 kilo</b> with <b>free shipping over $25</b> undercuts nearly every
-vendor in this series on price per gram, and the storefront sales (the Kratom Kilos listing showed <b>$50</b>, down from $90, at the November 30, 2026 re-check — the five carded powders sat at list) plus a points program keep the repeat-buyer math lower still. Our first order — six <b>250G</b> bags,
-one of them free — came to <b>$75 for 1.5 kilos, five cents a gram</b>. The value question at Soap Korner is
+vendor in this series on price per gram, and the storefront sales (the Kratom Kilos listing showed <b>$50</b>, down from $90, at the November 30, 2026 re-check — the five carded powders sat at list) plus a points program keep the repeat-buyer math lower still. At the $50 sale price, a kilo works out to <b>five cents a gram</b>. The value question at Soap Korner is
 never the price; it is the batch variance documented in <a href="#voices">What Buyers Say</a>, and it is priced
 into the <a href="#verdict">scorecard</a>.</p>
 </div>
@@ -981,25 +901,20 @@ into the <a href="#verdict">scorecard</a>.</p>
 </div>
 <div class="catintro">
 <p><b>The honest headline first:</b> Soap Korner’s buyer record is the deepest in this guide series —
-<b>4.9 out of 5 across roughly 4,368 Trustpilot reviews</b> (read November 29, 2026; count re-checked December 7, 2026), a matching 4.9 across
-1,794 reviews on the Client Candor mirror, and a small Google file of five reviews, all five stars. What that
+<b>4.9 out of 5 across roughly 4,368 Trustpilot reviews</b> (read November 29, 2026; count re-checked December 7, 2026), the same file mirrored at 4.9 across
+1,794 reviews on Client Candor — a syndicated copy of the Trustpilot record, not a second source. Google’s
+file for the storefront runs to roughly 164 reviews and is mixed, with real criticism alongside the praise. What that
 record reviews is the <i>company</i> — quality, shipping, service. Strain-specific reviews are scarce: of the
 five carded strains, only Super Green has one, and it is critical. Both halves of that record are quoted below,
 untrimmed where it matters.</p>
 <div class="quote"><button class="wc-fact" data-fq="0" aria-label="Fact-check this statement">✓</button>
 “Best Kratom on the market. They test their products for contaminants and always have a high quality product. Excellent customer service.”
 <cite>Trustpilot — a Trustpilot reviewer, Oct 23, 2026</cite></div>
-<div class="quote"><button class="wc-fact" data-fq="1" aria-label="Fact-check this statement">✓</button>
-“Amazing as always — great product and ships very fast, and love that they almost always include a free sample. This company is number one in my book — my favorite so far is the White Maeng Da.”
-<cite>Trustpilot — a Trustpilot reviewer, Oct 16, 2026</cite></div>
-<div class="quote"><button class="wc-fact" data-fq="2" aria-label="Fact-check this statement">✓</button>
-“I have been a customer since 2018 and have always had a good experience.”
-<cite>Google review — a Google reviewer, shown on soapkorner.com</cite></div>
 <h4>The criticism, on the record</h4>
-<div class="quote"><button class="wc-fact" data-fq="3" aria-label="Fact-check this statement">✓</button>
+<div class="quote"><button class="wc-fact" data-fq="1" aria-label="Fact-check this statement">✓</button>
 “Shipping and handling was great. Potency of the Super Green was not good. We have been getting super green from another online vendor and it was 3 to 4x stronger.” — The vendor replied that Super Green is its top-selling strain, “consistently high-quality and carefully tested for potency,” and stood behind it.
 <cite>Trustpilot — a Trustpilot reviewer, Sep 8, 2025, with the vendor’s reply</cite></div>
-<div class="quote"><button class="wc-fact" data-fq="4" aria-label="Fact-check this statement">✓</button>
+<div class="quote"><button class="wc-fact" data-fq="2" aria-label="Fact-check this statement">✓</button>
 “I’ve ordered 3 times from yall now. First two times went perfect. This time the order is entirely ineffective.” — The vendor’s reply disclosed its batch numbers: the buyer’s earlier Green MD “tested at approximately 1.86% mitragynine,” against the reordered Super Red at “approximately .96% mitragynine” both times.
 <cite>Trustpilot — a Trustpilot reviewer, May 12, 2026, with the vendor’s reply</cite></div>
 <p>The recurring complaints in the wider file are smaller-bore: promo codes and reward points that
@@ -1010,24 +925,24 @@ variance shows up batch to batch rather than order to order.</p>
 <h4>Read the record yourself</h4>
 <ul>
 <li><a href="https://www.trustpilot.com/review/soapkorner.com" target="_blank" rel="noopener">Trustpilot — soapkorner.com</a> — 4.9/5 across roughly 4,368 reviews.</li>
-<li><a href="https://clientcandor.com/review/soapkorner.com" target="_blank" rel="noopener">Client Candor — soapkorner.com reviews</a> — the mirror file, 4.9 across 1,794 reviews.</li>
+<li><a href="https://clientcandor.com/review/soapkorner.com" target="_blank" rel="noopener">Client Candor — soapkorner.com reviews</a> — a syndicated mirror of the same Trustpilot file (not an independent source), 4.9 across 1,794 reviews.</li>
 <li><a href="https://soapkorner.com/lab-tests/" target="_blank" rel="noopener">Soap Korner’s Lab Tests page</a> — the vendor’s published reports.</li>
 </ul>
 </div>
 <!-- venn-transplant -->
-<div class="wc-venns"><div class="wc-venn"><h5>The Record in One Picture</h5><svg class="wc-venn2" viewBox="0 0 400 340" role="img" aria-label="Two overlapping circles: what the record praises, and where buyers push back; the overlap reads a deep service record"><circle cx="142" cy="170" r="95" fill="#10C000" fill-opacity="0.42" stroke="#0A7300" stroke-width="2.5"/><circle cx="258" cy="170" r="95" fill="#F06000" fill-opacity="0.42" stroke="#B34A00" stroke-width="2.5"/><text x="103" y="150" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#0A4D00">PRAISED</text><text x="103" y="172" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#0A4D00">quality</text><text x="103" y="190" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#0A4D00">fast shipping</text><text x="297" y="150" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#7A2E00">DEBATED</text><text x="297" y="172" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#7A2E00">batch variance</text><text x="297" y="190" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#7A2E00">code friction</text><text x="200" y="164" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="13.5" fill="#333333">deep service</text><text x="200" y="182" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="13.5" fill="#333333">record</text></svg></div></div>
+<div class="wc-venns"><div class="wc-venn"><h5>The Record in One Picture</h5><svg class="wc-venn2" viewBox="0 0 440 320" role="img" aria-label="Two overlapping circles: what the record praises, and where buyers push back; the overlap reads a deep service record"><circle cx="155" cy="160" r="105" fill="#10C000" fill-opacity="0.42" stroke="#0A7300" stroke-width="2.5"/><circle cx="285" cy="160" r="105" fill="#F06000" fill-opacity="0.42" stroke="#B34A00" stroke-width="2.5"/><text x="110" y="138" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#0A4D00">PRAISED</text><text x="110" y="162" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#0A4D00">quality</text><text x="110" y="182" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#0A4D00">fast shipping</text><text x="330" y="138" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#7A2E00">DEBATED</text><text x="330" y="162" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#7A2E00">batch variance</text><text x="330" y="182" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#7A2E00">code friction</text><text x="220" y="141" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="13.5" fill="#333333">deep</text><text x="220" y="161" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="13.5" fill="#333333">service</text><text x="220" y="181" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="13.5" fill="#333333">record</text></svg></div></div>
 <div class="colorband band-neutral" id="ordering">
   <h2>Buying, Shipping &amp; Policies</h2>
   <p>Cards Accepted · Free Shipping Over $25 · Ships in 1–2 Business Days</p>
   <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">🚚</button>
 </div>
 <div class="wc-shipbox">
-<p><b>Payment.</b> Major credit and debit cards at checkout — our first order paid by card. A rewards-points
+<p><b>Payment.</b> Major credit and debit cards at checkout. A rewards-points
 program and frequent sale codes exist; reviewers praise the discounts and occasionally fight the code box,
 and the vendor does not apply codes retroactively.</p>
 <p><b>Shipping.</b> <b>Free shipping on orders $25 and up.</b> Orders process Monday–Friday and typically
-ship within <b>1–2 business days</b>, with tracking by email. Our first order rode <b>free UPS Ground</b>,
-estimated at 1–5 business days, and it arrived inside that window (shipped November 30, 2026; the full invoice is the order record below). Buyers must be 21+.</p>
+ship within <b>1–2 business days</b>, with tracking by email. Orders ship by <b>UPS Ground</b>,
+estimated at 1–5 business days. Buyers must be 21+.</p>
 <p><b>Where Soap Korner will not ship.</b> No shipments to Alabama, Arkansas, Indiana, Rhode Island, Vermont,
 or Wisconsin, nor to Denver (CO), San Diego or Oceanside (CA), Sarasota County (FL), Jerseyville, Alton, or
 Edwardsville (IL), Union County or Columbus (MS), or Ontario (OR) — the vendor’s own published list. US
@@ -1037,26 +952,15 @@ a <b>$10 processing fee</b>.</p>
 </div>
 
 <div class="wc-shipbox">
-<h4>🧾 Our First Order — Invoice Soap138618</h4>
-<table class="wc-table">
-<tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
-<tr><td>White Koa Kratom Powder — <b>250G</b></td><td>1</td><td>$0.00</td><td>$0.00</td></tr>
-<tr><td>Maui Kanu Kratom Powder — <b>250G</b></td><td>2</td><td>$15.00</td><td>$30.00</td></tr>
-<tr><td>Trifecta — Kratom Powder — <b>250G</b></td><td>1</td><td>$15.00</td><td>$15.00</td></tr>
-<tr><td>Gold Maeng Da Kratom Powder — <b>250G</b></td><td>1</td><td>$15.00</td><td>$15.00</td></tr>
-<tr><td>Super Green — Kratom Powder — <b>250G</b></td><td>1</td><td>$15.00</td><td>$15.00</td></tr>
-<tr><td colspan="3"><b>Subtotal</b></td><td><b>$75.00</b></td></tr>
-<tr><td colspan="3"><b>Shipping</b> — Free UPS Ground</td><td><b>$0.00</b></td></tr>
-<tr><td colspan="3"><b>Total</b></td><td><b>$75.00</b></td></tr>
-</table>
-<p>Invoice No. <b>Soap138618</b> · dated November 29, 2026 · paid by credit/debit card · shipped November 30, 2026 by UPS Ground, tracking <b>1Z28Y3790399645343</b> · six <b>250G</b> bags, <b>1.5 kg</b> in all. The paper invoice was supplied for this guide on December 7, 2026, and every line above is transcribed from it. The White Koa bag rode at <b>$0.00</b> — the vendor's free-sample habit at full-bag size.</p>
+<h4>🧾 What an Order Looks Like</h4>
+<p>Powders sell in four sizes at list: <b>1 oz</b> $8 · <b>125G</b> $20 · <b>250G</b> $25 · <b>1 kilo</b> $100, with the storefront Kratom Kilos listing showing <b>$50</b> on sale (list $90) at the November 30, 2026 re-check. Shipping is free on orders of $25 and up. Buyer reviews on Trustpilot repeatedly mention a free sample in the box — the vendor’s own pages do not promise one, so treat it as a habit, not a policy.</p>
 </div>
 <div class="wc-shipbox">
 <h4>✉️ Contact &amp; Community</h4>
 <ul>
 <li><b>Email</b> — <a href="mailto:customerservice@soapkorner.com">customerservice@soapkorner.com</a></li>
 <li><b>Phone</b> — <a href="tel:+17196387627">(719) 638-7627</a> · text line (719) 302-5179</li>
-<li><b>Address</b> — Store: 1530 S Nevada Ave, Colorado Springs, CO 80905 · Ships from: 1510 Quail Lake Loop Ste. B, Colorado Springs, CO 80906 (the from-address on our invoice)</li>
+<li><b>Address</b> — Store: 1530 S Nevada Ave, Colorado Springs, CO 80905 · Ships from: 1510 Quail Lake Loop Ste. B, Colorado Springs, CO 80906 (the vendor’s published ship-from address)</li>
 <li><b>Community</b> — <a href="https://www.facebook.com/soapkornerstore" target="_blank" rel="noopener">Facebook</a> · <a href="https://twitter.com/SoapKorner" target="_blank" rel="noopener">Twitter</a> · <a href="https://www.pinterest.com/thesoapkorner/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://soapkorner.com/" target="_blank" rel="noopener">soapkorner.com</a></li>
 </ul>
 </div>
@@ -1086,10 +990,10 @@ a <b>$10 processing fee</b>.</p>
 <ul>
 <li><b>Leaf quality &amp; potency (3.6)</b> — thousands of buyers praise the quality, and the one strain-specific review on record calls a flagship strain weak; the vendor’s own disclosed batch figures (1.86% vs 0.96% mitragynine) prove real spread.</li>
 <li><b>Lab transparency (3.4)</b> — a public archive of dated third-party alkaloid and heavy-metals reports plus AKA GMP participation; held back because the archive’s newest entries are from 2024 and no product page carries a figure.</li>
-<li><b>Consistency across batches (3.8)</b> — “consistent” is the most repeated word in the review file, and twelve-year customers are common; the documented batch variance keeps it off the top tier.</li>
+<li><b>Consistency across batches (3.8)</b> — long-tenured buyers are the file’s refrain, and twelve-year customers are common; the documented batch variance keeps it off the top tier.</li>
 <li><b>Customer service &amp; community (4.4)</b> — 4.9/5 across roughly 4,368 Trustpilot reviews, replies posted to criticism, free samples in the box; occasional support and code friction is the drag.</li>
 <li><b>Catalog depth &amp; creativity (4.2)</b> — 82 products, 40+ strains, house originals, extracts, capsules — one of the broadest stores in this series.</li>
-<li><b>Value for money (4.6)</b> — $50 sale kilos on the storefront listing (single-strain kilos at $100 list), free shipping over $25, and a first order that landed at five cents a gram.</li>
+<li><b>Value for money (4.6)</b> — $50 sale kilos on the storefront listing (single-strain kilos at $100 list), free shipping over $25, and a sale kilo that works out to five cents a gram.</li>
 <li><b>Availability (4.0)</b> — the full catalog was in stock when this guide was built, and all five carded strains were still in stock at the November 30, 2026 re-check, and all five were still listed in the live catalog at the December 7, 2026 re-check; the published don’t-ship list is the only gate.</li>
 </ul>
 <p>Soap Korner is the veteran’s vendor: a dozen years in, a review file thousands deep, prices that undercut
@@ -1097,6 +1001,32 @@ the boutique shelf, and a lab archive that — while dated — exists at all. Bu
 value; respect the batch variance its own replies document; and know that the 2018 chapter in its history is
 part of why the modern company publishes its tests.</p>
 </div>
+<div class="colorband band-neutral" id="nova">
+  <h2>The Nova Kratom Connection</h2>
+  <p>One Address, Two Names · What the Public Record Shows</p>
+  <button type="button" class="bigicon wc-tgl" aria-expanded="false" title="Open this section">🔎</button>
+</div>
+<div class="catintro">
+<p>Soap Korner’s published ship-from address is <b>1510 Quail Lake Loop, Suite B, Colorado Springs, CO 80906</b>. The same address is used by <b>Nova Kratom</b> and <b>Nova Tea</b>, the trade names of <b>Sunshine Trading Company, Inc.</b> Nova Kratom’s own <a href="https://novakratom.com/contact/" target="_blank" rel="noopener">contact page</a> lists 1510 Quail Lake Loop as both its US office and its US warehouse.</p>
+<p>On <b>July 3, 2023</b>, the U.S. Food and Drug Administration sent Sunshine Trading Company, Inc. dba Nova Tea and Nova Kratom a <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sunshine-trading-company-inc-dba-nova-tea-and-nova-kratom-660633-07032023" target="_blank" rel="noopener">warning letter</a> (MARCS-CMS 660633), addressed to Joshua Miller at 1510 Quail Lake Loop, Suite B, Colorado Springs. In the letter, the FDA states that the company’s kratom products were marketed for opioid addiction and withdrawal, and that products marketed with such claims are unapproved new drugs under the Federal Food, Drug, and Cosmetic Act. The letter also carries the address <b>1530 S Nevada Ave, Colorado Springs, CO 80905</b> — the address of Soap Korner’s storefront.</p>
+<table class="wc-table">
+<tr><th>Address</th><th>Soap Korner</th><th>Nova Kratom / Nova Tea</th></tr>
+<tr><td><b>1510 Quail Lake Loop, Suite B</b></td><td>Published ship-from address</td><td>US office and US warehouse (the vendor’s contact page); the FDA letter’s addressee address</td></tr>
+<tr><td><b>1530 S Nevada Ave</b></td><td>Storefront</td><td>Also carried on the FDA warning letter</td></tr>
+</table>
+<p><button type="button" class="wc-tbtn" id="fdaLetterBtn">📄 View the FDA warning letter</button></p>
+<p>What the public record does not state: no public record found for this guide states the ownership relationship between Soap Korner and Sunshine Trading Company, Inc. The documented facts are the shared addresses above; this guide states those facts and nothing beyond them.</p>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('fdaLetterBtn'); if(!b) return;
+  var modal=document.getElementById('labModal'), frame=document.getElementById('labFrame'),
+      title=document.getElementById('labTitle'), openA=document.getElementById('labOpen');
+  if(!modal||!frame) return;
+  var url='https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sunshine-trading-company-inc-dba-nova-tea-and-nova-kratom-660633-07032023';
+  b.addEventListener('click',function(){ frame.src=url; title.textContent='FDA Warning Letter — Sunshine Trading Company Inc dba Nova Tea and Nova Kratom (July 3, 2023)'; if(openA) openA.href=url; modal.hidden=false; });
+});
+</script>
 <div class="colorband band-neutral" id="biblio">
   <h2>Sources &amp; Bibliography</h2>
   <p>Every Claim Traced</p>
@@ -1109,14 +1039,19 @@ part of why the modern company publishes its tests.</p>
 <li><b><a href="https://soapkorner.com/lab-tests/" target="_blank" rel="noopener">Soap Korner — Lab Tests</a></b> — the vendor's published third-party reports.</li>
 <li><b><a href="https://soapkorner.com/shipping-policy/" target="_blank" rel="noopener">Soap Korner — Shipping Policy</a></b> — dispatch terms and the published don't-ship list.</li>
 <li><b><a href="https://soapkorner.com/policies-disclaimers/" target="_blank" rel="noopener">Soap Korner — Policies &amp; Disclaimers</a></b> — returns, cancellations, and restrictions.</li>
-<li><b>Order Soap138618</b> — our first order, November 29, 2026: six <b>250G</b> bags, $75.00, free UPS Ground (no public link — our own confirmation; the paper invoice, Invoice No. Soap138618 dated 11-29-2026, was supplied December 7, 2026 and is transcribed in Buying, Shipping &amp; Policies; the order shipped November 30, 2026 — UPS 1Z28Y3790399645343 — and was received).</li>
 </ul>
 <h4>Community Record</h4>
 <ul>
 <li><b><a href="https://www.trustpilot.com/review/soapkorner.com" target="_blank" rel="noopener">Trustpilot — soapkorner.com</a></b> — 4.9/5 across roughly 4,368 reviews, read November 29, 2026 and re-checked December 7, 2026; source of the buyer quotes and both vendor replies in What Buyers Say. Reviewers are credited generically by platform throughout this guide — no reviewer names are printed.</li>
-<li><b><a href="https://clientcandor.com/review/soapkorner.com" target="_blank" rel="noopener">Client Candor — soapkorner.com</a></b> — review mirror, 4.9 across 1,794 reviews.</li>
+<li><b><a href="https://clientcandor.com/review/soapkorner.com" target="_blank" rel="noopener">Client Candor — soapkorner.com</a></b> — a syndicated mirror of the Trustpilot file (the same reviews, not an independent source), 4.9 across 1,794 reviews.</li>
 <li><b><a href="https://www.webdesignbyandy.com/bargainkratom/news-2/184-soap-korner-an-honest-review-of-a-controversial-kratom-vendor" target="_blank" rel="noopener">Bargain Kratom — “Soap Korner: An Honest Review of a Controversial Kratom Vendor”</a></b> — the 2019 editorial review; background for the company's early record.</li>
 <li><b><a href="https://scoutmenus.com/states/co/" target="_blank" rel="noopener">FDA Food Recall Enforcement Reports (Colorado listing)</a></b> — recall F-1012-2018, Soap Korner, Class I, terminated April 18, 2018.</li>
+</ul>
+<h4>The Nova Connection</h4>
+<ul>
+<li><b><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sunshine-trading-company-inc-dba-nova-tea-and-nova-kratom-660633-07032023" target="_blank" rel="noopener">FDA Warning Letter — Sunshine Trading Company Inc dba Nova Tea and Nova Kratom</a></b> — July 3, 2023, MARCS-CMS 660633; addressed to Joshua Miller at 1510 Quail Lake Loop, Suite B, Colorado Springs, CO 80906, and also carrying 1530 S Nevada Ave, Colorado Springs, CO 80905.</li>
+<li><b><a href="https://novakratom.com/contact/" target="_blank" rel="noopener">Nova Kratom — Contact</a></b> — lists 1510 Quail Lake Loop, Colorado Springs as its US office and US warehouse.</li>
+<li><b><a href="https://www.bizapedia.com/co/nova-tea.html" target="_blank" rel="noopener">Bizapedia — Nova Tea</a></b> — company record for Nova Tea, Colorado Springs, CO.</li>
 </ul>
 <h3>Peer-Reviewed Science</h3>
   <ol>
@@ -1526,9 +1461,8 @@ html.dark .wc-tn b{color:#9CC7A8}
 .wc-mapstage .wc-mapgrid{width:660px}
 .wc-mapstage .wc-st{font-size:.82rem;border-radius:7px}
 .wc-mapbox .wc-mapnote{padding:0 14px 12px;margin:4px 0 0}
-.toc-back{position:fixed;bottom:18px;right:74px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#a7d3b4 46%,#7fb069);border:2px solid #08672B;color:#08672B;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.35);z-index:50;padding:0}
-.toc-back:active{transform:translateY(2px)}
-@media print{.toc-back,#mapModal,#factModal{display:none!important}}
+
+@media print{#mapModal,#factModal{display:none!important}}
 .wc-logbox,.wc-labbox{color:#2e2a24}
 html.dark .catintro,html.dark .biblio,html.dark .wc-mapwrap{background:#1C211C;color:var(--ink)}
 html.dark .hlr{background:#4A2622}html.dark .hlg{background:#23402A}html.dark .hlw{background:#33401F}html.dark .hly{background:#4D3D10}html.dark .hlb{background:#33284F}
@@ -1545,29 +1479,13 @@ html.dark .wc-return a{background:#1C211C;color:#9CC7A8;border-color:#9CC7A8}
 html.dark .index .idx-hint{color:#9CC7A8}
 html.dark .wc-mapwrap h4{color:#9CC7A8}
 </style>
-<script>var WC_FACTS=[{"q": "Best Kratom on the market. They test their products for contaminants and always have a high quality product. Excellent customer service.", "src": "Trustpilot \u2014 a Trustpilot reviewer, Oct 23, 2026 (soapkorner.com: 4.9/5 across ~4,368 reviews)", "url": "https://www.trustpilot.com/review/soapkorner.com"}, {"q": "Amazing as always \u2014 great product and ships very fast, and love that they almost always include a free sample. This company is number one in my book.", "src": "Trustpilot \u2014 a Trustpilot reviewer, Oct 16, 2026", "url": "https://clientcandor.com/review/soapkorner.com"}, {"q": "I have been a customer since 2018 and have always had a good experience.", "src": "Google review \u2014 a Google reviewer, shown on soapkorner.com product pages", "url": "https://soapkorner.com/product/maui-kanu-kratom-powder/"}, {"q": "Shipping and handling was great. Potency of the Super Green was not good. We have been getting super green from another online vendor and it was 3 to 4x stronger.", "src": "Trustpilot \u2014 a Trustpilot reviewer, Sep 8, 2025; the vendor replied standing behind its Super Green testing", "url": "https://www.trustpilot.com/review/soapkorner.com"}, {"q": "I\u2019ve ordered 3 times from yall now. First two times went perfect. This time the order is entirely ineffective.", "src": "Trustpilot \u2014 a Trustpilot reviewer, May 12, 2026; the vendor\u2019s reply cited Green MD at ~1.86% mitragynine vs Super Red at ~0.96%", "url": "https://www.trustpilot.com/review/soapkorner.com"}];
+<script>var WC_FACTS=[{"q": "Best Kratom on the market. They test their products for contaminants and always have a high quality product. Excellent customer service.", "src": "Trustpilot \u2014 a Trustpilot reviewer, Oct 23, 2026 (soapkorner.com: 4.9/5 across ~4,368 reviews)", "url": "https://www.trustpilot.com/review/soapkorner.com"}, {"q": "Shipping and handling was great. Potency of the Super Green was not good. We have been getting super green from another online vendor and it was 3 to 4x stronger.", "src": "Trustpilot \u2014 a Trustpilot reviewer, Sep 8, 2025; the vendor replied standing behind its Super Green testing", "url": "https://www.trustpilot.com/review/soapkorner.com"}, {"q": "I\u2019ve ordered 3 times from yall now. First two times went perfect. This time the order is entirely ineffective.", "src": "Trustpilot \u2014 a Trustpilot reviewer, May 12, 2026; the vendor\u2019s reply cited Green MD at ~1.86% mitragynine vs Super Red at ~0.96%", "url": "https://www.trustpilot.com/review/soapkorner.com"}];
 document.addEventListener('DOMContentLoaded',function(){var modal=document.getElementById('factModal');if(!modal)return;var q=document.getElementById('factQuote'),s=document.getElementById('factSrc'),o=document.getElementById('factOpen'),t=document.getElementById('factTitle'),c=document.getElementById('factClose');function hide(){modal.hidden=true;}document.querySelectorAll('.wc-fact').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var f=WC_FACTS[+b.getAttribute('data-fq')];if(!f)return;q.textContent=f.q;s.textContent='Source: '+f.src;o.href=f.url;t.textContent='\u2713 Fact check';modal.hidden=false;});});c.addEventListener('click',hide);modal.addEventListener('click',function(e){if(e.target===modal)hide();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide();});});
 </script>
 <script>
 /* Nov 1, 2026 revision: return-to-previous-position button + shipping map modal */
 (function(){
-var stack=[];
-document.addEventListener('click',function(e){
-  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
-  if(!a)return;
-  var id=a.getAttribute('href');
-  if(id==='#top'||id==='#')return;
-  stack.push(window.scrollY);
-  var b=document.getElementById('wcBackBtn'); if(b)b.hidden=false;
-},true);
 document.addEventListener('DOMContentLoaded',function(){
-  var b=document.getElementById('wcBackBtn');
-  if(b){b.addEventListener('click',function(){
-    var y=stack.pop();
-    if(y==null){b.hidden=true;return;}
-    window.scrollTo({top:y,behavior:'smooth'});
-    if(!stack.length)b.hidden=true;
-  });}
   var modal=document.getElementById('mapModal'),stage=document.getElementById('mapStage'),view=document.getElementById('mapView'),readout=document.getElementById('mapReadout');
   if(!modal||!stage||!view)return;
   var scale=1,tx=0,ty=0;
@@ -1661,13 +1579,13 @@ html.dark .wc-qpbtn{background:#1C211C;color:#9CC7A8;border-color:#9CC7A8}
 .wc-th{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff,#e6f2ea 48%,#bcd8c4);border:2px solid #08672B;color:#054A1F;font:800 .78em 'Outfit',sans-serif;vertical-align:-.35em;margin-right:.3em;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -2px 4px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.25)}
 .wc-th-lg{font:800 20px 'Outfit',sans-serif;letter-spacing:.01em;line-height:1}
 /* fix 12: index popup — left-pinned, single column, green-arrow-style close button */
-.wc-idxback{position:fixed;inset:0;background:rgba(20,24,20,.45);z-index:1190}
-.wc-idxpanel{position:fixed;left:14px;top:50%;transform:translateY(-50%);width:min(350px,88vw);max-height:94vh;overflow:auto;background:var(--card,#fff);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px 14px 30px;z-index:1200;box-shadow:0 18px 50px rgba(0,0,0,.4)}
-.wc-idxpanel ol{margin:0;padding-left:22px;columns:1}
-.wc-idxpanel li{margin:7px 0}
-.wc-idxpanel ol ol{list-style-type:lower-alpha;margin-top:5px}
-.wc-idxpanel a{color:var(--accent);text-decoration:none;font-weight:600}
-html.dark .wc-idxpanel a{color:#9CC7A8}
+
+
+
+
+
+
+
 .wc-idxclose{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#a7d3b4 46%,#7fb069);border:2px solid #08672B;color:#08672B;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 12px rgba(0,0,0,.3);padding:0}
 .wc-idxclose:active{transform:translateY(2px)}
 /* fix 24: search panel */
@@ -1716,33 +1634,12 @@ html.dark .wc-trio text{fill:#EDE6D6}
 /* fix 25: print — no graphic cut in half across pages */
 @media print{
   .wcqp,.qp-wheel,.wc-mapwrap,.wc-trio,.wc-tl2,.wc-spec,.wc-bars,.legend,.wc-card,.wc-stat,.wc-tn,.qp-pick,.wc-badge{break-inside:avoid!important;page-break-inside:avoid!important}
-  .wc-qpbtn,.wc-search,.wc-idxpanel,.wc-idxback,#lawModal{display:none!important}
+  .wc-qpbtn,.wc-search,#lawModal{display:none!important}
 }
 </style>
 <script>
 /* ===== Round 2 (Nov 1, 2026): index popup (12), fuzzy search (24), map law popups (27) ===== */
 document.addEventListener('DOMContentLoaded',function(){
-  /* ---- fix 12: the index book opens a left-pinned, single-column popup ---- */
-  var idx=document.querySelector('.index');
-  if(idx){
-    var btn=idx.querySelector('h2 .icobtn');
-    var list=idx.querySelector('ol');
-    if(btn&&list){
-      var back=document.createElement('div');back.className='wc-idxback';back.hidden=true;
-      var panel=document.createElement('div');panel.className='wc-idxpanel';panel.hidden=true;
-      panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Guide index');
-      var close=document.createElement('button');close.type='button';close.className='wc-idxclose';close.setAttribute('aria-label','Close the index');close.innerHTML='<img src="https://x-peps.com/btn-close-holo.png" alt="Close" style="width:38px;height:38px;display:block;border-radius:50%">';
-      panel.appendChild(close);panel.appendChild(list.cloneNode(true));
-      document.body.appendChild(back);document.body.appendChild(panel);
-      function openP(){back.hidden=false;panel.hidden=false;btn.title='Close the index';}
-      function closeP(){back.hidden=true;panel.hidden=true;btn.title='Open the index';}
-      btn.addEventListener('click',function(){if(panel.hidden)openP();else closeP();});
-      close.addEventListener('click',closeP);
-      back.addEventListener('click',closeP);
-      panel.addEventListener('click',function(e){if(e.target.closest('a'))closeP();});
-      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeP();});
-    }
-  }
   /* ---- fix 24: fuzzy strain search ---- */
   var sBtn=document.getElementById('wcSearchBtn'),sBox=document.getElementById('wcSearch'),
       sIn=document.getElementById('wcSearchInput'),sRes=document.getElementById('wcSearchResults');
@@ -1868,8 +1765,6 @@ document.addEventListener('DOMContentLoaded',function(){
 .wc-th{box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -5px 8px rgba(0,0,0,.26),inset 2px 0 4px rgba(255,255,255,.35),0 4px 8px rgba(0,0,0,.32)}
 .wc-fact{box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -5px 8px rgba(0,0,0,.26),0 4px 8px rgba(0,0,0,.32)}
 .wcqp .qp-node,.wcqp .qp-hub{box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -9px 14px rgba(0,0,0,.30),inset 4px 0 8px rgba(255,255,255,.30),0 10px 18px rgba(0,0,0,.38)}
-.toc-top,.toc-back,.wc-idxclose{box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -7px 11px rgba(0,0,0,.26),inset 3px 0 6px rgba(255,255,255,.35),0 8px 16px rgba(0,0,0,.4)}
-.toc-top:active,.toc-back:active{transform:translateY(2px);box-shadow:inset 0 3px 7px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3)}
 .wc-tm{box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -6px 10px rgba(0,0,0,.24),inset 3px 0 6px rgba(255,255,255,.3),0 7px 13px rgba(0,0,0,.34)}
 .wc-labbar button,.wc-logdel{box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -3px 5px rgba(0,0,0,.2),0 3px 6px rgba(0,0,0,.3)}
 .wc-socials a{box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -4px 7px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
@@ -1922,6 +1817,7 @@ html.dark .wc-sym{color:#9CC7A8}
 .wc-venn h5{font:800 1.02rem 'Outfit',sans-serif;color:#08672B;margin:0 0 4px}
 html.dark .wc-venn h5{color:#9CC7A8}
 .wc-venn svg{width:100%;height:auto;display:block;margin:0 auto}
+.wc-venn .wc-venn2{width:min(340px,88vw)}
 html.dark .wc-venn2 text{fill:#EDE6D6}
 @media(max-width:640px){.wc-venns{flex-direction:column}}
 .pchart-hint{text-align:center;font-size:.74rem;color:var(--muted);padding:0 10px 2px}
@@ -2079,7 +1975,6 @@ html.dark .wc-shoplink a{color:#7CC4FF}
 html.dark a.wc-srcname{color:#7CC4FF}
 
 /* Fix 6d \u2014 index panel is a light card surface in both themes; its links keep the light-theme dark green in dark theme (pale green on white was 1.88:1) */
-html.dark .wc-idxpanel a{color:#08672B}
 </style>
 <style id="wc-27-pass">
 /* ==== Soap Korner guide — David's 27-item pass, template items (Nov 6, 2026; ported from the approved DTE clone) ==== */
@@ -2346,74 +2241,69 @@ details.w8-sources>summary{cursor:pointer;font:700 1rem 'Outfit',sans-serif;padd
 .wc-toprow{padding-top:5px!important;padding-bottom:5px!important}
 </style>
 <!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
+<!-- ===== FLOATING TRIO — STANDARD (Dec 7, 2026, §67) ===== -->
 <style id="pgt-trio-style">
 .pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
-.pgt-stack .toc-top{position:static !important;flex:none;margin:0}
 .pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
-.pgt-disc{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#a7d3b4 46%,#7fb069);border:2px solid #23402f !important;color:#23402f;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.35)}
 .pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
 .pgt-return[hidden],.pgt-up[hidden]{display:none !important}
 .pgt-pop{position:fixed;inset:0;background:rgba(10,20,14,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
 .pgt-pop.open{display:flex}
-.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
-html.dark .pgt-card,body.dark .pgt-card,[data-theme="dark"] .pgt-card{background:#16241b;color:#e8f2ea}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
-.pgt-card ol{margin:0;padding-left:20px}
+.pgt-card ol{margin:0;padding-left:22px}
 .pgt-card li{margin:7px 0;font-size:.95rem}
 .pgt-card a{color:inherit;text-decoration:none;font-weight:600}
-.pgt-x{background:none;border:0;font-size:1.25rem;cursor:pointer;color:inherit;line-height:1;padding:2px 6px}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
 @media print{.pgt-stack,.pgt-pop{display:none !important}}
+.index{display:none}
+@media print{.index{display:block!important}.index ol{display:block!important}.index .idx-hint{display:none!important}}
 </style>
 <div class="pgt-stack" id="pgtStack">
-  <button type="button" class="pgt-btn pgt-disc pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><svg viewBox="0 0 24 24" width="19" height="19" style="display:block" aria-hidden="true"><g transform="rotate(-90 12 12)"><path d="M12 2.5 21.5 12h-6v9.5h-7V12h-6Z" fill="currentColor"/></g></svg></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="Index" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-disc pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="19" height="19" style="display:block" aria-hidden="true"><path d="M12 2.5 21.5 12h-6v9.5h-7V12h-6Z" fill="currentColor"/></svg></button>
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
   <div class="pgt-card">
-    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index">&#10005;</button></h3>
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
     <ol id="pgtList"></ol>
   </div>
 </div>
 <script>
 (function(){
-  var stack=document.getElementById('pgtStack'); if(!stack||stack.dataset.done) return; stack.dataset.done='1';
-  var up=document.getElementById('pgtUp');
-  var toc=document.querySelector('.toc-top');
-  if(toc){ stack.appendChild(toc); } else if(up){ up.hidden=false; }
-  if(up){ up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
-  var ret=document.getElementById('pgtReturn'), pos=null;
-  try{ var sv=sessionStorage.getItem('pgtPos'); if(sv!==null && sv!==''){ var n=parseInt(sv,10); if(!isNaN(n)){ pos=n; ret.hidden=false; } } }catch(e){}
-  function arm(){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; try{ sessionStorage.setItem('pgtPos',String(pos)); }catch(e){} }
+  var ret=document.getElementById('pgtReturn'), up=document.getElementById('pgtUp'),
+      pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), pos=null, built=false;
+  if(!ret||!up||!pop) return;
   document.addEventListener('click',function(ev){
-    var t=ev.target; var a=(t&&t.closest)?t.closest('a[href^="#"]'):null;
-    if(a && !a.classList.contains('toc-top')) arm();
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; }
   },true);
-  ret.addEventListener('click',function(){ if(pos!==null){ window.scrollTo({top:pos,behavior:'smooth'}); } });
-  var pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), built=false;
+  ret.addEventListener('click',function(){ if(pos!==null) window.scrollTo({top:pos,behavior:'smooth'}); });
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   function build(){
     if(built) return; built=true;
-    var links=document.querySelectorAll('.index ol a[href^="#"], .index ul a[href^="#"]');
-    var items=[], seen={};
-    if(links.length){ for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh, text:links[i].textContent.trim()}); } }
-    else{
-      var hs=document.querySelectorAll('h2, h3'); var n=0;
+    var seen={}, items=[];
+    var links=document.querySelectorAll('.index ol a[href^="#"]');
+    for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
+    if(!items.length){
+      var hs=document.querySelectorAll('h2');
       for(var j=0;j<hs.length;j++){
-        var h=hs[j];
-        if(h.closest && h.closest('.pgt-pop')) continue;
-        var txt=(h.textContent||'').trim().replace(/\s+/g,' ');
-        if(!txt || txt.length<3) continue;
-        var id=h.id || (h.parentElement && h.parentElement.id ? h.parentElement.id : '');
-        if(!id){ n++; id='pgt-sec-'+n; h.id=id; }
-        var hh='#'+id;
-        if(seen[hh]) continue; seen[hh]=1;
-        items.push({href:hh, text:txt});
+        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        if(!id) continue;
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
         if(items.length>=40) break;
       }
     }
     for(var k=0;k<items.length;k++){
       if(!items[k].text) continue;
-      var li=document.createElement('li'); var a=document.createElement('a');
+      var li=document.createElement('li'), a=document.createElement('a');
       a.setAttribute('href',items[k].href); a.textContent=items[k].text;
       a.addEventListener('click',function(){ pop.classList.remove('open'); });
       li.appendChild(a); list.appendChild(li);
@@ -2425,7 +2315,7 @@ html.dark .pgt-card,body.dark .pgt-card,[data-theme="dark"] .pgt-card{background
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
 })();
 </script>
-<!-- ===== /PGT FLOATING TRIO ===== -->
+<!-- ===== /FLOATING TRIO ===== -->
 
 <style id="wc-responsive-print-standard">
 /* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
