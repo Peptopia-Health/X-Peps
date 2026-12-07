@@ -78,6 +78,12 @@ figcaption{font-size:.78rem;color:var(--muted);padding-top:6px;border-bottom:1px
 .lead h1 a:hover{color:var(--topic)}
 .lead .deck{font-size:clamp(1rem,2.2vw,1.16rem);line-height:1.5;max-width:62ch}
 .lead .photo{margin-top:13px;aspect-ratio:1100/530}
+/* Leaf thumbnail (David, Dec 6, 2026): the lead leaf graphic is a small emblem, never a
+   full-width banner — ~1/10 of the page width and no taller than a few lines of text,
+   with the caption set beside it. Every future edition inherits this size. */
+.leadfig{display:flex;gap:14px;align-items:flex-start;margin-top:13px}
+.leadfig .photo{flex:0 0 112px;width:112px;height:54px;margin-top:2px;aspect-ratio:auto}
+.leadfig figcaption{flex:1 1 auto;border-bottom:none;padding-top:2px}
 .lead .byline{margin-top:9px;justify-content:space-between}
 @media (max-width:560px){ .dateline .mid{display:none} .dateline{letter-spacing:.02em} }
 .sec-head{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:10px}
@@ -302,7 +308,7 @@ footer .fine{font-size:.78rem;color:var(--muted);margin-top:5px}
     <div class="kicker">The Lead &middot; Federal — DEA</div>
     <h1 class="headline"><a href="https://www.hhs.gov/press-room/doj-hhs-announce-temporary-schedule-i-controls-enhanced-7-oh-related-opioids.html">The temporary scheduling order is filed</a></h1>
     <p class="deck">It publishes and takes effect December 9, 2026, putting 7-OH and mitragynine pseudoindoxyl — alone or combined — in Schedule I through December 9, 2028 above the threshold: more than 1 mg per gram in solids (1 mg/mL in liquids), or a mitragynine-to-(7-OH + pseudo) ratio under 100:1. Three companion filings land the same day: the August 26 combined order and the July 6 notice are withdrawn, and MGM-15 / MGM-16 stay in Schedule I at any concentration under a standalone order. Natural leaf is expressly outside the…</p>
-    <figure>
+    <figure class="leadfig">
       <div class="photo"><svg viewBox="0 0 1100 530" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A kratom leaf">
   <rect width="1100" height="530" fill="#DCEBDD"/>
   <g stroke="#0E7A3D" stroke-width="1.5" opacity="0.25">
