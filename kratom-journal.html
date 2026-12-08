@@ -271,53 +271,24 @@ footer .fine{font-size:.78rem;color:var(--muted);margin-top:5px}
   .readlink{color:var(--ink)}
 }
 
-/* ---------- article extras (ONDCP headline mockup) ---------- */
+/* ---------- article extras (DEA scheduling-order headline) ---------- */
 .art p.body{font-size:1rem;line-height:1.62;color:var(--soft);margin:0 0 12px;max-width:72ch}
 .art p.body b{color:var(--ink)}
 .pullquote{border-left:4px solid var(--magenta);background:var(--vizbg);border-radius:0 10px 10px 0;padding:12px 15px;margin:14px 0;font-size:.98rem;color:var(--soft)}
 .pullquote .who{display:block;margin-top:7px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.labcard{border:2px solid var(--rule-dark);border-radius:14px;background:var(--panel);padding:14px 16px 10px;margin:12px 0}
-.labcard .lc-head{font-family:'Outfit',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
-.labcard .lc-sub{font-size:.8rem;color:var(--muted);margin-bottom:10px}
-.lcrow{padding:9px 0;border-top:1px solid var(--rule)}
-.lc-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.98rem;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.lc-tag{font-family:'Outfit',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;background:var(--ban)}
-.lc-tag.trace{background:var(--reg)}
-.lc-bars{margin-top:6px}
-.lc-row{display:flex;align-items:center;gap:10px;margin:4px 0}
-.lc-lab{flex:0 0 86px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
-.lc-track{flex:1 1 auto;height:19px;background:var(--vizbg);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.lc-fill{display:block;height:100%}
-.lc-fill.claim{background:#8E9AAF}
-.lc-fill.tested{background:var(--leg)}
-.lc-fill.hidden-op{background:var(--ban)}
-.lc-fill.tracef{background:repeating-linear-gradient(45deg,var(--reg) 0 6px,#B97A03 6px 12px)}
-.lc-val{font-family:'Outfit',sans-serif;font-weight:800;font-size:.9rem;min-width:86px;color:var(--ink)}
-.lc-note{font-size:.8rem;color:var(--muted);margin-top:3px}
 .steps{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
 @media (min-width:880px){.steps{grid-template-columns:1fr 1fr 1fr}}
 .step{border:1px solid var(--rule);border-top:4px solid var(--topic);border-radius:12px;padding:13px 15px;background:var(--panel)}
 .step .snum{font-family:'Outfit',sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta)}
 .step h4{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.12rem;color:var(--ink);margin:3px 0 6px}
 .step p{font-size:.9rem;color:var(--soft);line-height:1.5}
-.helpbar{border:2px solid var(--rule-dark);border-radius:12px;background:var(--vizbg);padding:12px 15px;margin:12px 0}
-.helpbar .hb-lab{font-family:'Outfit',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:7px}
-.helpbar .hb-row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.95rem;color:var(--soft)}
-.helpbar .hb-row b{font-family:'Outfit',sans-serif;color:var(--ink)}
-.helpbar a{color:var(--violet);font-weight:700;text-decoration:none}
 details.sources{border:2px solid var(--rule-dark);border-radius:14px;background:var(--panel);padding:13px 16px;margin-top:22px}
 details.sources summary{font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 details.sources ul{list-style:none;margin-top:10px}
 details.sources li{font-size:.9rem;color:var(--soft);padding:7px 0 7px 15px;position:relative;border-top:1px solid var(--rule)}
 details.sources li:before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:50%;background:var(--topic)}
 details.sources a{color:var(--violet);font-weight:700;text-decoration:none}
-details.sources a:hover{color:var(--magenta)}
-.trend{display:flex;align-items:center;gap:14px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);padding:12px 15px;margin-top:12px}
-.trend .t-from,.trend .t-to{text-align:center}
-.trend .t-from b,.trend .t-to b{display:block;font-family:'Outfit',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.05;color:var(--ink)}
-.trend .t-from span,.trend .t-to span{font-size:.74rem;color:var(--muted)}
-.trend .t-arrow{flex:1 1 auto;text-align:center;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ban);font-size:1.05rem}
-.trend .t-arrow .t-bar{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--reg),var(--ban));margin-top:5px}</style>
+details.sources a:hover{color:var(--magenta)}</style>
 </head>
 <body>
 <div class="wrap">
@@ -346,15 +317,15 @@ details.sources a:hover{color:var(--magenta)}
 
   <div class="ticker" aria-label="Latest headlines">
     <div class="tag">LATEST</div>
-    <div class="view"><div class="track" id="tickerTrack"><span>White House — ONDCP — December 7, 2026</span><i>&#9670;</i><span>Federal — DEA — Filed Dec 4 — in effect Dec 9</span><i>&#9670;</i><span>Leon County, Florida — Hearing Tue Dec 8, 3:00 PM ET</span><i>&#9670;</i><span>Ohio — Board of Pharmacy — Proposed rule filed — under review, not in effect</span><i>&#9670;</i><span>Virginia — Announced Dec 3 — for the 2027 session</span><i>&#9670;</i><span>Virginia — Prefiled Dec 4 — 2027 session opens Jan 13</span><i>&#9670;</i></div></div>
+    <div class="view"><div class="track" id="tickerTrack"><span>Federal — DEA — Filed December 4 · In effect December 9, 2026</span><i>&#9670;</i><span>White House — ONDCP — December 7, 2026</span><i>&#9670;</i><span>Federal — Hemp — December 11, 2026</span><i>&#9670;</i><span>Leon County, Florida — Hearing Tue Dec 8, 3:00 PM ET</span><i>&#9670;</i><span>Ohio — Board of Pharmacy — Proposed rule filed — under review, not in effect</span><i>&#9670;</i><span>Virginia — Announced Dec 3 — for the 2027 session</span><i>&#9670;</i></div></div>
   </div>
 
   <!-- LEAD -->
   <article class="lead" id="lead">
     <div class="accent"></div>
-    <div class="kicker">The Lead &middot; White House — ONDCP</div>
-    <h1 class="headline"><a href="https://www.whitehouse.gov/releases/2026/12/ondcp-releases-drug-threat-notice-on-public-health-dangers-of-false-or-misleading-labels-on-kratom-products/">White House Warns: Kratom may contain Opioids</a></h1>
-    <p class="deck">The White House Office of National Drug Control Policy issued a Drug Threat Notice on Monday warning that some products marketed and sold as kratom — online, at convenience stores, gas stations and smoke shops — may contain controlled substances or other undeclared ingredients behind false or misleading labels.</p>
+    <div class="kicker">The Lead &middot; Federal — DEA</div>
+    <h1 class="headline"><a href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">New Federal Bans Land</a></h1>
+    <p class="deck">The Drug Enforcement Administration’s temporary scheduling order publishes in the Federal Register on Wednesday, December 9, 2026 and takes effect the same day, placing 7-hydroxymitragynine (7-OH) and mitragynine pseudoindoxyl (MGPI) in Schedule I whenever a product crosses the order’s lines — more than 1 milligram per gram in solids (per milliliter in liquids), or less than 100 times as much mitragynine as the two compounds combined. A companion order keeps MGM-15 and MGM-16 in Schedule I at any amount. Natural…</p>
     <figure class="leadfig">
       <div class="photo"><svg viewBox="0 0 1100 530" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A kratom leaf">
   <rect width="1100" height="530" fill="#DCEBDD"/>
@@ -377,119 +348,58 @@ details.sources a:hover{color:var(--magenta)}
 </svg></div>
       <figcaption>Mitragyna speciosa — the kratom tree. Its leaf is legal in most of the United States, regulated in many states, and banned in a few; the map changes month to month, and this edition tracks the changes.</figcaption>
     </figure>
-<p class="body">In the notice, dated December 7, 2026 and titled <b>&ldquo;False or Misleading Labels on Kratom Products Pose Public Health Danger to Americans,&rdquo;</b> ONDCP assesses that the labels on such products &ldquo;can be vague, have inaccurate dosages, or fail to mention serious side effects,&rdquo; and that some labels fraudulently promote unverified health benefits. There are no FDA-approved kratom-related products, the notice states, and enhanced and synthetically derived kratom products contain opioids whose use &ldquo;can lead to opioid addiction, overdose, and death.&rdquo;</p>
-    <div class="pullquote">&ldquo;Some of these products are often advertised as &lsquo;natural,&rsquo; but actually contain synthetic, undisclosed and illegal substances, causing people to become violently ill and even overdose.&rdquo;<span class="who">Sara Carter, Director, ONDCP — White House release, December 7, 2026</span></div>
-    <p class="body">The notice is addressed as much to the people who respond to emergencies as to the public: it carries guidance for EMS, law enforcement, clinicians and hospitals, and ONDCP says it will keep monitoring these products to determine whether the observed risks trigger a designation under its Emerging Drug Threats criteria.</p>
-
-  <section class="blk art" id="lab">
-    <h3 class="sec-head">The Lab Finding — What the Label Said vs. What Was Inside</h3>
-    <p class="body">The notice illustrates the problem with a single product, purchased and tested by the Center for Forensic Science Research &amp; Education (CFSRE). Its label listed mitragynine at 80 milligrams and showed none of the synthetic compounds. The laboratory found a different product inside the package:</p>
-    <div class="labcard" role="img" aria-label="Label versus lab test: mitragynine claimed 80 milligrams, found 24.7; 7-OH claimed zero, found in trace amounts; MGM-15 claimed zero, found 20.6 milligrams of an undeclared Schedule I opioid.">
-      <div class="lc-head">Figure 1, Rechecked — Label vs. Lab Test</div>
-      <div class="lc-sub">One kratom product purchased and tested by CFSRE, as published in the ONDCP notice. Amounts per serving as printed in the notice&rsquo;s figure.</div>
-      <div class="lcrow">
-        <div class="lc-name">Mitragynine </div>
-        <div class="lc-bars">
-          <div class="lc-row"><span class="lc-lab">Label said</span><span class="lc-track"><span class="lc-fill claim" style="width:100.0%"></span></span><span class="lc-val">80 mg</span></div>
-          <div class="lc-row"><span class="lc-lab">Lab found</span><span class="lc-track"><span class="lc-fill tested" style="width:30.9%"></span></span><span class="lc-val">24.7 mg</span></div>
-        </div>
-        <p class="lc-note">The product held less than a third of the mitragynine its label claimed.</p>
-      </div><div class="lcrow">
-        <div class="lc-name">7-OH (7-hydroxymitragynine) </div>
-        <div class="lc-bars">
-          <div class="lc-row"><span class="lc-lab">Label said</span><span class="lc-track"><span class="lc-fill claim" style="width:0.0%"></span></span><span class="lc-val">0 mg</span></div>
-          <div class="lc-row"><span class="lc-lab">Lab found</span><span class="lc-track"><span class="lc-fill  tracef" style="width:1.5%"></span></span><span class="lc-val">Trace amounts</span></div>
-        </div>
-        <p class="lc-note">Declared as none; the lab found trace amounts present.</p>
-      </div><div class="lcrow">
-        <div class="lc-name">MGM-15 <span class="lc-tag">Undeclared &middot; Schedule I opioid</span></div>
-        <div class="lc-bars">
-          <div class="lc-row"><span class="lc-lab">Label said</span><span class="lc-track"><span class="lc-fill claim" style="width:0.0%"></span></span><span class="lc-val">0 mg</span></div>
-          <div class="lc-row"><span class="lc-lab">Lab found</span><span class="lc-track"><span class="lc-fill hidden-op" style="width:25.8%"></span></span><span class="lc-val">20.6 mg</span></div>
-        </div>
-        <p class="lc-note">Declared as none; the lab found 20.6 mg of a compound the label never mentioned.</p>
-      </div>
-    </div>
-    <p class="body">Two of the three discrepancies run in the direction officials say matters most: substances present that the label never disclosed. The MGM-15 finding is the sharpest — 20.6 milligrams of a synthetically derived compound that has sat in Schedule I of the Controlled Substances Act since August, in a product whose label reported none of it.</p>
-  </section>
-
-  <!-- GUIDANCE -->
-  <section class="blk art" id="guidance">
-    <h3 class="sec-head">What Officials Tell the Public and First Responders</h3>
-    <p class="body">The notice gives EMS, law enforcement, clinicians and the general public three instructions:</p>
-    <div class="steps">
-      <div class="step"><div class="snum">Step One</div><h4>Be Aware</h4><p>Products marketed as kratom may not list all substances included, may report incorrect quantities, or could contain controlled substances — putting the consumer at risk of significant negative health effects, up to and including overdose death.</p></div>
-      <div class="step"><div class="snum">Step Two</div><h4>Be Prepared</h4><p>Be prepared to administer naloxone to help reverse kratom-involved overdoses.</p></div>
-      <div class="step"><div class="snum">Step Three</div><h4>Seek Immediate Medical Care</h4><p>For people who may be experiencing an overdose, seek immediate medical care. <b>Call 911.</b></p></div>
-    </div>
-    <div class="helpbar">
-      <div class="hb-lab">Help Lines Named in the Notice</div>
-      <div class="hb-row">
-        <span>Emergency: <b>Call 911</b></span>
-        <span>Poison Help Line: <b>1-800-222-1222</b></span>
-        <span>Treatment: <a href="https://findtreatment.gov">findtreatment.gov</a> &middot; <b>1-800-662-HELP (4357)</b></span>
-        <span>CDC: <a href="https://www.cdc.gov/overdose-prevention">How to Recognize an Overdose</a></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOSPITALS -->
-  <section class="blk art" id="hospitals">
-    <h3 class="sec-head">For Hospitals — The Testing Gap</h3>
-    <p class="body">The notice carries a specific warning for emergency departments: the standard test may come back clean even when one of these products is the cause.</p>
-    <div class="contrast" role="img" aria-label="Standard hospital opioid urine screens do not detect mitragynine or 7-OH; specialized testing is available through DEA and poison centers.">
-      <div class="crow"><span class="ctag ban">Not detected</span><span class="ctext">Standard hospital opioid urine screens do <b>not</b> detect kratom derivatives or their metabolites — including mitragynine or 7-OH.</span></div>
-      <div class="crow"><span class="ctag prop">What it can look like</span><span class="ctext">Symptoms of opioid overdose or withdrawal, with drug tests negative for other opioids, may indicate use of enhanced or synthetically derived kratom products. Patients may not know what they actually took.</span></div>
-      <div class="crow"><span class="ctag ok">What clinicians are told to do</span><span class="ctext">Screen for substance use when indicated; ask patients about products marketed as kratom; consult a Poison Center, a medical toxicologist, or an addiction medicine specialist.</span></div>
-    </div>
-    <p class="body">For cases testing cannot explain, the notice gives two clinical routes: email <b>deatox@dea.gov</b> to request testing of clinical samples, or call the National Clinician Consultation Center at <b>1-844-ASK-NCCC (275-6222)</b> for help treating withdrawal or addiction.</p>
-  </section>
-
-  <!-- NUMBERS -->
-  <section class="blk art" id="numbers">
-    <h3 class="sec-head">The Numbers Behind the Notice</h3>
+<p class="body">The Drug Enforcement Administration issued the order on <b>December 4, 2026</b>, and the Justice Department and the Department of Health and Human Services announced it jointly the next day. It publishes in the Federal Register on <b>Wednesday, December 9</b> and takes effect on publication — placing <b>7-hydroxymitragynine (7-OH)</b> and <b>mitragynine pseudoindoxyl (MGPI)</b>, including their isomers, esters, ethers and salts, in <b>Schedule I</b> of the Controlled Substances Act whenever a product crosses either of two thresholds. A second, companion order keeps <b>MGM-15</b> and <b>MGM-16</b> in Schedule I at any amount.</p>
+    <p class="body">The order follows an updated recommendation that HHS sent DEA on <b>October 8, 2026</b>, informed by scientific analysis from the FDA. It supersedes the order of August 26: MGPI&rsquo;s blanket placement is withdrawn and folded into the new threshold approach, and the August controls stayed in place until the new orders took effect, so there is no gap in coverage.</p>
     <div class="statrow">
-      <div class="stat"><b>1.9M+</b><span>Americans reported using kratom in the past year (2025, NSDUH)</span></div>
-      <div class="stat"><b>6,300</b><span>overdose deaths in which kratom or its metabolites were detected, 2020–2025</span></div>
-      <div class="stat"><b>+1,200%</b><span>rise in kratom-related poison-center reports, 2015 to 2025 (CDC)</span></div>
-      <div class="stat"><b>16 of 17</b><span>wastewater testing sites where mitragynine was detected in 2026</span></div>
+      <div class="stat"><b>Dec 9, 2026</b><span>the order publishes in the Federal Register and takes effect</span></div>
+      <div class="stat"><b>1 mg/g</b><span>the concentration line — 1 mg per gram of solid, 1 mg per milliliter of liquid</span></div>
+      <div class="stat"><b>100 : 1</b><span>the ratio line — mitragynine to 7-OH and MGPI combined</span></div>
+      <div class="stat"><b>Dec 9, 2028</b><span>the temporary placement expires, two years on</span></div>
     </div>
-    <div class="trend" role="img" aria-label="Kratom-related reports to poison centers rose from 258 in 2015 to 3,434 in 2025.">
-      <div class="t-from"><b>258</b><span>poison-center reports, 2015</span></div>
-      <div class="t-arrow">+1,200% over ten years<div class="t-bar"></div></div>
-      <div class="t-to"><b>3,434</b><span>poison-center reports, 2025</span></div>
+
+  <section class="blk art" id="tests">
+    <h3 class="sec-head">The Two Tests — When Schedule I Applies</h3>
+    <p class="body">The order does not schedule the compounds at every trace amount. It draws two lines, and crossing either one puts the material in Schedule I:</p>
+    <div class="steps">
+      <div class="step"><div class="snum">Test One</div><h4>Concentration</h4><p>More than <b>1 milligram</b> of 7-OH, MGPI, or the two combined, per gram of solid material — or per milliliter of liquid — and the material is Schedule I.</p></div>
+      <div class="step"><div class="snum">Test Two</div><h4>The Ratio</h4><p>Less than <b>100 times</b> as much mitragynine as 7-OH and MGPI combined, and the material is Schedule I — even at low concentrations.</p></div>
+      <div class="step"><div class="snum">Either Test</div><h4>One Line Is Enough</h4><p>The tests are alternatives. A product stays outside the order only if it clears both — at or under the concentration line, and at or over the ratio line.</p></div>
     </div>
-    <p class="body" style="margin-top:14px">ONDCP&rsquo;s Wastewater Analytics Program — which samples wastewater to track drug use in near real time — detected mitragynine at 16 of its 17 testing sites across the nation in 2026. Detection was not evenly spread. By region, April through August 2026:</p>
-    <div>
-      <div class="cbrow"><span class="cb-lab" style="flex-basis:92px">West</span><span class="cb-track"><span class="cb-fill reg" style="width:68.3%;background:var(--cyan)"></span></span><span class="cb-val">68.3%</span></div><div class="cbrow"><span class="cb-lab" style="flex-basis:92px">South</span><span class="cb-track"><span class="cb-fill reg" style="width:45.3%;background:var(--cyan)"></span></span><span class="cb-val">45.3%</span></div><div class="cbrow"><span class="cb-lab" style="flex-basis:92px">Northeast</span><span class="cb-track"><span class="cb-fill reg" style="width:25.7%;background:var(--cyan)"></span></span><span class="cb-val">25.7%</span></div><div class="cbrow"><span class="cb-lab" style="flex-basis:92px">Midwest</span><span class="cb-track"><span class="cb-fill reg" style="width:23.5%;background:var(--cyan)"></span></span><span class="cb-val">23.5%</span></div>
-      <p class="lc-note" style="margin-top:6px">Share of samples detecting mitragynine, by region (Apr–Aug 2026). Testing sites: West (5), South (6), Northeast (4), Midwest (2). Source: ONDCP Wastewater Analytics Program, Figure 2 of the notice.</p>
-    </div>
+    <div class="pullquote">&ldquo;Not a finding that products below the thresholds are necessarily lawful, safe to consume, or approved by FDA.&rdquo;<span class="who">DEA — the caution carried in the announcement of the orders</span></div>
   </section>
 
-  <!-- SCHEDULING CONNECTION -->
-  <section class="blk art" id="scheduling">
-    <h3 class="sec-head">How It Connects — The Scheduling Actions of 2026</h3>
-    <p class="body">The notice lands on top of a year of federal scheduling moves aimed at the same compounds. The notice itself recounts them:</p>
+  <section class="blk art" id="leaf">
+    <h3 class="sec-head">What the Order Leaves Out — The Leaf</h3>
+    <div class="contrast" role="img" aria-label="Covered: concentrated products above either threshold. Not covered: natural kratom leaf, where mitragynine dominates. DEA cautions that below-threshold products are not thereby lawful, safe, or FDA-approved.">
+      <div class="crow"><span class="ctag ban">Covered</span><span class="ctext">Concentrated and enhanced products above either threshold — the extracts, shots and tablets built around 7-OH or MGPI.</span></div>
+      <div class="crow"><span class="ctag ok">Not covered</span><span class="ctext">Natural kratom leaf and leaf-like products, where mitragynine dominates, sit outside both thresholds — the order expressly leaves the leaf outside.</span></div>
+      <div class="crow"><span class="ctag prop">The caution</span><span class="ctext">Falling outside the order is not approval: DEA states the thresholds are not a finding that below-threshold products are lawful, safe, or FDA-approved — and no kratom product is FDA-approved.</span></div>
+    </div>
+    <p class="body">Anyone who handles covered material — manufacturing, distributing, importing, exporting, researching or possessing it — is subject to the Controlled Substances Act, and the announcement notes that at least thirty days were provided for the material to be removed from supply chains.</p>
+  </section>
+
+  <section class="blk art" id="road">
+    <h3 class="sec-head">The Road Here — A Year of Federal Moves</h3>
     <div class="tl">
-      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">August 2026</div><div class="tl-head">Three synthetic derivatives placed in Schedule I</div><p class="tl-body">The federal government temporarily placed MGPI (mitragynine pseudoindoxyl), MGM-15 and MGM-16 — three enhanced, synthetically derived kratom compounds — into Schedule I of the Controlled Substances Act.</p></div>
-      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">December 2026</div><div class="tl-head">7-OH and MGPI follow, above a threshold</div><p class="tl-body">The federal government temporarily placed 7-hydroxymitragynine (7-OH) and MGPI into Schedule I when present above a specific concentration threshold — the line aimed at concentrated products rather than the leaf.</p></div>
-      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">December 7, 2026</div><div class="tl-head">The Drug Threat Notice</div><p class="tl-body">ONDCP warns that false or misleading labels can hide exactly these scheduled compounds inside products sold as kratom — and says it will continue monitoring to determine whether the risks trigger an Emerging Drug Threats designation.</p></div>
-      <div class="tl-item st-scheduled"><span class="tl-dot"></span><div class="tl-date">The states</div><div class="tl-head">More than 30 states have acted</div><p class="tl-body">More than 30 states have taken some action to regulate kratom or its components (LAPPA), a state map that continues to move independently of the federal actions.</p></div>
+      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">July 2026</div><div class="tl-head">First notice of intent</div><p class="tl-body">DEA announced its intent to temporarily schedule 7-OH above a specified threshold.</p></div>
+      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">August 26, 2026</div><div class="tl-head">MGPI, MGM-15 and MGM-16 placed</div><p class="tl-body">DEA temporarily placed all three compounds in Schedule I — MGPI at any amount, with no threshold.</p></div>
+      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">October 8, 2026</div><div class="tl-head">HHS updates its recommendation</div><p class="tl-body">HHS sent DEA the new concentration-and-ratio thresholds, informed by scientific analysis from the FDA.</p></div>
+      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">October 14, 2026</div><div class="tl-head">Two new notices of intent</div><p class="tl-body">DEA published notices reflecting the updated recommendation — one for 7-OH and MGPI under the new tests, one maintaining MGM-15 and MGM-16.</p></div>
+      <div class="tl-item st-decided"><span class="tl-dot"></span><div class="tl-date">December 4, 2026</div><div class="tl-head">The orders are issued</div><p class="tl-body">DEA issued the two superseding temporary orders and filed them for public inspection — FR Doc. 2026-24914, Docket DEA-1570.</p></div>
+      <div class="tl-item st-scheduled"><span class="tl-dot"></span><div class="tl-date">December 9, 2026</div><div class="tl-head">Publication — and the bans take effect</div><p class="tl-body">The order publishes in the Federal Register and takes effect the same day.</p></div>
+      <div class="tl-item st-scheduled"><span class="tl-dot"></span><div class="tl-date">December 9, 2028</div><div class="tl-head">The placement expires</div><p class="tl-body">Temporary scheduling runs two years. DEA will publish a notice if the placement is extended or made permanent.</p></div>
     </div>
   </section>
 
-  <!-- SOURCES -->
   <details class="sources" id="sources">
     <summary>Sources &amp; References</summary>
     <ul>
-      <li><b>White House release</b> — &ldquo;ONDCP Releases Drug Threat Notice on Public Health Dangers of False or Misleading Labels on Kratom Products,&rdquo; December 7, 2026. <a href="https://www.whitehouse.gov/releases/2026/12/ondcp-releases-drug-threat-notice-on-public-health-dangers-of-false-or-misleading-labels-on-kratom-products/">whitehouse.gov</a></li>
-      <li><b>ONDCP Drug Threat Notice</b> — &ldquo;False or Misleading Labels on Kratom Products Pose Public Health Danger to Americans,&rdquo; December 7, 2026 (full text, including Figures 1 and 2). <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/False-or-Misleading-Kratom-Products-Pose-Public-Health-Danger-to-Americans-2026_12_07_.pdf">whitehouse.gov (PDF)</a></li>
-      <li><b>CDC</b> — overdose recognition and poison-center reporting data cited in the notice. <a href="https://www.cdc.gov/overdose-prevention">cdc.gov/overdose-prevention</a></li>
-      <li><b>FindTreatment.gov</b> — treatment locator named in the notice. <a href="https://findtreatment.gov">findtreatment.gov</a></li>
-      <li><b>Data references cited in the notice:</b> CDC SUDORS &middot; CFSRE &middot; DEA NFLIS &middot; FDA Warning &middot; ONDCP Notices &middot; ONDCP Wastewater Analytics &middot; NSDUH (past-year use, 2025) &middot; LAPPA (state actions).</li>
+      <li><b>Federal Register</b> — DEA temporary scheduling order, FR Doc. 2026-24914 (Docket DEA-1570), filed for public inspection December 4, 2026; publishes and takes effect December 9, 2026. <a href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">federalregister.gov</a></li>
+      <li><b>HHS</b> — &ldquo;DOJ, HHS Announce Temporary Schedule I Controls for Enhanced 7-OH and Related Opioids,&rdquo; December 5, 2026. <a href="https://www.hhs.gov/press-room/doj-hhs-announce-temporary-schedule-i-controls-enhanced-7-oh-related-opioids.html">hhs.gov</a></li>
+      <li><b>Department of Justice</b> — joint announcement of the two temporary scheduling orders, December 2026. <a href="https://www.justice.gov/opa/pr/doj-hhs-announce-temporary-schedule-i-controls-enhanced-7-oh-and-related-opioids">justice.gov</a></li>
     </ul>
   </details>
-    <div class="byline"><span>December 7, 2026 &middot; Source: White House / ONDCP</span><a class="readlink" href="https://www.whitehouse.gov/releases/2026/12/ondcp-releases-drug-threat-notice-on-public-health-dangers-of-false-or-misleading-labels-on-kratom-products/">Read the source &rarr;</a></div>
+    <div class="byline"><span>Filed December 4 · In effect December 9, 2026 &middot; Source: Federal Register — DEA temporary scheduling order, FR Doc. 2026-24914 (Docket DEA-1570)</span><a class="readlink" href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">Read the source &rarr;</a></div>
   </article>
 
   <!-- THE MAP -->
@@ -520,16 +430,27 @@ details.sources a:hover{color:var(--magenta)}
   <div class="cols">
     <article class="story" id="story-1">
       <div class="accent"></div>
-      <div class="kicker">Federal — DEA</div>
-      <h2 class="headline wrap"><a href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">The temporary scheduling order is filed</a></h2>
+      <div class="kicker">White House — ONDCP</div>
+      <h2 class="headline wrap"><a href="https://www.whitehouse.gov/releases/2026/12/ondcp-releases-drug-threat-notice-on-public-health-dangers-of-false-or-misleading-labels-on-kratom-products/">White House Warns: Kratom may contain Opioids</a></h2>
       <div class="storyviz">
-      <span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span>
-      <span class="vizwhen">Filed Dec 4 — in effect Dec 9</span>
+      <span class="badge st-decided"><span class="bdot"></span>Decided</span>
+      <span class="vizwhen">December 7, 2026</span>
       </div>
-      <p class="deck">It publishes and takes effect December 9, 2026, putting 7-OH and mitragynine pseudoindoxyl — alone or combined — in Schedule I through December 9, 2028 above the threshold: more than 1 mg per gram in solids (1 mg/mL in liquids), or a mitragynine-to-(7-OH + pseudo) ratio under 100:1. Three companion filings land the same day: the August 26 combined order and the July 6 notice are withdrawn, and MGM-15 / MGM-16 stay in Schedule…</p>
-      <div class="byline"><span>Filed Dec 4 — in effect Dec 9 &middot; Source: Federal Register — DEA temporary scheduling order, FR Doc. 2026-24914 (Docket DEA-1570), filed for public inspection Dec 4, 2026; DOJ &amp; HHS joint announcement</span><a class="readlink" href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">Read the source &rarr;</a></div>
+      <p class="deck">The White House Office of National Drug Control Policy issued a Drug Threat Notice on Monday warning that some products marketed and sold as kratom — online, at convenience stores, gas stations and smoke shops — may contain controlled substances or other undeclared ingredients behind false or misleading labels.</p>
+      <div class="byline"><span>December 7, 2026 &middot; Source: White House / ONDCP</span><a class="readlink" href="https://www.whitehouse.gov/releases/2026/12/ondcp-releases-drug-threat-notice-on-public-health-dangers-of-false-or-misleading-labels-on-kratom-products/">Read the source &rarr;</a></div>
     </article>
     <article class="story" id="story-2">
+      <div class="accent"></div>
+      <div class="kicker">Federal — Hemp</div>
+      <h2 class="headline wrap"><a href="https://www.EveryCRSReport.com/files/2026-09-28_IF13136_6fe4f17256c0f910652d8296a6b9960d5b3fde1a.pdf">Three days after the kratom order takes effect, Washington rewrites hemp itself.</a></h2>
+      <div class="storyviz">
+      <span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span>
+      <span class="vizwhen">December 11, 2026</span>
+      </div>
+      <p class="deck">On December 11, the federal definition of hemp switches from delta-9 THC to total THC — THCA counts — and any finished product holding more than 0.4 milligrams of total THC in the whole container, not per serving, stops being hemp under federal law and is treated as marijuana. The change closes the 2018 Farm Bill opening behind THCA flower, delta-8 products and THC seltzers; cannabinoids the plant cannot naturally produce…</p>
+      <div class="byline"><span>December 11, 2026 &middot; Source: Congressional Research Service — In Focus IF13136, updated September 28, 2026 (P.L. 119-37 § 781, as delayed by P.L. 119-103)</span><a class="readlink" href="https://www.EveryCRSReport.com/files/2026-09-28_IF13136_6fe4f17256c0f910652d8296a6b9960d5b3fde1a.pdf">Read the source &rarr;</a></div>
+    </article>
+    <article class="story" id="story-3">
       <div class="accent"></div>
       <div class="kicker">Leon County, Florida</div>
       <h2 class="headline wrap"><a href="https://superspeciosa.com/blogs/news/leon-county-florida-kratom-item-17-register-to-speak-by-zoom-tonight-reject-the-total-ban-on-december-8">The County Commission takes up Item 17 on December 8 at 3:00 PM ET — options to ban the sale of kratom products in…</a></h2>
@@ -541,7 +462,7 @@ details.sources a:hover{color:var(--magenta)}
       <p class="deck">One option is a total ban on all kratom products; the targeted option advocates are asking for would allow natural whole-leaf kratom while prohibiting concentrated, extracted or chemically altered products — the line the DEA drew federally. Zoning limits near schools and parks are also under discussion. Nothing is adopted yet.</p>
       <div class="byline"><span>Hearing Tue Dec 8, 3:00 PM ET &middot; Source: Super Speciosa — Leon County Item 17 speaker notice, citing the Leon County Commission agenda (Dec 7, 2026)</span><a class="readlink" href="https://superspeciosa.com/blogs/news/leon-county-florida-kratom-item-17-register-to-speak-by-zoom-tonight-reject-the-total-ban-on-december-8">Read the source &rarr;</a></div>
     </article>
-    <article class="story" id="story-3">
+    <article class="story" id="story-4">
       <div class="accent"></div>
       <div class="kicker">Ohio — Board of Pharmacy</div>
       <h2 class="headline wrap"><a href="https://www.pharmacy.ohio.gov/documents/pubs/special/kratom/consumer%20and%20retailer%20notice%20-%20sale%20and%20possession%20of%20kratom%20in%20ohio.pdf">Ohio&#x27;s Board of Pharmacy has a proposed rule (OAC 4729:9-1-01.2) that would place mitragynine — natural kratom leaf…</a></h2>
@@ -553,7 +474,7 @@ details.sources a:hover{color:var(--magenta)}
       <p class="deck">It is filed with the Common Sense Initiative and is not in effect: under the Board&#x27;s current consumer notice (revised Oct 5, 2026), natural vegetative kratom stays legal to sell and possess in Ohio, while 7-OH and other mitragynine-related compounds, extracts, and blended products are already banned under OAC 4729:9-1-01.1.</p>
       <div class="byline"><span>Proposed rule filed — under review, not in effect &middot; Source: Ohio Board of Pharmacy — Consumer and Retailer Notice: Sale and Possession of Kratom in Ohio (revised Oct 5, 2026)</span><a class="readlink" href="https://www.pharmacy.ohio.gov/documents/pubs/special/kratom/consumer%20and%20retailer%20notice%20-%20sale%20and%20possession%20of%20kratom%20in%20ohio.pdf">Read the source &rarr;</a></div>
     </article>
-    <article class="story" id="story-4">
+    <article class="story" id="story-5">
       <div class="accent"></div>
       <div class="kicker">Virginia</div>
       <h2 class="headline wrap"><a href="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3168-attorney-general-jones-announces-legislation-to-strengthen-public-safety-and-protect-virginia-consumers">Attorney General Jay Jones announced on December 3 a 2027 legislative proposal — patroned by Delegate Josh Cole…</a></h2>
@@ -566,7 +487,7 @@ details.sources a:hover{color:var(--magenta)}
       <p class="deck">Virginia today runs a regulated 21+ market; the proposal goes to the 2027 General Assembly, which convenes in January. No bill number had been posted as of this check.</p>
       <div class="byline"><span>Announced Dec 3 — for the 2027 session &middot; Source: Virginia Attorney General — press release, Dec 3, 2026</span><a class="readlink" href="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3168-attorney-general-jones-announces-legislation-to-strengthen-public-safety-and-protect-virginia-consumers">Read the source &rarr;</a></div>
     </article>
-    <article class="story" id="story-5">
+    <article class="story" id="story-6">
       <div class="accent"></div>
       <div class="kicker">Virginia</div>
       <h2 class="headline wrap"><a href="https://lis.virginia.gov/bill-details/20271/HB1537">Virginia Bill Would Ban Kratom Sales</a></h2>
@@ -579,7 +500,7 @@ details.sources a:hover{color:var(--magenta)}
       <p class="deck">It would add § 18.2-251.7 making it a Class 1 misdemeanor to knowingly manufacture, sell, give, distribute or possess with intent kratom intended for human consumption — kratom defined as any part of the Mitragyna speciosa leaf or any extract of it. Simple possession is not criminalized. The bill also rewrites the Virginia Consumer Protection Act kratom provisions: instead of the current enumerated product rules, selling or…</p>
       <div class="byline"><span>Prefiled Dec 4 — 2027 session opens Jan 13 &middot; Source: Virginia Legislative Information System — HB 1537, 2027 session</span><a class="readlink" href="https://lis.virginia.gov/bill-details/20271/HB1537">Read the source &rarr;</a></div>
     </article>
-    <article class="story" id="story-6">
+    <article class="story" id="story-7">
       <div class="accent"></div>
       <div class="kicker">Treasure Valley, Idaho</div>
       <h2 class="headline wrap"><a href="https://financewire.com/2026/12/04/american-kratom-association-idaho-sen-tammy-nichols-to-hold-press-conference-on-treasure-valley-mayors-plan-to-ban-kratom-without-public-input/">The AKA and State Sen. Tammy Nichols held a press conference December 4 over a coordinated plan by Treasure Valley…</a></h2>
@@ -591,18 +512,6 @@ details.sources a:hover{color:var(--magenta)}
       <div class="bigdate"><b>JAN 5</b><span>2027 &middot; council votes, 6:00 PM</span></div><div class="chiprow"><span class="chip">Boise</span><span class="chip">Meridian</span><span class="chip">Kuna</span><span class="chip">Star</span></div><div class="callout">Meridian draft: sale a misdemeanor — up to <b>180 days / $1,000</b></div>
       <p class="deck">The AKA says an internal Treasure Valley Partnership email shows the bans were to be announced only after the votes. The Partnership meets December 7 at Meridian City Hall to review its draft announcement. Nothing is enacted.</p>
       <div class="byline"><span>Votes stacked Jan 5, 2027 &middot; Source: American Kratom Association — press release, Dec 4, 2026 (EZ Newswire)</span><a class="readlink" href="https://financewire.com/2026/12/04/american-kratom-association-idaho-sen-tammy-nichols-to-hold-press-conference-on-treasure-valley-mayors-plan-to-ban-kratom-without-public-input/">Read the source &rarr;</a></div>
-    </article>
-    <article class="story" id="story-7">
-      <div class="accent"></div>
-      <div class="kicker">U.S. Senate</div>
-      <h2 class="headline wrap"><a href="https://www.judiciary.senate.gov/press/rep/releases/grassley-leads-colleagues-in-seeking-explanation-urging-reconsideration-of-changes-to-kratom-derived-scheduling">Sen. Grassley and seven Senate colleagues wrote to the DEA and FDA urging them to explain and reconsider the October…</a></h2>
-      <div class="storyviz">
-      <span class="badge st-moving"><span class="bdot"></span>Moving</span>
-      <span class="vizwhen">Reply was due Nov 30</span>
-      </div>
-      <div class="bignum"><b>8</b><span>senators signed the letter to the DEA &amp; FDA — Grassley + 7 colleagues</span></div><div class="duebar"><span class="due-lab">Agency reply due Nov 30</span><span class="due-track"><span class="due-fill"></span></span><span class="due-val">No reply reported</span></div>
-      <p class="deck">On November 18 Grassley held an event with families who lost loved ones; the AKA answered the same day, disputing death classifications based on mitragynine-only testing and calling on him to produce the full forensic record. An earlier October letter from three senators asked for permanent scheduling of the whole plant.</p>
-      <div class="byline"><span>Reply was due Nov 30 &middot; Source: Senate Judiciary Committee — press release</span><a class="readlink" href="https://www.judiciary.senate.gov/press/rep/releases/grassley-leads-colleagues-in-seeking-explanation-urging-reconsideration-of-changes-to-kratom-derived-scheduling">Read the source &rarr;</a></div>
     </article>
   </div>
 
@@ -679,7 +588,7 @@ details.sources a:hover{color:var(--magenta)}
   <section class="blk">
     <h3 class="sec-head">On the Horizon — Scheduled &amp; Watching</h3>
     <div class="hz">
-      <article class="hz-item"><h4 class="hz-title">Federal — DEA</h4><div class="hz-meta"><span class="hz-when">Filed Dec 4 — in effect Dec 9</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The temporary scheduling order is filed: the DEA placed it on public inspection on December 4 (FR Doc. 2026-24914, Docket DEA-1570).</p></article>
+      <article class="hz-item"><h4 class="hz-title">Federal — Hemp</h4><div class="hz-meta"><span class="hz-when">December 11, 2026</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">Three days after the kratom order takes effect, Washington rewrites hemp itself.</p></article>
       <article class="hz-item"><h4 class="hz-title">Leon County, Florida</h4><div class="hz-meta"><span class="hz-when">Hearing Tue Dec 8, 3:00 PM ET</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The County Commission takes up Item 17 on December 8 at 3:00 PM ET — options to ban the sale of kratom products in the county (Tallahassee).</p></article>
       <article class="hz-item"><h4 class="hz-title">Treasure Valley, Idaho</h4><div class="hz-meta"><span class="hz-when">Votes stacked Jan 5, 2027</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The AKA and State Sen. Tammy Nichols held a press conference December 4 over a coordinated plan by Treasure Valley mayors to ban kratom in Boise…</p></article>
       <article class="hz-item"><h4 class="hz-title">Ulster County, New York</h4><div class="hz-meta"><span class="hz-when">Hearing held Nov 17</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">Public hearing held November 17 on Proposed Local Law No. 16 — it would ban concentrated and synthetic 7-OH sales in the county (over 2% of alkaloids…</p></article>
