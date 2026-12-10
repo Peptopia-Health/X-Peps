@@ -85,6 +85,13 @@ figcaption{font-size:.78rem;color:var(--muted);padding-top:6px;border-bottom:1px
 .leadfig .photo{flex:0 0 112px;width:112px;height:54px;margin-top:2px;aspect-ratio:auto}
 .leadfig figcaption{flex:1 1 auto;border-bottom:none;padding-top:2px}
 .lead .byline{margin-top:9px;justify-content:space-between}
+/* Daily headline icon (Dec 10, 2026): sits beside the lead headline at a modest
+   editorial size — present only on editions whose icon file exists. */
+.lead-head{display:flex;gap:16px;align-items:flex-start}
+.lead-head .lead-icon{flex:0 0 auto;width:96px;height:96px;border-radius:16px;border:1px solid var(--rule);background:var(--panel)}
+.lead-head-text{min-width:0}
+.lead-head-text h1{margin-bottom:0}
+@media (max-width:560px){.lead-head .lead-icon{width:84px;height:84px}}
 @media (max-width:560px){ .dateline .mid{display:none} .dateline{letter-spacing:.02em} }
 .sec-head{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:10px}
 section.blk{margin-top:22px;border-top:3px solid var(--rule-dark);padding-top:12px}
@@ -323,8 +330,13 @@ details.sources a:hover{color:var(--magenta)}</style>
   <!-- LEAD -->
   <article class="lead" id="lead">
     <div class="accent"></div>
-    <div class="kicker">The Lead &middot; Federal — DEA</div>
-    <h1 class="headline"><a href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">New Federal Bans Land</a></h1>
+    <div class="lead-head">
+      <img class="lead-icon" src="journal-icon-2026-12-09.png" alt="Icon for today&rsquo;s lead story" width="96" height="96">
+      <div class="lead-head-text">
+        <div class="kicker">The Lead &middot; Federal — DEA</div>
+        <h1 class="headline"><a href="https://www.federalregister.gov/public-inspection/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine">New Federal Bans Land</a></h1>
+      </div>
+    </div>
     <p class="deck">The Drug Enforcement Administration’s temporary scheduling order published in the Federal Register on Wednesday, December 9, 2026 and took effect the same day, placing 7-hydroxymitragynine (7-OH) and mitragynine pseudoindoxyl (MGPI) in Schedule I whenever a product crosses the order’s lines — more than 1 milligram per gram in solids (per milliliter in liquids), or less than 100 times as much mitragynine as the two compounds combined. A companion order keeps MGM-15 and MGM-16 in Schedule I at any amount. Natural…</p>
     <figure class="leadfig">
       <div class="photo"><svg viewBox="0 0 1100 530" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A kratom leaf">
