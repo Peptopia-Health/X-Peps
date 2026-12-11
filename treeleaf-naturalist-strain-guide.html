@@ -2679,13 +2679,46 @@ btn.addEventListener('click',function(){if(lastY!==null)window.scrollTo(0,lastY)
       var n=c.querySelector('.qp-name'), m=c.querySelector('.qp-meta'), w=c.querySelector('.qp-why');
       return '<b>'+esc(n?n.textContent.trim():'')+'</b>'+(m?' \u00B7 '+esc(m.textContent.trim()):'')+(w?' \u2014 '+esc(w.textContent.trim()):'');
     }
+    function pickParts(c){
+      var n=c.querySelector('.qp-name'), m=c.querySelector('.qp-meta'), w=c.querySelector('.qp-why');
+      var name=n?n.textContent.trim():'', line3='', speed='', why='';
+      if(m){
+        var seen={}, keep=[];
+        m.textContent.split('\u00B7').forEach(function(p){
+          p=p.trim(); if(!p) return;
+          if(/speed$/i.test(p)){ speed=p; return; }
+          if(seen[p]) return; seen[p]=1; keep.push(p);
+        });
+        keep.sort(function(a,b){ return (/^Batch/i.test(a)?0:1)-(/^Batch/i.test(b)?0:1); });
+        line3=keep.join(' \u00B7 ');
+      }
+      if(w){
+        why=w.textContent.trim().replace(/^The\s+/i,'');
+        var cut=why.search(/[,;]/); var dc=why.indexOf(' \u2014 '); if(dc>0&&(cut<0||dc<cut)) cut=dc; if(cut>0) why=why.slice(0,cut).trim();
+        if(why) why=why.charAt(0).toUpperCase()+why.slice(1);
+      }
+      return {name:name, line3:line3, speed:speed, why:why};
+    }
     function syncBar(fx){
       var M = META[fx]; if(!bar || !M) return;
       var picks = document.querySelectorAll('#qpResult .qp-pick');
       if(!picks.length) return;
-      var html = '<b>'+M.name+'</b> \u2014 \u2605 Winner: '+fmtP(picks[0]);
-      if(picks.length > 1) html += '<br>\u21BB Rotation: '+fmtP(picks[1]);
+      var NW='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;';
+      var W=pickParts(picks[0]);
+      var html='<div style="'+NW+'font:800 1.18rem \'Outfit\',sans-serif">'+esc(M.name)+'</div>'
+        +'<div style="'+NW+'font-weight:700">\u2605 Winner: '+esc(W.name)+'</div>'
+        +'<div style="'+NW+'">'+esc(W.line3)+'</div>'
+        +'<div style="'+NW+'">'+esc(W.speed)+'</div>'
+        +'<div style="'+NW+'">'+esc(W.why)+'</div>';
+      if(picks.length > 1){
+        var R=pickParts(picks[1]);
+        if(R.name){
+          html+='<hr style="border:none;border-top:1.5px solid currentColor;opacity:.35;margin:7px 0">'
+            +'<div style="'+NW+'">\u21BB Rotation: '+esc(R.name)+'</div>';
+        }
+      }
       bar.style.background = M.bg; bar.style.color = M.fg; bar.innerHTML = html;
+      bar.querySelectorAll('div').forEach(function(d){ var fs=parseFloat(getComputedStyle(d).fontSize)||15; while(d.scrollWidth>d.clientWidth&&fs>11.5){ fs-=0.5; d.style.fontSize=fs+'px'; } });
     }
     nodes.forEach(function(n){
       n.addEventListener('click', function(){
