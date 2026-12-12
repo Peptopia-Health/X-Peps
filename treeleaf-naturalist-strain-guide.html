@@ -2289,7 +2289,6 @@ function showPick(sit){
     b.addEventListener('click',function(){
       var s=(b.getAttribute('data-n')===curWin.n)?curWin:curRot;if(!s)return;
       logPick(curSit,s);
-      try{var _fd=new FormData();_fd.append('_subject','Tree Leaf Kratom Picker: '+SITN[curSit]+' \u2014 '+s.n);_fd.append('Feeling',SITN[curSit]);_fd.append('Strain',s.n);_fd.append('Line',s.v);_fd.append('When',new Date().toLocaleString());_fd.append('_captcha','false');_fd.append('_template','table');fetch('https://formsubmit.co/ajax/peptopia@x-peps.com',{method:'POST',headers:{'Accept':'application/json'},body:_fd}).catch(function(){});}catch(_e){}
       var lg=b.parentElement.parentElement.querySelector('.qp-logged');
       b.style.display='none';lg.style.display='block';lg.textContent='✓ Logged — '+s.n+' for '+SITN[curSit]+'.';
     });
