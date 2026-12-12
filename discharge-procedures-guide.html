@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discharge Procedures — 6A Mental Health Discharge Guide</title>
+<link rel="icon" href="/X-Peps/btn-guides-holo.png">
+<link rel="apple-touch-icon" href="/X-Peps/btn-guides-holo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5b6675; --orange:#ea580c; --orange-dark:#9a3412;
+    --orange-soft:#fff3e8; --card:#ffffff; --line:#e6e2da; --bg:#e9edfb;
+    --violet:#7c3aed; --violet-soft:#fdf4ff; --violet-line:#e9d5ff;
+    --red:#b91c1c; --red-soft:#fef2f2; --red-line:#fecaca;
+    --green:#16a34a; --green-soft:#f0fdf4; --green-line:#bbf7d0;
+    --amber:#b45309; --amber-soft:#fffbeb; --amber-line:#fde68a;
+    --blue:#1d4ed8; --blue-soft:#eff6ff; --blue-line:#bfdbfe;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:var(--bg); color:var(--ink); padding:30px 18px 52px; line-height:1.55; }
+  .wrap{max-width:960px; margin:0 auto;}
+  .kicker{ display:inline-block; font-family:"Outfit",sans-serif; font-weight:700;
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--orange); background:var(--orange-soft); padding:5px 12px; border-radius:999px; margin-bottom:12px; }
+  h1{ font-family:"Outfit",sans-serif; font-weight:800; color:var(--orange);
+    font-size:37px; line-height:1.13; letter-spacing:-.01em; }
+  .sub{color:var(--muted); font-size:16.5px; margin-top:10px;}
+  h2.sec{ font-family:"Outfit",sans-serif; font-weight:800; font-size:24px; color:var(--ink); margin:36px 0 6px; }
+  h2.sec .accent{color:var(--orange);}
+  .sec-sub{color:var(--muted); font-size:15.5px; margin-bottom:14px;}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0 4px;}
+  .stat{ background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:14px 8px; text-align:center; }
+  .stat .big{ font-family:"Outfit",sans-serif; font-weight:800; font-size:32px; color:var(--orange); line-height:1; }
+  .stat .cap{ font-size:12.5px; color:var(--muted); margin-top:5px; font-weight:500; }
+  .alert{ border-radius:14px; padding:16px 18px; margin:18px 0 4px; background:var(--red-soft); border:1.5px solid var(--red-line); }
+  .alert .lbl{ font-family:"Outfit",sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); margin-bottom:6px; }
+  .alert p{font-size:16.5px;} .alert p + p{margin-top:6px;}
+  .flowrow{ display:flex; align-items:flex-start; gap:4px; margin:10px 0; }
+  .flowrow + .flowrow{ margin-top:18px; }
+  .flownode{ flex:1 1 0; min-width:0; text-align:center; }
+  .flownum{ width:34px; height:34px; margin:0 auto; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #ffd9bd, var(--orange) 55%, #c2410c);
+    border:2px solid var(--orange-dark); color:#fff; font-family:"Outfit",sans-serif; font-weight:800; font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.8), 0 2px 4px rgba(0,0,0,.25); }
+  .flowlbl{ font-size:11.5px; color:var(--ink); margin-top:5px; line-height:1.3; font-weight:700;
+    overflow-wrap:break-word; hyphens:auto; padding:0 3px; }
+  .flowarrow{ color:var(--orange); font-weight:800; padding-top:6px; font-size:15px; flex:0 0 auto; }
+  .steps{display:flex; flex-direction:column; gap:12px; margin-top:6px;}
+  .step{ background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:16px 18px;
+    display:flex; gap:15px; align-items:flex-start; box-shadow:0 1px 3px rgba(28,36,48,.05); }
+  .num{ flex:0 0 auto; width:38px; height:38px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #ffd9bd, var(--orange) 55%, #c2410c);
+    border:2px solid var(--orange-dark); color:#fff; font-family:"Outfit",sans-serif; font-weight:800; font-size:17px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.8), 0 2px 4px rgba(0,0,0,.25); }
+  .stepbody{flex:1 1 auto;}
+  .step h3{font-family:"Outfit",sans-serif; font-weight:700; font-size:18.5px; margin-bottom:3px;}
+  .step p{color:var(--muted); font-size:15.5px;} .step p strong{color:var(--ink);}
+  .piebtn{ flex:0 0 auto; width:52px; height:52px; border-radius:50%; cursor:pointer;
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), #ffe8d6 46%, #f6c391);
+    border:2px solid var(--orange-dark);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.9), 0 2px 4px rgba(0,0,0,.3);
+    display:flex; align-items:center; justify-content:center; padding:0; }
+  .piebtn:hover{filter:brightness(1.05);}
+  .ringtxt{ font-family:"Outfit",sans-serif; font-weight:800; font-size:15px; fill:var(--orange-dark); }
+  .note{border-radius:14px; padding:16px 18px; margin-top:16px;}
+  .note .lbl{ font-family:"Outfit",sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; }
+  .note p{font-size:16px;} .note p + p{margin-top:6px;}
+  .note ul{margin:6px 0 0 20px; font-size:15.5px;} .note li{margin:3px 0;}
+  .note.sticky{background:#fefce8; border:1.5px solid var(--amber-line);} .note.sticky .lbl{color:var(--amber);}
+  .note.sticky .quote{font-size:19px; font-weight:700; color:var(--ink);}
+  .note.info{background:var(--violet-soft); border:1.5px solid var(--violet-line);} .note.info .lbl{color:var(--violet);}
+  .note.blue{background:var(--blue-soft); border:1.5px solid var(--blue-line);} .note.blue .lbl{color:var(--blue);}
+  .note.blue .bignum{ font-family:"Outfit",sans-serif; font-weight:800; font-size:30px; color:var(--blue); }
+  .note.green{background:var(--green-soft); border:1.5px solid var(--green-line);} .note.green .lbl{color:var(--green);}
+  .glance{ background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:12px 18px;
+    display:flex; gap:16px; align-items:center; margin-top:14px; }
+  .legend{font-size:15px;} .legend div{margin:7px 0; display:flex; gap:9px; align-items:center;}
+  .swatch{width:15px; height:15px; border-radius:4px; flex:0 0 auto;}
+  .legend .n{font-family:"Outfit",sans-serif; font-weight:800;}
+  .routes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px;}
+  .route{ border:1.5px solid var(--line); border-radius:14px; padding:16px 18px; background:var(--card); }
+  .route.a{border-color:var(--violet-line); background:var(--violet-soft);}
+  .route .lbl{ font-family:"Outfit",sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:6px; }
+  .route.a .lbl{color:var(--violet);} .route.b .lbl{color:var(--orange);}
+  .route p{font-size:15.5px;} .route p + p{margin-top:6px;}
+  .checkgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; margin-top:8px;}
+  .check{ display:flex; gap:11px; align-items:flex-start; background:var(--card);
+    border:1.5px solid var(--line); border-radius:11px; padding:11px 13px; font-size:15.5px; font-weight:500; }
+  .box{ flex:0 0 auto; width:19px; height:19px; border:2px solid var(--orange); border-radius:5px; margin-top:2px; background:#fff; }
+  .screenlist{display:flex; flex-direction:column; gap:10px; margin-top:8px;}
+  .screenitem{ background:var(--card); border:1.5px solid var(--line); border-radius:11px; padding:12px 15px; font-size:15.5px; }
+  .screenitem strong{font-family:"Outfit",sans-serif; font-weight:700; font-size:16px;}
+  .screenitem .snum{font-family:"Outfit",sans-serif; font-weight:800; color:var(--orange); margin-right:7px;}
+  .screenitem span{color:var(--muted);}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .chip{ font-family:"Outfit",sans-serif; font-weight:600; font-size:13.5px; padding:5px 12px; border-radius:999px;
+    background:#fff; border:1.5px solid var(--violet-line); color:var(--violet); }
+  .tickoff{ background:var(--green-soft); border:1.5px solid var(--green-line); border-radius:14px; padding:18px; margin-top:8px; }
+  .tickoff .lbl{ font-family:"Outfit",sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin-bottom:10px; }
+  .tickoff .check{background:transparent; border:none; padding:5px 0; font-size:16.5px;}
+  .tickoff .box{border-color:var(--green);}
+  .printbar{text-align:right; margin-bottom:4px;}
+  .printbtn{ font-family:"Outfit",sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+    color:#fff; background:var(--orange); border:2px solid var(--orange-dark); border-radius:999px; padding:8px 18px;
+    box-shadow:0 2px 4px rgba(0,0,0,.25); }
+  /* GUIDE STANDARD: theme toggle + dark theme */
+  .themebtn{ font-family:"Outfit",sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+    color:var(--ink); background:var(--card); border:2px solid var(--ink); border-radius:999px; padding:8px 18px;
+    box-shadow:0 2px 4px rgba(0,0,0,.25); margin-right:8px; }
+  html.dark{ --ink:#ece7db; --muted:#a9b2c1; --card:#1b2334; --line:#33405a; --bg:#101623;
+    --orange-soft:#3a2415; --violet:#c4b5fd; --violet-soft:#271b45; --violet-line:#4c3577;
+    --red:#f87171; --red-soft:#3a1d1d; --red-line:#6e2f2f;
+    --green:#4ade80; --green-soft:#17301f; --green-line:#2c5c3a;
+    --amber:#fbbf24; --amber-soft:#33300f; --amber-line:#6b5d1e;
+    --blue:#60a5fa; --blue-soft:#16283f; --blue-line:#2c4a73; }
+  html.dark .box{background:transparent;}
+  footer{ margin-top:36px; padding-top:14px; border-top:1.5px solid var(--line); color:var(--muted); font-size:13.5px; text-align:center; }
+  .overlay{ position:fixed; inset:0; background:rgba(20,16,10,.45); display:none; align-items:center; justify-content:center; z-index:50; padding:18px; }
+  .overlay.open{display:flex;}
+  .popup{ background:#fff; border-radius:18px; max-width:440px; width:100%; padding:26px 24px; text-align:center;
+    border:2px solid var(--orange-dark); box-shadow:0 12px 32px rgba(0,0,0,.35); }
+  .popup h3{ font-family:"Outfit",sans-serif; font-weight:800; font-size:21px; color:var(--orange); margin:10px 0 4px; }
+  .popup .stepof{ font-size:13px; color:var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .popup p{ font-size:15.5px; color:var(--ink); margin-top:10px; text-align:left; }
+  .popup .close{ margin-top:18px; font-family:"Outfit",sans-serif; font-weight:700; font-size:14.5px; cursor:pointer;
+    color:#fff; background:var(--orange); border:2px solid var(--orange-dark); border-radius:999px; padding:8px 22px; }
+
+  /* INTAKE REWORK 12-05-26: numbered-circle screenshot popups, clickable checks, bullet lists */
+  .flowpop{cursor:pointer;padding:0;}
+  .flowpop:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .cprsfig{margin:18px 0 4px;text-align:center;}
+  .cprsfig img{max-width:560px;width:100%;border:1.5px solid var(--line);border-radius:12px;display:block;margin:0 auto;}
+  .cprsfig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;}
+  .shotcard{max-width:min(680px,94vw);}
+  .shotwrap{position:relative;margin-bottom:6px;}
+  .shotwrap img{width:100%;display:block;border:1.5px solid var(--line);border-radius:10px;}
+  .redrect{position:absolute;border:3px solid #dc2626;border-radius:2px;pointer-events:none;}
+  .shotcard p{text-align:left;}
+  .check{cursor:pointer;}
+  .check .box{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;}
+  .check.done{background:var(--green-soft);border-color:var(--green-line);}
+  .tickoff .check.done{background:var(--green-soft);border-color:var(--green-line);}
+  .check.done .box{background:var(--green);border-color:var(--green);}
+  .check.done .box::after{content:"\2713";}
+  .stepbody ul.blist{margin:4px 0 0 20px;font-size:15.5px;color:var(--muted);}
+  .stepbody ul.blist li{margin:3px 0;}
+  .stepbody ul.blist li strong{color:var(--ink);}
+  @media (max-width:620px){ .stats{grid-template-columns:repeat(2,1fr);} .routes,.checkgrid{grid-template-columns:1fr;}
+    .glance{flex-direction:column;} h1{font-size:30px;} }
+  @page{ size:Letter; margin:0.6in 0.55in; }
+  @media print{
+    body{background:#fff; padding:0;}
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .step, .alert, .note, .check, .screenitem, .tickoff, .stat, .route, .glance{ break-inside:avoid; box-shadow:none; }
+    h2.sec{ break-after:avoid; } header{ break-inside:avoid; }
+    p, li{ orphans:3; widows:3; }
+    .overlay, .printbar{display:none !important;}
+    .piebtn{box-shadow:none;}
+    .flowlbl{font-size:10.5px;}
+  }
+
+  /* DISCHARGE BUILD 12-12-26: data tables, sources dropdown, version footer */
+  .dtable{ width:100%; table-layout:fixed; border-collapse:collapse; margin-top:10px; background:var(--card);
+    border:1.5px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
+  .dtable th{ font-family:"Outfit",sans-serif; font-weight:700; text-align:left; font-size:13px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--orange-dark);
+    background:var(--orange-soft); padding:9px 13px; }
+  .dtable td{ padding:8px 13px; border-top:1px solid var(--line); vertical-align:top; overflow-wrap:break-word; }
+  .dtable td:first-child{ font-weight:700; }
+  .dtable .ok{ color:var(--green); font-weight:700; }
+  .dtable .bad{ color:var(--red); font-weight:700; }
+  .dtable .warn{ color:var(--amber); font-weight:700; }
+  details.sources{ margin-top:34px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:14px 18px; }
+  details.sources summary{ font-family:"Outfit",sans-serif; font-weight:700; font-size:16px; cursor:pointer; color:var(--ink); }
+  details.sources ul{ margin:10px 0 4px 20px; font-size:15px; }
+  details.sources li{ margin:5px 0; }
+  details.sources a{ color:var(--blue); font-weight:600; }
+  .verfoot{ margin-top:26px; padding-top:12px; border-top:1px solid rgba(120,128,138,.35);
+    font-family:"DM Sans",sans-serif; font-weight:500; font-size:.72rem; color:#8b9096; text-align:center; }
+  @media print{ details.sources{display:none !important;} }
+</style><style id="autofit-std">
+/* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
+img,svg{max-width:100%}
+</style>
+<style>
+@media screen{html.fit-clip *{max-width:100%!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="printbar"><button class="themebtn" type="button" id="gd-themebtn" title="Switch light / dark theme">🌙 Dark</button><button type="button" class="printbtn" onclick="window.print()" title="Print or save as PDF">🖨️ Print</button></div>
+
+  <header>
+    <span class="kicker">VA · Mental Health Unit · 6A</span>
+    <h1>Discharge Procedures</h1>
+    <p class="sub">The complete guide to discharging a patient from the 6A Mental Health Unit — the <strong>clinical reminders</strong> to clear first, the <strong>Nursing Discharge Documentation</strong> note, the <strong>Patient Education</strong> note, the printed <strong>Discharge Instruction Sheet</strong> the Veteran signs, and the hand-off to the <strong>Domiciliary (DOM)</strong> or another facility — closing with the care plan. Built from the unit's own <strong>6A Discharge Documentation Instructions</strong> (updated October 20, 2026), the unit's discharge appointment acronym sheet, and the VA Office of Inspector General discharge findings for this facility. A companion to the <strong>Intake Procedures</strong> guide.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="big">3</div><div class="cap">CPRS notes in the discharge set</div></div>
+    <div class="stat"><div class="big">2</div><div class="cap">copies printed — one signed for the chart, one for the Veteran</div></div>
+    <div class="stat"><div class="big">6</div><div class="cap">steps on the discharge safety plan</div></div>
+    <div class="stat"><div class="big">90%</div><div class="cap">the OIG benchmark this facility is measured against</div></div>
+  </div>
+
+  <div class="alert">
+    <div class="lbl">⚠ Two Gates — Nothing Leaves Before These</div>
+    <p>The <strong>discharge order</strong> must be in, and the provider's <strong>Comprehensive Suicide Risk Evaluation (CSRE)</strong> must be completed <strong>before</strong> the patient is discharged. No order, no CSRE — no discharge.</p>
+    <p>Check whether the <strong>PHQ-9 (Columbia)</strong> is listed as <strong>DUE</strong> under Clinical Reminders. If it is due, complete it as part of the reminder work in Part 1.</p>
+  </div>
+
+  <h2 class="sec">The Discharge <span class="accent">at a Glance</span></h2>
+  <p class="sec-sub">Clear the reminders, run the three notes in sequence, print and sign the instruction sheet, hand the Veteran off — then close the chart. Work the detailed cards in Parts 1–6.</p>
+  <div class="chips chiprow"><span class="chip">Reminders</span><span class="chip">3 notes</span><span class="chip">Print &amp; sign</span><span class="chip">Hand-off</span><span class="chip">Close out</span></div>
+  <div class="flowrow">
+    <div class="flownode"><div class="flownum">1</div><div class="flowlbl">Clinical Reminders</div></div><div class="flowarrow">→</div>
+    <div class="flownode"><div class="flownum">2</div><div class="flowlbl">Discharge Documentation Note</div></div><div class="flowarrow">→</div>
+    <div class="flownode"><div class="flownum">3</div><div class="flowlbl">Patient Education Note</div></div><div class="flowarrow">→</div>
+    <div class="flownode"><div class="flownum">4</div><div class="flowlbl">Instruction Sheet — Print &amp; Sign</div></div><div class="flowarrow">→</div>
+    <div class="flownode"><div class="flownum">5</div><div class="flowlbl">Hand-Off: DOM or Transfer</div></div><div class="flowarrow">→</div>
+    <div class="flownode"><div class="flownum">6</div><div class="flowlbl">Close Out &amp; Resolve Care Plan</div></div>
+  </div>
+
+  <h2 class="sec" id="part1">Part 1 — <span class="accent">Clear the Clinical Reminders</span></h2>
+  <p class="sec-sub">Start every discharge on the CPRS Cover Sheet, under <strong>Clinical Reminders</strong> — everything currently due lives there. The reminders that pertain to 6A are the <strong>Depression</strong>, <strong>Suicide</strong>, and <strong>Alcohol Use</strong> screenings.</p>
+
+  <div class="chips chiprow"><span class="chip">Depression</span><span class="chip">Suicide</span><span class="chip">Alcohol Use</span><span class="chip">PHQ-9 if DUE</span></div>
+  <div class="checkgrid">
+    <div class="check"><span class="box"></span><span><strong>Depression screening</strong> — due on 6A</span></div>
+    <div class="check"><span class="box"></span><span><strong>Suicide screening</strong> — due on 6A</span></div>
+    <div class="check"><span class="box"></span><span><strong>Alcohol use screening</strong> — due on 6A</span></div>
+    <div class="check"><span class="box"></span><span><strong>PHQ-9 (Columbia)</strong> — complete it if listed DUE</span></div>
+  </div>
+
+  <div class="steps" style="margin-top:14px;">
+    <div class="step"><div class="num">1</div><div class="stepbody">
+      <h3>Screenings (not immunizations)</h3>
+      <p>In CPRS: <strong>Notes → New Note</strong>. Type <strong>“clinical”</strong> and choose the note title <strong>“Clinical Reminder Activity.”</strong> Click <strong>Reminders</strong> in the bottom-left corner, click a reminder that is <strong>not</strong> an immunization, complete the template, click <strong>Finish</strong>, and sign. Repeat the same process for each additional reminder.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="stepbody">
+      <h3>Immunizations — only if one was given</h3>
+      <p><strong>Notes → New Note</strong>. Type <strong>“immune”</strong> and choose <strong>“Immunization/Injection Record.”</strong> Click <strong>Finish</strong> on the template, click <strong>Reminders</strong> (bottom left), click the immunization, check the appropriate box, <strong>Finish</strong>, and sign. An immunization reminder requires an <strong>order</strong>, and the <strong>PA is added as an additional signer</strong>. For the <strong>flu shot</strong> you complete only the clinical reminder — not an immunization note — and flu is the only immunization required for a DOM admission.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="stepbody">
+      <h3>If the Veteran can't answer</h3>
+      <p>If the Veteran refuses or is unable to answer reminder questions — not feeling well, too anxious, irritable — write a note titled <strong>“Clinical Reminder Activity”</strong> stating the reason. The attempt and the reason are what get documented.</p>
+    </div></div>
+  </div>
+
+  <div class="note sticky">
+    <div class="lbl">✋ Not Ours — Do Not Complete</div>
+    <p>6A does <strong>not</strong> complete the <strong>HIV</strong>, <strong>OIF/OEF</strong>, or <strong>CRC screening</strong> reminders. Leave them for the teams that own them.</p>
+  </div>
+
+  <h2 class="sec" id="part2">Part 2 — <span class="accent">The Nursing Discharge Documentation Note</span></h2>
+  <p class="sec-sub">The first of the three discharge notes. Everything else in this part lands in this same note — keep your cursor at the end of the note and keep adding to it.</p>
+
+  <div class="chips chiprow"><span class="chip">One note</span><span class="chip">Appointments pasted in</span><span class="chip">Acknowledgement</span><span class="chip">Safety plan + campus map</span></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div class="stepbody">
+      <h3>Open the note</h3>
+      <p>Log on to CPRS → <strong>Notes</strong> tab → <strong>New Note</strong>. Progress note title: <strong>“Nursing Discharge Documentation.”</strong> Complete the first portion of the discharge template, including the <strong>Education Handouts</strong> section.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="stepbody">
+      <h3>Bring the appointments in</h3>
+      <p>Scroll down to the appointments in the patient inquiry box — <strong>highlight, right-click, copy</strong>, then click OK to close the box. Paste the appointments into the <strong>“Additional Information”</strong> box of the note. Click <strong>Finish</strong>, accept the note, then <strong>Yes</strong>.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="stepbody">
+      <h3>The acknowledgement block</h3>
+      <p>The note carries the acknowledgement of discharge instructions: the patient has <strong>signed a copy</strong> of the discharge instructions acknowledging receipt and understanding of the follow-up appointments, and the signed copy is placed in the <strong>6A chart</strong>. It also records that the patient completed a <strong>discharge safety plan</strong> — reviewed and updated in the chart, with a copy given to the Veteran — and that the Veteran received a <strong>campus map</strong> to find the buildings for those appointments.</p>
+    </div></div>
+  </div>
+
+  <div class="note info">
+    <div class="lbl">📌 One Note, Built in Place</div>
+    <p>Ensure your cursor is at the <strong>end of the note</strong> before adding the next piece. The discharge documentation is assembled inside this single note — not scattered across new ones.</p>
+  </div>
+
+  <h2 class="sec" id="part3">Part 3 — <span class="accent">The Patient Education Note</span></h2>
+  <p class="sec-sub">The second note. It proves the Veteran was taught — not just handed paper.</p>
+
+  <div class="chips chiprow"><span class="chip">Shared Templates</span><span class="chip">Admitting diagnosis</span><span class="chip">Signs &amp; symptoms</span><span class="chip">Patient responsibilities</span></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div class="stepbody">
+      <h3>Open the template</h3>
+      <p>Still in CPRS Notes: <strong>Templates</strong> (bottom left) → <strong>Shared Templates</strong> → <strong>Patient Education</strong> → <strong>Disease Process / Health Problem Education</strong>. Type the <strong>admitting diagnosis</strong> in the first spot and check the appropriate boxes — <strong>signs and symptoms</strong> and <strong>patient responsibilities</strong> are givens.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="stepbody">
+      <h3>Use the “Specific Information” tab</h3>
+      <p>Add everything else you taught: the <strong>importance of follow-up appointments</strong>, <strong>abstinence from illicit substances</strong> (where it pertains), and <strong>medication compliance</strong> — copy and paste from the discharge template. List <strong>any other handout or education</strong> you provided in this note.</p>
+    </div></div>
+  </div>
+
+  <div class="note blue">
+    <div class="lbl">🗣️ What the Veteran Is Taught — Verbatim Core</div>
+    <ul>
+      <li>Take your medications <strong>as prescribed</strong> — no more, no less, at the times prescribed. Pick up medications at the <strong>1st floor inpatient pharmacy</strong>.</li>
+      <li>Keep your listed <strong>follow-up appointments</strong> and maintain medical care.</li>
+      <li>Do <strong>not</strong> drink alcohol or use other drugs with prescribed medications.</li>
+      <li>Leaving the inpatient unit is only the <strong>beginning of recovery</strong>.</li>
+      <li>The Veteran was given a copy of the <strong>safety plan</strong> — and a second copy to give to a trusted person.</li>
+      <li><strong>Veteran verbalized understanding.</strong></li>
+    </ul>
+  </div>
+
+  <p class="sec-sub" style="margin-top:18px;">The safety plan taught and copied at discharge walks the Veteran through six steps:</p>
+  <div class="screenlist">
+    <div class="screenitem"><span class="snum">1</span><strong>Recognize warning signs</strong> <span>— the thoughts, images, moods, situations, and behaviors that signal a crisis may be developing.</span></div>
+    <div class="screenitem"><span class="snum">2</span><strong>Use your own coping strategies</strong> <span>— things the Veteran can do alone, without contacting anyone, to not act on urges to self-harm.</span></div>
+    <div class="screenitem"><span class="snum">3</span><strong>Socialize for support and distraction</strong> <span>— people and social settings that take the Veteran's mind off the crisis.</span></div>
+    <div class="screenitem"><span class="snum">4</span><strong>Contact family or friends</strong> <span>— supportive people the Veteran can talk to when under stress.</span></div>
+    <div class="screenitem"><span class="snum">5</span><strong>Contact professionals or agencies</strong> <span>— clinicians, local emergency rooms, crisis hotlines. Crisis line: <strong>988, then Press 1</strong> (the unit sheet also lists <strong>1-800-273-8255</strong>).</span></div>
+    <div class="screenitem"><span class="snum">6</span><strong>Make the environment safe</strong> <span>— work with the counselor on a plan to limit access to means of self-harm.</span></div>
+  </div>
+
+  <div class="note sticky">
+    <div class="lbl">✍️ Sign Now, or Save?</div>
+    <p>You may <strong>save the template without signing</strong> if the patient is not leaving the unit immediately. If the patient <strong>is</strong> leaving immediately, <strong>sign the note</strong>.</p>
+  </div>
+
+  <h2 class="sec" id="part4">Part 4 — <span class="accent">The Printed Discharge Instruction Sheet</span></h2>
+  <p class="sec-sub">The paper the Veteran actually carries out the door — Martinsburg VAMC's Nursing Discharge Instruction Sheet.</p>
+
+  <div class="chips chiprow"><span class="chip">Print 2 copies</span><span class="chip">Signed → 6A chart</span><span class="chip">Unsigned → Veteran</span></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div class="stepbody">
+      <h3>Pull up the template</h3>
+      <p><strong>Start → Computer → your U-drive</strong> for your saved discharge instructions template. Type in the <strong>date</strong> and the <strong>patient's name</strong>.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="stepbody">
+      <h3>Individualize the appointments</h3>
+      <p>Back in CPRS, highlight the patient's appointments, right-click, copy. Back in the instruction sheet, paste them under <strong>Follow-Up Appointments</strong> and put the key underneath. <strong>Individualize the sheet to each Veteran's appointments</strong> — add anything else the Veteran needs.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="stepbody">
+      <h3>Print two copies</h3>
+      <p>Print <strong>two copies</strong>. The patient <strong>signs one copy</strong> — it goes in the patient's chart. The patient keeps the <strong>unsigned copy</strong>.</p>
+    </div></div>
+  </div>
+
+  <p class="sec-sub" style="margin-top:18px;">The sheet's help numbers — who the Veteran calls after discharge:</p>
+  <table class="dtable"><colgroup><col style="width:52%"><col style="width:48%"></colgroup>
+    <tr><th>Location</th><th>Phone</th></tr>
+    <tr><td>6A — Martinsburg VAMC</td><td>304-263-0811 ext. 3684</td></tr>
+    <tr><td>Martinsburg VAMC ER</td><td>304-263-0811 ext. 3722</td></tr>
+    <tr><td>Hope Center</td><td>304-263-0811 ext. 3344</td></tr>
+    <tr><td>Martinsburg VA Domiciliary</td><td>304-263-0811 ext. 5471 / 5472</td></tr>
+    <tr><td>Baltimore VAMC</td><td>1-800-463-6295</td></tr>
+    <tr><td>Perry Point</td><td>1-800-949-1003</td></tr>
+    <tr><td>Washington DC VAMC</td><td>1-877-328-2621</td></tr>
+    <tr><td>Women Veterans Hotline</td><td>1-855-VA-WOMEN (1-855-829-6636)</td></tr>
+  </table>
+
+  <h2 class="sec" id="part5">Part 5 — <span class="accent">Discharge to DOM — and Transfers Out</span></h2>
+  <p class="sec-sub">Where the Veteran goes next changes the hand-off. Two routes:</p>
+
+  <div class="chips chiprow"><span class="chip">DOM — call report first</span><span class="chip">Acute facility — Transfer note</span><span class="chip">13-item hand-off check</span></div>
+  <div class="route a">
+    <div class="lbl">Route A — To the Domiciliary (DOM)</div>
+    <p><strong>Call report to the DOM before</strong> walking the Veteran down to the intake area. Then work the give-to-Veteran checklist below.</p>
+  </div>
+  <div class="route b" style="margin-top:12px;">
+    <div class="lbl">Route B — To Another Acute Facility</div>
+    <p>Complete a <strong>“Nursing Transfer” note</strong> instead of the DOM call-down.</p>
+  </div>
+
+  <p class="sec-sub" style="margin-top:18px;">Before the Veteran leaves, give and confirm each of these:</p>
+  <div class="checkgrid">
+    <div class="check"><span class="box"></span><span><strong>Belongings</strong> — anything in baggage, retrieved from the 6A laundry room</span></div>
+    <div class="check"><span class="box"></span><span><strong>Satisfaction Survey</strong> — offered to the Veteran</span></div>
+    <div class="check"><span class="box"></span><span><strong>Bed stripped</strong> — linens and scrubs to the dirty utility room door</span></div>
+    <div class="check"><span class="box"></span><span><strong>Treatment goals met?</strong> — asked and answered</span></div>
+    <div class="check"><span class="box"></span><span><strong>Pain score?</strong> — and were pain relief goals met?</span></div>
+    <div class="check"><span class="box"></span><span><strong>Transportation</strong> — needed, and arranged?</span></div>
+    <div class="check"><span class="box"></span><span><strong>Discharge to where?</strong> — destination confirmed</span></div>
+    <div class="check"><span class="box"></span><span><strong>Post-discharge contact number</strong> — on file</span></div>
+    <div class="check"><span class="box"></span><span><strong>Gun locks</strong> — do they need them?</span></div>
+    <div class="check"><span class="box"></span><span><strong>Safety plan — 2 copies</strong>: one to keep, one to give a trusted person</span></div>
+    <div class="check"><span class="box"></span><span><strong>Discharge instructions</strong> — our copy signed by the Veteran</span></div>
+    <div class="check"><span class="box"></span><span><strong>Education materials</strong> — about their diagnosis</span></div>
+    <div class="check"><span class="box"></span><span><strong>Appointment list on one page</strong> — the Unit Secretary gives it to the RN</span></div>
+  </div>
+
+  <h2 class="sec" id="part6">Part 6 — <span class="accent">After the Veteran Has Left</span></h2>
+  <p class="sec-sub">Three closing duties once the bed is empty.</p>
+
+  <div class="chips chiprow"><span class="chip">Clean the notes</span><span class="chip">Acknowledgement only</span><span class="chip">Resolve the care plan</span></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div class="stepbody">
+      <h3>Clean up the notes</h3>
+      <p>Tidy the <strong>discharge note</strong> (spacing) and the <strong>education note</strong>. Save without signature until you need to sign.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="stepbody">
+      <h3>Copy only the acknowledgement</h3>
+      <p>Do <strong>not</strong> copy the patient's entire discharge instructions from the Word document into CPRS — <strong>except</strong> the acknowledgement portion: the signed-copy statement, the completed and reviewed safety plan, and the campus map line.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="stepbody">
+      <h3>Resolve the care plan</h3>
+      <p>Close the loop in the <strong>Mental Health Suite</strong>: resolve the care plan for the discharged patient.</p>
+    </div></div>
+  </div>
+
+  <h2 class="sec" id="part7">Part 7 — <span class="accent">Make It Land: The OIG Playbook</span></h2>
+  <p class="sec-sub">The VA Office of Inspector General inspected discharge practice at this facility. The structural work scores at the top — the failures are all in whether the Veteran can <strong>use</strong> what we hand them. These are the numbers, honestly:</p>
+
+  <div class="chips chiprow"><span class="chip">Plain language</span><span class="chip">Every med a “why”</span><span class="chip">No abbreviations</span><span class="chip">Chart the discussion</span></div>
+  <table class="dtable"><colgroup><col style="width:54%"><col style="width:24%"><col style="width:22%"></colgroup>
+    <tr><th>What OIG measured</th><th>Martinsburg</th><th>Benchmark</th></tr>
+    <tr><td>Discharge instructions completed</td><td class="ok">100%</td><td>90%</td></tr>
+    <tr><td>Copy offered to Veteran / caregiver</td><td class="ok">98%</td><td>90%</td></tr>
+    <tr><td>Outpatient MH follow-up scheduled</td><td class="ok">98%</td><td>90%</td></tr>
+    <tr><td>Medication list included</td><td class="ok">98%</td><td>90%</td></tr>
+    <tr><td>Risk-benefit discussion documented</td><td class="warn">82%</td><td>90%</td></tr>
+    <tr><td>Dosing free of medical abbreviations</td><td class="bad">18%</td><td>90%</td></tr>
+    <tr><td>Reasons for medications listed</td><td class="bad">10%</td><td>90%</td></tr>
+    <tr><td>Appointment location in plain language</td><td class="bad">0%</td><td>90%</td></tr>
+  </table>
+
+  <div class="steps" style="margin-top:16px;">
+    <div class="step"><div class="num">1</div><div class="stepbody">
+      <h3>Plain-language locations</h3>
+      <p>Write the place a Veteran would recognize — building, floor, check-in desk — never a clinic code. “MH Clinic B” means nothing to someone in crisis; the campus map in Part 2 backs the words up.</p>
+    </div></div>
+    <div class="step"><div class="num">2</div><div class="stepbody">
+      <h3>Every medication gets a “why” — in full words</h3>
+      <p>State the purpose of each discharge medication in plain language (“for sleep,” “for mood stability”), and write dosing out: <strong>twice daily</strong>, not BID; <strong>at bedtime</strong>, not QHS; <strong>as needed</strong>, not PRN; <strong>by mouth</strong>, not PO.</p>
+    </div></div>
+    <div class="step"><div class="num">3</div><div class="stepbody">
+      <h3>Document the risk-benefit discussion</h3>
+      <p>The conversations happen — they aren't charted. Before a newly prescribed medication is given, document the structured risk-benefit discussion, per the informed-consent standard in <strong>VHA Directive 1004.01(3)</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="note info">
+    <div class="lbl">📜 The Authorities Behind the Steps</div>
+    <p><strong>VHA Directive 1160.06(1)</strong> — Inpatient Mental Health Services · <strong>VHA Directive 1345</strong> — Medication Reconciliation · <strong>VHA Directive 1004.01(3)</strong> — Informed Consent · <strong>VHA SOP 1160.06.2(1)</strong> — Core Clinical Processes · <strong>Health Record Documentation Program Guide v1.3</strong>. The highest-risk window for suicide, readmission, and medication non-adherence is the first <strong>7–30 days</strong> after discharge — every element above is a safety intervention, not paperwork.</p>
+  </div>
+
+  <h2 class="sec" id="part8">Part 8 — <span class="accent">Appointment Acronyms, Decoded</span></h2>
+  <p class="sec-sub">The codes that appear on appointment lists — the unit's own acronym sheet. (Mental health BHIP appointments are at the <strong>Hope Center</strong>.)</p>
+
+  <table class="dtable"><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+    <tr><th>Code</th><th>Means</th></tr>
+    <tr><td>AUD</td><td>Audiology</td></tr>
+    <tr><td>BHIP</td><td>Behavioral Health</td></tr>
+    <tr><td>CBOC</td><td>Community Based Outpatient Clinic</td></tr>
+    <tr><td>CPC</td><td>VAMC Main Building, 1st Floor</td></tr>
+    <tr><td>CUB</td><td>Cumberland CBOC</td></tr>
+    <tr><td>CVT</td><td>Clinical Video Telehealth (Veteran goes to clinic)</td></tr>
+    <tr><td>FTD</td><td>Fort Detrick</td></tr>
+    <tr><td>GI</td><td>Gastrointestinal</td></tr>
+    <tr><td>GU</td><td>Genitourinary</td></tr>
+    <tr><td>HAG</td><td>Hagerstown CBOC</td></tr>
+    <tr><td>HCNTR</td><td>Hope Center</td></tr>
+    <tr><td>HEM</td><td>Hematology</td></tr>
+    <tr><td>INJ</td><td>Injection</td></tr>
+    <tr><td>LPMHC</td><td>Licensed Professional Mental Health Counselor</td></tr>
+    <tr><td>MAT</td><td>Medication Assisted Treatment</td></tr>
+    <tr><td>MH</td><td>Mental Health</td></tr>
+    <tr><td>MWV</td><td>Martinsburg VAMC</td></tr>
+    <tr><td>NP</td><td>Nurse Practitioner</td></tr>
+    <tr><td>PA</td><td>Physician's Assistant</td></tr>
+    <tr><td>PACT</td><td>Primary Care</td></tr>
+    <tr><td>PC</td><td>Primary Care</td></tr>
+    <tr><td>PET</td><td>Petersburg CBOC</td></tr>
+    <tr><td>SS</td><td>Surgical Services</td></tr>
+    <tr><td>SW</td><td>Social Work</td></tr>
+    <tr><td>VVC</td><td>VA Video Connect (Veteran accesses care via mobile device)</td></tr>
+    <tr><td>WIN</td><td>Winchester CBOC</td></tr>
+  </table>
+
+  <h2 class="sec" id="part9">Part 9 — <span class="accent">Tick-Off Sheet</span></h2>
+  <p class="sec-sub">The whole discharge on one pass. If every box is checked, the discharge is complete.</p>
+  <div class="tickoff">
+    <div class="lbl">✓ Discharge — Complete Pass</div>
+    <div class="check"><span class="box"></span><span>Discharge order in — and provider CSRE completed</span></div>
+    <div class="check"><span class="box"></span><span>Clinical reminders cleared (Depression · Suicide · Alcohol; PHQ-9 if due)</span></div>
+    <div class="check"><span class="box"></span><span>Nursing Discharge Documentation note — appointments pasted, acknowledgement in</span></div>
+    <div class="check"><span class="box"></span><span>Patient Education note — diagnosis, signs &amp; symptoms, responsibilities, specifics</span></div>
+    <div class="check"><span class="box"></span><span>Safety plan reviewed with the Veteran — 2 copies made</span></div>
+    <div class="check"><span class="box"></span><span>Instruction sheet printed ×2 — signed copy to the 6A chart, unsigned copy to the Veteran</span></div>
+    <div class="check"><span class="box"></span><span>Locations in plain language · every med has a “why” · dosing in full words</span></div>
+    <div class="check"><span class="box"></span><span>DOM report called (or Nursing Transfer note for an acute facility)</span></div>
+    <div class="check"><span class="box"></span><span>Belongings, survey, goals, pain, transport, destination, gun locks — all asked</span></div>
+    <div class="check"><span class="box"></span><span>Notes cleaned up · care plan resolved</span></div>
+  </div>
+
+  <details class="sources">
+    <summary>Sources &amp; References</summary>
+    <ul>
+      <li><strong>6A Discharge Documentation Instructions</strong> (unit document, updated October 20, 2026) — the backbone of Parts 1–6: <a href="https://docs.google.com/document/d/1pIhfDmWaTm8IdNmc_SEPi3OZ5B7MUQcj/edit">unit instructions on Drive</a></li>
+      <li><strong>Discharge Appointment Acronyms</strong> (unit sheet) — Part 8: <a href="https://docs.google.com/document/d/1xBvSsLu7UmK1PuizXmLu96d1aDnBw_qb/edit">acronym sheet on Drive</a></li>
+      <li><strong>Discharge folder</strong> — all unit discharge material: <a href="https://drive.google.com/drive/folders/1tok4ORjRpflL86jDtf03vD-Zg54bS_Hw">Drive folder</a></li>
+      <li><strong>VA Office of Inspector General</strong> — healthcare inspections of inpatient mental health discharge practice (facility scores and the three recommendations in Part 7): <a href="https://www.vaoig.gov/reports/healthcare-inspections">vaoig.gov — Healthcare Inspections</a></li>
+      <li><strong>VHA Directives 1160.06(1), 1345, and 1004.01(3)</strong>, and <strong>SOP 1160.06.2(1)</strong>: <a href="https://www.va.gov/vhapublications/">VHA Publications</a></li>
+      <li><strong>988 Suicide &amp; Crisis Lifeline</strong> — Veterans press 1: <a href="https://988lifeline.org/">988lifeline.org</a></li>
+      <li>Companion guide: <a href="https://x-peps.com/X-Peps/intake-procedures-guide.html">Intake Procedures — 6A Mental Health Admission Guide</a></li>
+    </ul>
+  </details>
+
+  <footer>
+    Discharge Procedures · Built from the unit's 6A Discharge Documentation Instructions (updated October 20, 2026), the unit's discharge appointment acronym sheet, and the VA OIG discharge findings and recommendations for this facility · December 2026
+  </footer>
+
+  <div class="verfoot">Version 2026.12.12 · Created December 12, 2026</div>
+
+</div>
+
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('gd-themebtn');if(!b)return;function paint(){b.textContent=r.classList.contains('dark')?'☀️ Light':'🌙 Dark';}/* §54: visit-only theme — never stored */b.addEventListener('click',function(){r.classList.toggle('dark');paint();});paint();})();
+</script>
+
+
+
+
+
+<style id="hdr397">
+html:not(.dark) header{background:#c9d4f6}
+header{border-radius:14px;padding:5px 16px}
+</style>
+
+<!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
+<!-- ===== FLOATING TRIO — STANDARD (Dec 7, 2026, §67) ===== -->
+<style id="pgt-trio-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+.pgt-pop{position:fixed;inset:0;background:rgba(10,20,14,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card{background:#16241b;color:#e8f2ea}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+@media print{.pgt-stack,.pgt-pop{display:none !important}}
+</style>
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  var ret=document.getElementById('pgtReturn'), up=document.getElementById('pgtUp'),
+      pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), pos=null, built=false;
+  if(!ret||!up||!pop) return;
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; }
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null) window.scrollTo({top:pos,behavior:'smooth'}); });
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  function build(){
+    if(built) return; built=true;
+    var seen={}, items=[];
+    var links=document.querySelectorAll('.index ol a[href^="#"]');
+    for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
+    if(!items.length){
+      var hs=document.querySelectorAll('h2');
+      for(var j=0;j<hs.length;j++){
+        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        if(!id) continue;
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
+        if(items.length>=40) break;
+      }
+    }
+    for(var k=0;k<items.length;k++){
+      if(!items[k].text) continue;
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.setAttribute('href',items[k].href); a.textContent=items[k].text;
+      a.addEventListener('click',function(){ pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    }
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(ev){ if(ev.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
+})();
+</script>
+<!-- ===== /FLOATING TRIO ===== -->
+
+<script>
+/* AUTO-FIT: unified width — --uw set from the .wrap CONTENT box; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) */
+(function(){
+  var de=document.documentElement;
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
+  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
+  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'))||de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
+  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
+})();
+</script>
+
+<style id="fy-responsive-print-standard">
+/* Standing responsive + print standard — LAST style block; wins every tie. */
+html,body{overflow-x:clip}
+img,svg,table{max-width:100%}
+@media (max-width:640px){
+  .wrap{padding:0 4px}
+  .stats{grid-template-columns:1fr 1fr}
+  .checkgrid{grid-template-columns:1fr}
+  .routes{grid-template-columns:1fr}
+  .dtable td:first-child{white-space:normal}
+  h1{font-size:30px}
+}
+@media print{
+  .printbar,.pgt-stack,.pgt-pop{display:none !important}
+}
+</style>
+</body>
+</html>
