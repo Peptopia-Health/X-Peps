@@ -119,10 +119,11 @@
 .hero p{font-size:1.05rem;color:var(--t2);transition:color .35s ease}
 
         /* Sections */
-        .section{max-width:1200px;margin:0 auto;padding:0 24px 48px;width:100%;position:relative;z-index:1}
+        .section{max-width:1200px;margin:0 auto;padding:0 24px 20px;width:100%;position:relative;z-index:1}
+        .title-sec{padding-top:10px;padding-bottom:0}
         .section-title{
             font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:800;color:var(--t1);
-            margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid rgba(15,23,42,.06);
+            margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(15,23,42,.06);
             transition:color .35s ease,border-color .35s ease
         }
         html.dark .section-title{border-color:rgba(255,255,255,.06)}
@@ -259,7 +260,7 @@
 
         /* Footer */
         .footer{
-            position:relative;z-index:1;text-align:center;padding:32px 24px;
+            position:relative;z-index:1;text-align:center;padding:20px 24px;
             border-top:1px solid rgba(15,23,42,.06);margin-top:auto;
             transition:border-color .35s ease
         }
@@ -501,10 +502,8 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
 </nav>
 </header>
 
-    <section class="hero">
-        <h1><span class="grad">Research Guides</span></h1>
-        <p>Safe, educated, and effective research.</p>
-
+    <section class="section title-sec">
+        <h1 class="section-title">Research Guides</h1>
     </section>
 
     <!-- RESEARCH NEWS — moved to Biohacking News 2026-10-28 -->
@@ -527,6 +526,24 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
                 <div class="nc-meta">
                     <div class="tile-week">Updated Weekly</div>
                     <span class="nc-btn">Go to Biohacking News →</span>
+                </div>
+            </a>
+            <a href="glp-battle.html" class="news-card">
+                <div class="nc-top">
+                    <div class="nc-ico">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"></path>
+                            <path d="M18 14h-8"></path>
+                            <path d="M15 18h-5"></path>
+                            <path d="M10 6h8v4h-8z"></path>
+                        </svg>
+                    </div>
+                    <h3>📰 GLP Battle</h3>
+                </div>
+                <p>Illustrated thyroid &amp; lithium lab report — the endocrine monitoring panel, with concise analysis, outlook, and alert thresholds.</p>
+                <div class="nc-meta">
+                    <div class="tile-week">Updated Weekly</div>
+                    <span class="nc-btn">Go to GLP Battle →</span>
                 </div>
             </a>
         </div>
