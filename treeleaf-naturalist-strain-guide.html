@@ -630,8 +630,13 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
   .gx .gx-res b{font-family:'Outfit',sans-serif;font-weight:800}
         </style>
         <style id="fx-beads">
-.wcqp.gx .gx-node{border:3px solid transparent !important;background:transparent !important;box-shadow:none !important;padding:0 !important}
-.wcqp.gx .gx-node img{width:100%;height:100%;display:block;border-radius:50%}
+/* Dec 12, 2026 — ROUND LOCK (David): picker beads rendered oblong on iOS Safari, which drops
+   aspect-ratio on <button> and let the height:100% img stretch the box. Both node dimensions are
+   now set in cqw (1cqw = 1% of the wheel's WIDTH, so width and height are the same length by
+   construction), with % fallbacks (wheel is square, so % height == % width). object-fit:cover on
+   the img means the PNG itself can never distort even if a box is off. */
+.wcqp.gx .gx-node{border:3px solid transparent !important;background:transparent !important;box-shadow:none !important;padding:0 !important;width:29.5% !important;height:29.5% !important;width:29.5cqw !important;height:29.5cqw !important;aspect-ratio:1/1 !important;-webkit-appearance:none;appearance:none}
+.wcqp.gx .gx-node img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;aspect-ratio:1/1}
 .wcqp.gx .gx-node.on{box-shadow:0 9px 18px rgba(0,0,0,.38) !important}
 .wcqp.gx .gx-wheel.has-on .gx-node:not(.on) img{opacity:.5;filter:saturate(.55)}
 </style>
