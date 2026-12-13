@@ -37,25 +37,26 @@ a{color:inherit}
 .site-iconbtn{width:44px;height:44px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0}
 .site-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
 .site-iconbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.masthead{border-top:4px solid var(--rule-dark);border-bottom:1px solid var(--rule);text-align:center;padding:14px 0 12px;position:relative}
-.masthead:before{content:"";display:block;border-top:1.5px solid var(--rule-dark);margin:-9px 0 12px}
+.masthead{border-top:4px solid var(--rule-dark);border-bottom:1px solid var(--rule);text-align:center;padding:9px 0 7px;position:relative}
+.masthead:before{content:"";display:block;border-top:1.5px solid var(--rule-dark);margin:-6px 0 8px}
 .nameplate{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.1rem,7.2vw,3.7rem);letter-spacing:.005em;line-height:1.02;color:var(--ink)}
 .nameplate .amp{color:var(--magenta)}
-.publine{margin-top:7px;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);font-weight:700;white-space:nowrap}
-.dateline{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.publine{margin-top:4px;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);font-weight:700;white-space:nowrap}
+.dateline{display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding-top:5px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
 .dateline b{color:var(--soft)}
-.ticker{display:flex;align-items:stretch;background:var(--tick-bg);color:var(--tick-ink);border-radius:10px;overflow:hidden;margin:14px 0 18px}
+.ticker{display:flex;align-items:stretch;background:var(--tick-bg);color:var(--tick-ink);border-radius:10px;overflow:hidden;margin:7px 0 12px}
 .ticker .tag{flex:0 0 auto;display:flex;align-items:center;padding:8px 13px;background:var(--magenta);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.18em}
 .ticker .view{overflow:hidden;flex:1 1 auto;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.ticker .track{display:inline-flex;white-space:nowrap;animation:tick 46s linear infinite;padding-left:6px}
+.ticker .track{display:inline-flex;white-space:nowrap;animation:tick 55s linear infinite;padding-left:6px}
 .ticker:hover .track{animation-play-state:paused}
 .ticker .track span{font-size:.86rem;font-weight:500;padding:0 14px}
 .ticker .track i{color:var(--magenta);font-style:normal}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
-/* "In this edition" is a LIST, one item per line, never jumbled inline chips (David, Dec 10, 2026). */
-.legend{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:9px auto 0;width:fit-content;text-align:left;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.legend .li{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted)}
+/* "In this edition" is ONE horizontal line — no line breaks except on mobile, where it may wrap (David, Dec 13, 2026 — supersedes the Dec 10 vertical-list rule). */
+.legend{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:16px;margin:6px auto 0;width:100%;text-align:center;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);white-space:nowrap}
+.legend .li{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);white-space:nowrap}
+@media (max-width:640px){.legend{flex-wrap:wrap;white-space:normal;row-gap:4px}}
 .legend .li:hover{color:var(--ink)}
 .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--topic)}
 .accent{height:4px;width:72px;border-radius:2px;background:var(--topic);margin-bottom:9px}
@@ -326,7 +327,7 @@ details.sources a:hover{color:var(--magenta)}</style>
 
   <div class="ticker" aria-label="Latest headlines">
     <div class="tag">LATEST</div>
-    <div class="view"><div class="track" id="tickerTrack"><span>Federal — DEA — Filed December 4 · In effect December 9, 2026</span><i>&#9670;</i><span>White House — ONDCP — December 7, 2026</span><i>&#9670;</i><span>Federal — Hemp — In effect December 11, 2026</span><i>&#9670;</i><span>Leon County, Florida — Voted Dec 8 — ordinance drafting; hearing and final vote still to come</span><i>&#9670;</i><span>Edmonds, Washington — Appeal heard Dec 8 — council urged to act on next agenda</span><i>&#9670;</i><span>Everett, Washington — First reading Dec 10, 2026 — no action taken; further consideration to come</span><i>&#9670;</i></div></div>
+    <div class="view"><div class="track" id="tickerTrack"><span>Federal — DEA — Filed December 4 · In effect December 9, 2026</span><i>&#9670;</i><span>White House — ONDCP — December 7, 2026</span><i>&#9670;</i><span>Federal — Hemp — In effect December 11, 2026</span><i>&#9670;</i><span>Leon County, Florida — Voted Dec 8 — ordinance drafting; hearing and final vote still to come</span><i>&#9670;</i><span>Edmonds, Washington — Appeal heard Dec 8 — council urged to act on next agenda</span><i>&#9670;</i><span>Everett, Washington — Second reading Dec 16 — final vote expected Jan 6, 2027</span><i>&#9670;</i></div></div>
   </div>
 
   <!-- LEAD -->
@@ -495,35 +496,34 @@ details.sources a:hover{color:var(--magenta)}</style>
       <div class="storyviz">
       <span class="badge st-moving"><span class="bdot"></span>Moving</span>
       <span class="statechip">WA</span>
-      <span class="vizwhen">First reading Dec 10, 2026 — no action taken; further consideration to come</span>
+      <span class="vizwhen">Second reading Dec 16 — final vote expected Jan 6, 2027</span>
       </div>
-      <p class="deck">Speakers split between a ban and regulation that separates natural leaf from synthetic 7-OH; no action was taken at the first reading, and council members asked for county health-department and lobbyist input before acting.</p>
-      <div class="byline"><span>First reading Dec 10, 2026 — no action taken; further consideration to come &middot; Source: Everett City Council meeting record, December 10, 2026 (OpenPublica / Archive.org meeting summary)</span><a class="readlink" href="https://archive.org/details/openpublica-everett-washington-e04c5026-4f1a-4b01-817b-5f8b9797754d">Read the source &rarr;</a></div>
+      <p class="deck">Speakers split between a ban and regulation that separates natural leaf from synthetic 7-OH; no action was taken at the first reading. The second reading is set for December 16, with the final vote expected January 6, 2027. Penalties as drafted: a gross misdemeanor for individuals; businesses face $250 for a first offense, $1,000 after, and possible license revocation.</p>
+      <div class="byline"><span>Second reading Dec 16 — final vote expected Jan 6, 2027 &middot; Source: Everett City Council meeting record, December 10, 2026 (OpenPublica / Archive.org meeting summary)</span><a class="readlink" href="https://archive.org/details/openpublica-everett-washington-e04c5026-4f1a-4b01-817b-5f8b9797754d">Read the source &rarr;</a></div>
     </article>
     <article class="story" id="story-6">
       <div class="accent"></div>
-      <div class="kicker">Ohio — Board of Pharmacy</div>
-      <h2 class="headline wrap"><a href="https://www.pharmacy.ohio.gov/documents/pubs/special/kratom/consumer%20and%20retailer%20notice%20-%20sale%20and%20possession%20of%20kratom%20in%20ohio.pdf">Ohio&#x27;s Board of Pharmacy has a proposed rule (OAC 4729:9-1-01.2) that would place mitragynine — natural kratom leaf…</a></h2>
+      <div class="kicker">Belton, Missouri</div>
+      <h2 class="headline wrap"><a href="https://belton.myopenmissouri.org/meetings/2026-12-08-council-bans-sale-of-intoxicating-kratom-products-adds-a-fireworks-tent-and-pump-ecd26df1-c9ad-432c-bf47-94cc44bf8755?t=240">The City Council approved the first reading of Bill No. 2026-71 on December 8 — all nine members voting yes.</a></h2>
       <div class="storyviz">
-      <span class="badge st-filed"><span class="bdot"></span>Filed</span>
-      <span class="vizwhen">Proposed rule filed — under review, not in effect</span>
+      <span class="badge st-moving"><span class="bdot"></span>Moving</span>
+      <span class="statechip">MO</span>
+      <span class="vizwhen">First reading passed Dec 8 — final reading to come</span>
       </div>
-      <div class="contrast" role="img" aria-label="Ohio today: 7-OH compounds are Schedule I; natural leaf is legal. The proposed rule would schedule the leaf itself."><div class="crow"><span class="ctag ban">Schedule I today</span><span class="ctext">7-OH &amp; mitragynine-related compounds, extracts</span></div><div class="crow"><span class="ctag ok">Legal today</span><span class="ctext">Natural leaf &amp; powder</span></div><div class="crow"><span class="ctag prop">Proposed</span><span class="ctext">Mitragynine itself — the leaf — to Schedule I</span></div></div>
-      <p class="deck">It is filed with the Common Sense Initiative and is not in effect: under the Board&#x27;s current consumer notice (revised Oct 5, 2026), natural vegetative kratom stays legal to sell and possess in Ohio, while 7-OH and other mitragynine-related compounds, extracts, and blended products are already banned under OAC 4729:9-1-01.1.</p>
-      <div class="byline"><span>Proposed rule filed — under review, not in effect &middot; Source: Ohio Board of Pharmacy — Consumer and Retailer Notice: Sale and Possession of Kratom in Ohio (revised Oct 5, 2026)</span><a class="readlink" href="https://www.pharmacy.ohio.gov/documents/pubs/special/kratom/consumer%20and%20retailer%20notice%20-%20sale%20and%20possession%20of%20kratom%20in%20ohio.pdf">Read the source &rarr;</a></div>
+      <p class="deck">The bill would ban the sale of concentrated 7-OH and synthetic kratom products in Belton while keeping legal leaf at 21+ with ID checks, stored out of children’s reach. The text was revised at the meeting to track the DEA’s new 7-OH scheduling. A final reading is still to come.</p>
+      <div class="byline"><span>First reading passed Dec 8 — final reading to come &middot; Source: City of Belton — council meeting record, December 8, 2026</span><a class="readlink" href="https://belton.myopenmissouri.org/meetings/2026-12-08-council-bans-sale-of-intoxicating-kratom-products-adds-a-fireworks-tent-and-pump-ecd26df1-c9ad-432c-bf47-94cc44bf8755?t=240">Read the source &rarr;</a></div>
     </article>
     <article class="story" id="story-7">
       <div class="accent"></div>
-      <div class="kicker">Virginia</div>
-      <h2 class="headline wrap"><a href="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3168-attorney-general-jones-announces-legislation-to-strengthen-public-safety-and-protect-virginia-consumers">Attorney General Jay Jones announced on December 3 a 2027 legislative proposal — patroned by Delegate Josh Cole…</a></h2>
+      <div class="kicker">Downers Grove, Illinois</div>
+      <h2 class="headline wrap"><a href="https://www.downers.us/events?evtid=1656">Ordinance ORD 2026-11481 would ban the retail sale of kratom — and, in the same instrument, hemp-derived THC…</a></h2>
       <div class="storyviz">
-      <span class="badge st-filed"><span class="bdot"></span>Filed</span>
-      <span class="statechip">VA</span>
-      <span class="vizwhen">Announced Dec 3 — for the 2027 session</span>
+      <span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span>
+      <span class="statechip">IL</span>
+      <span class="vizwhen">Adoption vote Tue Dec 15 — first reading was Dec 8</span>
       </div>
-      <div class="versus" role="img" aria-label="Virginia today runs a regulated 21-plus market; the proposal would prohibit sales statewide."><span class="vbox"><b>Today</b>Regulated market, 21+</span><span class="varrow" aria-hidden="true">&rarr;</span><span class="vbox prop"><b>The proposal</b>Statewide sales prohibition</span></div>
-      <p class="deck">Virginia today runs a regulated 21+ market; the proposal goes to the 2027 General Assembly, which convenes in January. No bill number had been posted as of this check.</p>
-      <div class="byline"><span>Announced Dec 3 — for the 2027 session &middot; Source: Virginia Attorney General — press release, Dec 3, 2026</span><a class="readlink" href="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3168-attorney-general-jones-announces-legislation-to-strengthen-public-safety-and-protect-virginia-consumers">Read the source &rarr;</a></div>
+      <p class="deck">It received its first reading on December 8; the adoption vote is Tuesday, December 15. As drafted: fines of $500, then $1,000, possible liquor-license action, effective February 1, 2027; licensed state cannabis dispensaries are exempt.</p>
+      <div class="byline"><span>Adoption vote Tue Dec 15 — first reading was Dec 8 &middot; Source: Village of Downers Grove — council agenda, December 15, 2026</span><a class="readlink" href="https://www.downers.us/events?evtid=1656">Read the source &rarr;</a></div>
     </article>
   </div>
 
@@ -600,6 +600,8 @@ details.sources a:hover{color:var(--magenta)}</style>
   <section class="blk">
     <h3 class="sec-head">On the Horizon — Scheduled &amp; Watching</h3>
     <div class="hz">
+      <article class="hz-item"><h4 class="hz-title">Downers Grove, Illinois</h4><div class="hz-meta"><span class="hz-when">Adoption vote Tue Dec 15 — first reading was Dec 8</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">Ordinance ORD 2026-11481 would ban the retail sale of kratom — and, in the same instrument, hemp-derived THC derivatives, synthetic opioids such as…</p></article>
+      <article class="hz-item"><h4 class="hz-title">Seattle, Washington</h4><div class="hz-meta"><span class="hz-when">Vote Tue Dec 15 — state-agenda amendment</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The City Council votes Tuesday, December 15 on Resolution 32227, the city’s 2027 state legislative agenda.</p></article>
       <article class="hz-item"><h4 class="hz-title">Treasure Valley, Idaho</h4><div class="hz-meta"><span class="hz-when">Votes stacked Jan 5, 2027</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The AKA and State Sen. Tammy Nichols held a press conference December 4 over a coordinated plan by Treasure Valley mayors to ban kratom in Boise…</p></article>
       <article class="hz-item"><h4 class="hz-title">U.S. Senate</h4><div class="hz-meta"><span class="hz-when">Hearing Tue Dec 15, 10:30 AM ET — AKA press conference 9:30 AM</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The Senate Judiciary Committee holds a full-committee hearing on kratom on Tuesday, December 15, 2026.</p></article>
       <article class="hz-item"><h4 class="hz-title">Ulster County, New York</h4><div class="hz-meta"><span class="hz-when">Hearing held Nov 17</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">Public hearing held November 17 on Proposed Local Law No. 16 — it would ban concentrated and synthetic 7-OH sales in the county (over 2% of alkaloids…</p></article>
@@ -608,8 +610,6 @@ details.sources a:hover{color:var(--magenta)}</style>
       <article class="hz-item"><h4 class="hz-title">Kentucky</h4><div class="hz-meta"><span class="hz-when">Jul 1, 2027</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The sales ban is already enacted (HB 757, Acts Ch.</p></article>
       <article class="hz-item"><h4 class="hz-title">Madison County, Idaho</h4><div class="hz-meta"><span class="hz-when">Hearing held Dec 2 — outcome awaited</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">Public hearing held December 2 at the county courthouse in Rexburg on a proposed ordinance that would ban the sale, distribution and offering for…</p></article>
       <article class="hz-item"><h4 class="hz-title">Massachusetts</h4><div class="hz-meta"><span class="hz-when">Expires Aug 2027</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The emergency ban runs out in August 2027 unless lawmakers replace it.</p></article>
-      <article class="hz-item"><h4 class="hz-title">Hardwick, Massachusetts</h4><div class="hz-meta"><span class="hz-when">Hearing held Dec 3 — outcome awaited</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The Board of Health held a public hearing December 3 on proposed regulations prohibiting the sale and distribution of kratom, synthetically derived…</p></article>
-      <article class="hz-item"><h4 class="hz-title">St. Lawrence County, New York</h4><div class="hz-meta"><span class="hz-when">Vote expected Mon Dec 7, 6:00 PM</span><span class="badge st-scheduled"><span class="bdot"></span>Scheduled</span></div><p class="hz-text">The Board of Legislators is expected on December 7 to take up a resolution setting a public hearing for 5:40 PM on February 1, 2027 on Proposed Local…</p></article>
     </div>
   </section>
 
