@@ -12,71 +12,121 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f9f4; --surface:#ffffff; --surface2:#eef6ec;
-  --t1:#1c2a1c; --t2:#4c5f4c; --border:#cfe3cc;
-  --hdr:#c2e2ba; --accent:#1d9e4b; --accent2:#2bff5c;
-  --magenta:#C2188B;
+  --bg:#f3f8ef; --card:#ffffff; --surface2:#e9f3e2;
+  --t1:#17281a; --t2:#4c5f4c; --t3:#84967f;
+  --border:rgba(23,40,26,.10);
+  --sh:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);
+  --sh-h:0 12px 28px rgba(0,0,0,.09),0 4px 10px rgba(0,0,0,.04);
+  --hdr:#c2e2ba; --hero:#2E7D32;
 }
 html.dark{
-  --bg:#0d150d; --surface:#162116; --surface2:#1b2a1b;
-  --t1:#e8f2e6; --t2:#a9bfa4; --border:#2c442c;
-  --hdr:#131711; --accent:#3ecf6e; --magenta:#F06FC0;
+  --bg:#0c140c; --card:rgba(255,255,255,.045); --surface2:#16240f;
+  --t1:#e8f2e6; --t2:#a9bfa4; --t3:#71856c;
+  --border:rgba(255,255,255,.09);
+  --sh:none; --sh-h:0 0 0 0 transparent;
+  --hdr:#131711; --hero:#7BC47F;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t1);font-family:"DM Sans",sans-serif;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"DM Sans",sans-serif;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
 h1,h2,h3{font-family:"Outfit",sans-serif}
-.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;max-width:1060px;margin:10px auto 0;padding:5px 24px}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 24px 8px}
+a{-webkit-tap-highlight-color:transparent}
+
+/* ---------- header (clamped to the 1200px column) ---------- */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;width:100%;margin:10px auto 0;padding:5px 24px}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--t1)}
-.peptopia-logo{width:46px;height:46px;border-radius:50%}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none}
 .peptopia-wordmark{display:flex;flex-direction:column;font-family:"Outfit",sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;line-height:1.15}
 .peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--t2)}
 .peptopia-nav{display:flex;align-items:center;gap:.55rem}
 .peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 0 rgba(0,0,0,.18)}
 .peptopia-iconbtn:active{transform:translateY(1px)}
-.card:active{transform:translateY(1px)}
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-main{max-width:1060px;margin:0 auto;padding:8px 24px 40px}
-.hero{text-align:center;padding:26px 10px 6px}
-.hero img.hicon{width:92px;height:92px;border-radius:50%}
-.hero h1{font-size:2.3rem;font-weight:800;color:var(--accent);margin:8px 0 4px;letter-spacing:.01em}
-.hero p{color:var(--t2);margin:0 auto;font-size:1rem}
-.band-sub{white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
-.chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:600}
-.chip b{color:var(--accent)}
-section{margin-top:30px}
-.secbar{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px 16px}
-.secbar img{width:40px;height:40px;border-radius:50%}
-.secbar h2{font-size:1.25rem;margin:0;font-weight:800}
-.secbar span{color:var(--t2);font-size:.88rem;margin-left:auto;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
-.card{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--t1)}
-.card:hover{border-color:var(--accent)}
-.card img{width:44px;height:44px;border-radius:50%;flex:0 0 auto}
-.card h3{margin:0 0 2px;font-size:1.02rem;font-weight:700}
-.card p{margin:0;color:var(--t2);font-size:.88rem}
-.card.wide{grid-column:1/-1}
-.card.wide img{width:56px;height:56px}
-.card.wide h3{font-size:1.2rem}
-.peptopia-ftr{border-top:1px solid var(--border);margin-top:40px;padding:22px 24px;text-align:center;font-size:.85rem;color:var(--t2)}
+
+/* ---------- hero ---------- */
+.page-head{padding:26px 0 4px}
+.page-head h1{font-size:2.3rem;font-weight:800;color:var(--hero);margin:0 0 6px;letter-spacing:.01em;line-height:1.15}
+.page-head p{color:var(--t2);margin:0;font-size:1rem;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:600}
+.chip b{color:var(--hero)}
+
+/* ---------- sections & cards ---------- */
+section{margin-top:34px}
+.section-title{display:flex;align-items:baseline;gap:12px;font-size:1.35rem;font-weight:700;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section-title .note{margin-left:auto;font-family:"DM Sans",sans-serif;font-size:.88rem;font-weight:500;color:var(--t2);text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;box-shadow:var(--sh);position:relative;overflow:hidden;text-decoration:none;color:var(--t1);transition:transform .3s ease,box-shadow .3s ease}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--ac)}
+a.card:hover{transform:translateY(-4px);box-shadow:var(--sh-h)}
+.card:active{transform:translateY(1px)}
+.card-hdr{display:flex;align-items:center;gap:16px;margin-bottom:14px;width:100%}
+.card h3{font-size:1.15rem;font-weight:700;line-height:1.3;margin:0}
+.card p{color:var(--t2);font-size:.9rem;line-height:1.5;margin:0 0 22px;flex-grow:1}
+.tile{width:64px;height:64px;min-width:64px;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);display:flex;align-items:center;justify-content:center;transition:transform .3s ease}
+a.card:hover .tile{transform:scale(1.05)}
+.tile svg{width:34px;height:34px}
+.tile .mono{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;font-family:"Outfit",sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;width:100%;background:linear-gradient(135deg,var(--ac),var(--ac2));transition:filter .3s ease}
+a.card:hover .btn{filter:brightness(1.08)}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:20px}
+.card.wide .wbody{flex:1;min-width:0}
+.card.wide p{margin-bottom:0}
+.card.wide .btn{width:auto;flex:none;padding:12px 22px}
+
+/* ---------- accent families ---------- */
+.ac-teal{--ac:#0E7C86;--ac2:#12A3B0}
+.ac-royal{--ac:#2B50AA;--ac2:#4A74D6}
+.ac-berry{--ac:#A61C6E;--ac2:#CE4395}
+.ac-forest{--ac:#2E7D32;--ac2:#4CAF50}
+.ac-rust{--ac:#BC4B1F;--ac2:#E06A35}
+.ac-graphite{--ac:#546E7A;--ac2:#78909C}
+.ac-tl{--ac:#3E8914;--ac2:#5CAE2E}
+.ac-wk{--ac:#1D6FA5;--ac2:#3E93C9}
+.ac-nr{--ac:#9E2B25;--ac2:#C0453E}
+.ac-bd{--ac:#54687E;--ac2:#7690AC}
+.ac-wh{--ac:#5F7A1E;--ac2:#84A83C}
+.ac-bb{--ac:#7030A0;--ac2:#9656C4}
+.ac-hv{--ac:#2E6E5E;--ac2:#47937F}
+.ac-sb{--ac:#C22E6D;--ac2:#E05C92}
+.ac-ra{--ac:#4B4FA0;--ac2:#6F74C4}
+.ac-sk{--ac:#3E7CB1;--ac2:#63A0CE}
+.ac-jk{--ac:#1E7A46;--ac2:#35A364}
+.ac-ph{--ac:#58508A;--ac2:#7E74AC}
+.ac-pr{--ac:#44607A;--ac2:#6888A6}
+.ac-fc{--ac:#1F7A8C;--ac2:#3FA3B8}
+.ac-dt{--ac:#A03A2A;--ac2:#C25A45}
+.ac-dr{--ac:#7E2434;--ac2:#A33D50}
+.ac-ig{--ac:#0B6B4F;--ac2:#1E9370}
+.ac-gk{--ac:#8C2D5A;--ac2:#B04A7C}
+
+/* ---------- footer (clamped to the 1200px column) ---------- */
+.peptopia-ftr{max-width:1200px;width:100%;margin:48px auto 0;border-top:1px solid var(--border);padding:22px 24px 26px;text-align:center;font-size:.85rem;color:var(--t2)}
 .peptopia-ftr .ftr-email-line{margin:6px 0 10px}
-.peptopia-ftr a{color:var(--accent);text-decoration:none;font-weight:600}
+.peptopia-ftr a{color:var(--hero);text-decoration:none;font-weight:600}
 .ftr-logo img{width:46px;height:46px;border-radius:50%}
+.version-line{margin-top:14px;font-size:.72rem;color:var(--t3);letter-spacing:.04em}
+
+@media(max-width:760px){
+  .card.wide{flex-direction:column;align-items:flex-start}
+  .card.wide .btn{width:100%}
+}
 @media(max-width:640px){
-  .peptopia-hdr{padding:5px 10px;gap:8px}
+  .peptopia-hdr{padding:5px 12px;gap:8px}
   .peptopia-logo{width:38px;height:38px}
   .peptopia-wordmark{font-size:.68rem}
   .peptopia-iconbtn{width:34px;height:34px}
   .peptopia-iconbtn img{width:34px;height:34px}
-  main{padding:8px 14px 32px}
-  .hero h1{font-size:1.8rem}
-  .secbar span{display:none}
+  main{padding:0 14px 8px}
+  .page-head h1{font-size:1.8rem}
+  .section-title .note{display:none}
+  .grid{grid-template-columns:1fr}
 }
 @media print{
-  .peptopia-hdr,.peptopia-ftr .ficons{display:none!important}
+  .peptopia-hdr{display:none!important}
   body{background:#fff;color:#000}
 }
 </style>
@@ -108,7 +158,7 @@ table{max-width:100%}
 <body>
 <header class="peptopia-hdr">
 <a class="peptopia-brand" href="https://x-peps.com/">
-<img class="peptopia-logo" src="https://x-peps.com/logo-runner-only.png" alt="Peptopia Health &amp; Wellness">
+<img class="peptopia-logo" src="https://x-peps.com/peptopia-logo.png" alt="Peptopia Health &amp; Wellness">
 <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM PORTAL</span></span>
 </a>
 <nav class="peptopia-nav" aria-label="Site">
@@ -121,85 +171,220 @@ table{max-width:100%}
 </header>
 
 <main>
-<div class="hero">
-<img class="hicon" src="https://x-peps.com/btn-leaf-holo.png" alt="Kratom leaf">
+<div class="page-head">
 <h1>Kratom Portal</h1>
-<p class="band-sub">All of our kratom resources in one place — news, legality, testing, research, reviews.</p>
+<p>All of our kratom resources in one place — news, legality, testing, research, reviews.</p>
 <div class="chips">
 <span class="chip"><b>Daily</b> newspaper</span>
 <span class="chip"><b>50-state</b> legality tracker</span>
-<span class="chip"><b>7</b> research guides</span>
-<span class="chip"><b>14</b> vendor guides</span>
+<span class="chip"><b>8</b> research guides</span>
+<span class="chip"><b>18</b> vendor guides</span>
 </div>
 </div>
 
 <section>
-<div class="secbar"><img src="https://x-peps.com/btn-news-holo.png" alt=""><h2>Daily News</h2><span>A new edition every morning</span></div>
+<h2 class="section-title">Daily News <span class="note">A new edition every morning</span></h2>
 <div class="grid">
-<a class="card wide" href="https://x-peps.com/X-Peps/kratom-journal.html"><img src="https://x-peps.com/btn-news-holo.png" alt=""><span><h3>The Kratom Journal</h3><p>The daily kratom newspaper — law, research, and industry news from the original sources, published every morning.</p></span></a>
+<a class="card wide ac-teal" href="https://x-peps.com/X-Peps/kratom-journal.html">
+<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="15" height="15" rx="2"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V18a2 2 0 0 1-2 2"/><path d="M6.5 9h8M6.5 12.5h8M6.5 16h5"/></svg></div>
+<div class="wbody"><h3>The Kratom Journal</h3><p>The daily kratom newspaper — law, research, and industry news from the original sources, published every morning.</p></div>
+<span class="btn">&#8594; Explore the Journal</span>
+</a>
 </div>
 </section>
 
 <section>
-<div class="secbar"><img src="https://x-peps.com/btn-legality-holo.png" alt=""><h2>Legality</h2><span>Updated every morning</span></div>
+<h2 class="section-title">Legality <span class="note">Updated every morning</span></h2>
 <div class="grid">
-<a class="card" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html"><img src="https://x-peps.com/btn-legality-holo.png" alt=""><span><h3>Kratom Legality by State</h3><p>The state-by-state map — banned, regulated, legal, the federal picture, and what is on the horizon.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom-legality-california.html"><img src="https://x-peps.com/btn-legality-holo.png" alt=""><span><h3>Legality · California</h3><p>California's kratom rules, state and city level.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom-legality-oregon.html"><img src="https://x-peps.com/btn-legality-holo.png" alt=""><span><h3>Legality · Oregon</h3><p>Oregon's kratom rules and the KCPA.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/dea-kratom-fact-sheet.pdf"><img src="https://x-peps.com/btn-legality-holo.png" alt=""><span><h3>DEA Kratom Fact Sheet (PDF)</h3><p>The DEA Diversion Control Division's official fact sheet on kratom — chemistry, pharmacology, and control status (October 2026 edition). We watch this document and post the moment the DEA revises it.</p></span></a>
+<a class="card ac-royal" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10.5" r="2.4"/></svg></div><h3>Kratom Legality by State</h3></div>
+<p>The state-by-state map — banned, regulated, legal, the federal picture, and what is on the horizon.</p>
+<span class="btn">&#8594; Explore the Map</span>
+</a>
+<a class="card ac-royal" href="https://x-peps.com/X-Peps/kratom-legality-california.html">
+<div class="card-hdr"><div class="tile"><span class="mono">CA</span></div><h3>Legality · California</h3></div>
+<p>California's kratom rules, state and city level.</p>
+<span class="btn">&#8594; Explore California</span>
+</a>
+<a class="card ac-royal" href="https://x-peps.com/X-Peps/kratom-legality-oregon.html">
+<div class="card-hdr"><div class="tile"><span class="mono">OR</span></div><h3>Legality · Oregon</h3></div>
+<p>Oregon's kratom rules and the KCPA.</p>
+<span class="btn">&#8594; Explore Oregon</span>
+</a>
+<a class="card ac-royal" href="https://x-peps.com/X-Peps/dea-kratom-fact-sheet.pdf">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="M9.5 12.5h5M9.5 16h5"/></svg></div><h3>DEA Kratom Fact Sheet (PDF)</h3></div>
+<p>The DEA Diversion Control Division's official fact sheet on kratom — chemistry, pharmacology, and control status (October 2026 edition). We watch this document and post the moment the DEA revises it.</p>
+<span class="btn">&#8594; Explore the Fact Sheet</span>
+</a>
 </div>
 </section>
 
 <section>
-<div class="secbar"><img src="https://x-peps.com/btn-research-holo.png" alt=""><h2>Drug Testing</h2><span>How long it stays, and who can see it</span></div>
+<h2 class="section-title">Drug Testing <span class="note">How long it stays, and who can see it</span></h2>
 <div class="grid">
-<a class="card wide" href="https://x-peps.com/X-Peps/kratom-in-your-system.html"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt=""><span><h3>Kratom &amp; Drug Testing</h3><p>How long kratom's alkaloids stay detectable in urine, blood, saliva and hair — and why standard panels miss them while a kratom-specific test does not.</p></span></a>
+<a class="card wide ac-berry" href="https://x-peps.com/X-Peps/kratom-in-your-system.html">
+<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4"/><path d="M10.5 3v5.2L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 8.2V3"/><path d="M8 14.5h8"/></svg></div>
+<div class="wbody"><h3>Kratom &amp; Drug Testing</h3><p>How long kratom's alkaloids stay detectable in urine, blood, saliva and hair — and why standard panels miss them while a kratom-specific test does not.</p></div>
+<span class="btn">&#8594; Explore Testing</span>
+</a>
 </div>
 </section>
 
 <section>
-<div class="secbar"><img src="https://x-peps.com/btn-research-holo.png" alt=""><h2>Research Guides</h2><span>The kratom library</span></div>
+<h2 class="section-title">Research Guides <span class="note">The kratom library</span></h2>
 <div class="grid">
-<a class="card" href="https://x-peps.com/X-Peps/kratom-science-guide.html"><img src="https://x-peps.com/btn-research-holo.png" alt=""><span><h3>The Science of Kratom</h3><p>Alkaloids, pharmacology, and what the evidence actually shows.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom-variation-guide.html"><img src="https://x-peps.com/btn-research-holo.png" alt=""><span><h3>Kratom Variation</h3><p>Why the same strain hits differently from batch to batch.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom_guide.html"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt=""><span><h3>Kratom Strain Guide</h3><p>The original kratom guide — strains, prep, and effects.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom_potentiators.html"><img src="https://x-peps.com/btn-research-holo.png" alt=""><span><h3>Kratom Potentiators</h3><p>What stretches a dose — potentiators and how they work.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom-buying-procedure-guide.html"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt=""><span><h3>Kratom Buying Procedure</h3><p>How kratom is sourced and bought — the procedure, step by step.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom-us-market-guide.html"><img src="https://x-peps.com/btn-research-holo.png" alt=""><span><h3>Kratom U.S. Market</h3><p>The U.S. kratom market in one page.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/kratom-asia-exporters-guide.html"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt=""><span><h3>Kratom Asia Exporters</h3><p>The export side of the kratom supply chain.</p></span></a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom-science-guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg></div><h3>The Science of Kratom</h3></div>
+<p>Alkaloids, pharmacology, and what the evidence actually shows.</p>
+<span class="btn">&#8594; Explore the Science</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom-variation-guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8.5c3.2-3 6.3-3 9.5 0s6.3 3 9.5 0"/><path d="M2.5 15.5c3.2-3 6.3-3 9.5 0s6.3 3 9.5 0"/></svg></div><h3>Kratom Variation</h3></div>
+<p>Why the same strain hits differently from batch to batch.</p>
+<span class="btn">&#8594; Explore Variation</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom_guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.9 6.9 4.4 4 4.4v13.2c2.9 0 6 .5 8 2.1 2-1.6 5.1-2.1 8-2.1V4.4c-2.9 0-6 .5-8 2.1z"/><path d="M12 6.5v13.2"/></svg></div><h3>Kratom Strain Guide</h3></div>
+<p>The original kratom guide — strains, prep, and effects.</p>
+<span class="btn">&#8594; Explore Strains</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom_potentiators.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></div><h3>Kratom Potentiators</h3></div>
+<p>What stretches a dose — potentiators and how they work.</p>
+<span class="btn">&#8594; Explore Potentiators</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom-buying-procedure-guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9.5 6h10M9.5 12h10M9.5 18h10"/><circle cx="4.8" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.8" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.8" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg></div><h3>Kratom Buying Procedure</h3></div>
+<p>How kratom is sourced and bought — the procedure, step by step.</p>
+<span class="btn">&#8594; Explore the Procedure</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom-us-market-guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5.5" fill="currentColor" stroke="none"/><rect x="12" y="8.5" width="3" height="9" fill="currentColor" stroke="none"/><rect x="16.5" y="5.5" width="3" height="12" fill="currentColor" stroke="none"/></svg></div><h3>Kratom U.S. Market</h3></div>
+<p>The U.S. kratom market in one page.</p>
+<span class="btn">&#8594; Explore the Market</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom-asia-exporters-guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.2 12h17.6"/></svg></div><h3>Kratom Asia Exporters</h3></div>
+<p>The export side of the kratom supply chain.</p>
+<span class="btn">&#8594; Explore Exporters</span>
+</a>
+<a class="card ac-forest" href="https://x-peps.com/X-Peps/kratom-seedlings-guide.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5v-8"/><path d="M12 13.5c0-3.8-2.8-5.8-6.8-5.8 0 3.8 2.8 5.8 6.8 5.8z"/><path d="M12 11.5c0-3.8 2.8-5.8 6.8-5.8 0 3.8-2.8 5.8-6.8 5.8z"/></svg></div><h3>Kratom Seedlings</h3></div>
+<p>Grow your own kratom from seed — the one-page visual starter guide.</p>
+<span class="btn">&#8594; Explore Seedlings</span>
+</a>
 </div>
 </section>
 
 <section>
-<div class="secbar"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><h2>Vendor Reviews</h2><span>Every vendor guide, tested and carded</span></div>
+<h2 class="section-title">Vendor Reviews <span class="note">Every vendor guide, tested and carded</span></h2>
 <div class="grid">
-<a class="card wide" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Kratom Desk — Reviews Hub</h3><p>The reviews hub — every vendor guide in one place, with the head-to-head comparisons.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/treeleaf-naturalist-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>TreeLeaf Naturalist</h3><p>Strain guide — strains, effects, and community reports.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>WestKoast Botanicals</h3><p>The full WestKoast strain guide.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>WestKoast — Complete Guide</h3><p>WestKoast Botanicals, the complete strain guide.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/westkoast-nighttime-reds-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>WestKoast Nighttime Reds</h3><p>The nighttime reds, carded and compared.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/westkoast-master-batch-database.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>WestKoast Batch Database</h3><p>Every WestKoast batch on record.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/wildcraft-herb-company-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Wildcraft Herb Company</h3><p>Strain guide — strains, effects, and community reports.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/wildcraft-herb-company-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Wildcraft — Complete Guide</h3><p>Wildcraft Herb Company, the complete strain guide.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/bewitched-botanical-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Bewitched Botanical</h3><p>Strain guide — strains, effects, and community reports.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/hudson-valley-botanicals-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Hudson Valley Botanicals</h3><p>Strain guide — strains, effects, and community reports.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/sakti-botanicals-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Sakti Botanicals</h3><p>Strain guide — strains, effects, and community reports.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/rando-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Rando</h3><p>Strain guide — strains and notes.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/soap-korner-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Soap Korner</h3><p>Strain guide — five strains carded from the first order, with the lab-test archive.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/jaya-kratom-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Jaya Kratom</h3><p>Six wild Borneo strains, carded.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/phantom-herbal-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Phantom Herbal</h3><p>The full Phantom Herbal strain guide.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/phantom-herbal-review.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Phantom Herbal — Review</h3><p>The Phantom Herbal vendor review portal.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/first-coast-tea-co-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>First Coast Tea Co.</h3><p>Strain guide — strains, effects, and community reports.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/dte-botanicals-strain-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>DTE Botanicals</h3><p>The full DTE strain guide — strains and extracts.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/dte-nighttime-reds-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>DTE Nighttime Reds</h3><p>The nighttime reds, carded and compared.</p></span></a>
-<a class="card" href="https://x-peps.com/X-Peps/imperial-green-dragon-d10-guide.html"><img src="https://x-peps.com/btn-leaf-holo.png" alt=""><span><h3>Imperial Green Dragon D10</h3><p>DTE's Imperial Green Dragon D10 guide.</p></span></a>
+<a class="card wide ac-rust" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html">
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8L3.6 9.3l5.8-.8z"/></svg></div>
+<div class="wbody"><h3>Kratom Desk — Reviews Hub</h3><p>The reviews hub — every vendor guide in one place, with the head-to-head comparisons.</p></div>
+<span class="btn">&#8594; Explore All Reviews</span>
+</a>
+<a class="card ac-tl" href="https://x-peps.com/X-Peps/treeleaf-naturalist-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">TL</span></div><h3>TreeLeaf Naturalist</h3></div>
+<p>Strain guide — strains, effects, and community reports.</p>
+<span class="btn">&#8594; Explore TreeLeaf</span>
+</a>
+<a class="card ac-wk" href="https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">WK</span></div><h3>WestKoast Botanicals</h3></div>
+<p>The full WestKoast strain guide.</p>
+<span class="btn">&#8594; Explore WestKoast</span>
+</a>
+<a class="card ac-nr" href="https://x-peps.com/X-Peps/westkoast-nighttime-reds-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">NR</span></div><h3>WestKoast Nighttime Reds</h3></div>
+<p>The nighttime reds, carded and compared.</p>
+<span class="btn">&#8594; Explore Nighttime Reds</span>
+</a>
+<a class="card ac-bd" href="https://x-peps.com/X-Peps/westkoast-master-batch-database.html">
+<div class="card-hdr"><div class="tile"><span class="mono">BD</span></div><h3>WestKoast Batch Database</h3></div>
+<p>Every WestKoast batch on record.</p>
+<span class="btn">&#8594; Explore Batch Database</span>
+</a>
+<a class="card ac-wh" href="https://x-peps.com/X-Peps/wildcraft-herb-company-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">WH</span></div><h3>Wildcraft Herb Company</h3></div>
+<p>Strain guide — strains, effects, and community reports.</p>
+<span class="btn">&#8594; Explore Wildcraft</span>
+</a>
+<a class="card ac-bb" href="https://x-peps.com/X-Peps/bewitched-botanical-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">BB</span></div><h3>Bewitched Botanical</h3></div>
+<p>Strain guide — strains, effects, and community reports.</p>
+<span class="btn">&#8594; Explore Bewitched</span>
+</a>
+<a class="card ac-hv" href="https://x-peps.com/X-Peps/hudson-valley-botanicals-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">HV</span></div><h3>Hudson Valley Botanicals</h3></div>
+<p>Strain guide — strains, effects, and community reports.</p>
+<span class="btn">&#8594; Explore Hudson Valley</span>
+</a>
+<a class="card ac-sb" href="https://x-peps.com/X-Peps/sakti-botanicals-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">SB</span></div><h3>Sakti Botanicals</h3></div>
+<p>Strain guide — strains, effects, and community reports.</p>
+<span class="btn">&#8594; Explore Sakti</span>
+</a>
+<a class="card ac-ra" href="https://x-peps.com/X-Peps/rando-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">RA</span></div><h3>Rando</h3></div>
+<p>Strain guide — strains and notes.</p>
+<span class="btn">&#8594; Explore Rando</span>
+</a>
+<a class="card ac-sk" href="https://x-peps.com/X-Peps/soap-korner-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">SK</span></div><h3>Soap Korner</h3></div>
+<p>Strain guide — five strains carded from the first order, with the lab-test archive.</p>
+<span class="btn">&#8594; Explore Soap Korner</span>
+</a>
+<a class="card ac-jk" href="https://x-peps.com/X-Peps/jaya-kratom-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">JK</span></div><h3>Jaya Kratom</h3></div>
+<p>Six wild Borneo strains, carded.</p>
+<span class="btn">&#8594; Explore Jaya</span>
+</a>
+<a class="card ac-ph" href="https://x-peps.com/X-Peps/phantom-herbal-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">PH</span></div><h3>Phantom Herbal</h3></div>
+<p>The full Phantom Herbal strain guide.</p>
+<span class="btn">&#8594; Explore Phantom Herbal</span>
+</a>
+<a class="card ac-pr" href="https://x-peps.com/X-Peps/phantom-herbal-review.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8L3.6 9.3l5.8-.8z"/></svg></div><h3>Phantom Herbal — Review</h3></div>
+<p>The Phantom Herbal vendor review portal.</p>
+<span class="btn">&#8594; Explore the Review</span>
+</a>
+<a class="card ac-fc" href="https://x-peps.com/X-Peps/first-coast-tea-co-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">FC</span></div><h3>First Coast Tea Co.</h3></div>
+<p>Strain guide — strains, effects, and community reports.</p>
+<span class="btn">&#8594; Explore First Coast</span>
+</a>
+<a class="card ac-dt" href="https://x-peps.com/X-Peps/dte-botanicals-strain-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">DT</span></div><h3>DTE Botanicals</h3></div>
+<p>The full DTE strain guide — strains and extracts.</p>
+<span class="btn">&#8594; Explore DTE</span>
+</a>
+<a class="card ac-dr" href="https://x-peps.com/X-Peps/dte-nighttime-reds-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">DR</span></div><h3>DTE Nighttime Reds</h3></div>
+<p>The nighttime reds, carded and compared.</p>
+<span class="btn">&#8594; Explore DTE Reds</span>
+</a>
+<a class="card ac-ig" href="https://x-peps.com/X-Peps/imperial-green-dragon-d10-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">IG</span></div><h3>Imperial Green Dragon D10</h3></div>
+<p>DTE's Imperial Green Dragon D10 guide.</p>
+<span class="btn">&#8594; Explore Green Dragon</span>
+</a>
+<a class="card ac-gk" href="https://x-peps.com/X-Peps/gods-kratom-kingdom-guide.html">
+<div class="card-hdr"><div class="tile"><span class="mono">GK</span></div><h3>God's Kratom Kingdom</h3></div>
+<p>The newest vendor on the desk — full catalog, lab panel, and prices, carded.</p>
+<span class="btn">&#8594; Explore God's Kingdom</span>
+</a>
 </div>
 </section>
 
 <section>
-<div class="secbar"><img src="https://x-peps.com/btn-calc-holo.png" alt=""><h2>Tools</h2><span>Calculators and converters</span></div>
+<h2 class="section-title">Tools <span class="note">Calculators and converters</span></h2>
 <div class="grid">
-<a class="card" href="https://x-peps.com/admin-portal/extract-leaf-converter.html"><img src="https://x-peps.com/btn-calc-holo.png" alt=""><span><h3>Extract Leaf Converter</h3><p>What a dose of extract equals in plain leaf.</p></span></a>
+<a class="card ac-graphite" href="https://x-peps.com/admin-portal/extract-leaf-converter.html">
+<div class="card-hdr"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h13"/><path d="M14 4l3.5 3.5L14 11"/><path d="M20 16.5H7"/><path d="M10 13l-3.5 3.5L10 20"/></svg></div><h3>Extract Leaf Converter</h3></div>
+<p>What a dose of extract equals in plain leaf.</p>
+<span class="btn">&#8594; Explore the Converter</span>
+</a>
 </div>
 </section>
 </main>
@@ -208,8 +393,9 @@ table{max-width:100%}
 <div>Peptopia Health, LLC</div>
 <div class="ftr-email-line"><a href="mailto:Peptopia@x-peps.com?subject=From%20the%20Peptopia%20Health%20Website">Peptopia@x-peps.com</a></div>
 <div class="ficons">
-<a class="ftr-logo" href="https://x-peps.com/" title="Home" aria-label="Home"><img src="https://x-peps.com/logo-runner-only.png" alt="Peptopia Health &amp; Wellness"></a>
+<a class="ftr-logo" href="https://x-peps.com/" title="Home" aria-label="Home"><img src="https://x-peps.com/peptopia-logo.png" alt="Peptopia Health &amp; Wellness"></a>
 </div>
+<div class="version-line">Version 2026.12.13 · Created December 6, 2026</div>
 </footer>
 
 <script>
