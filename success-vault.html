@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Vault</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════════════
+           PDF DOCUMENT CENTER - Sapphire & Amber Theme - Sidebar Layout
+           ═══════════════════════════════════════════════════════════════════════════ */
+
+        :root {
+            --primary: #3B82F6;
+            --primary-light: #60A5FA;
+            --primary-dim: #1E40AF;
+            --secondary: #F59E0B;
+            --secondary-dim: #D97706;
+            --success: #22C55E;
+            --error: #EF4444;
+            --error-dim: #DC2626;
+            --accent: #8B5CF6;
+            --accent-dim: #7C3AED;
+
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-card: #334155;
+            --bg-input: #475569;
+
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+
+            --border-subtle: #475569;
+            --glow-primary: rgba(59, 130, 246, 0.4);
+            --glow-secondary: rgba(245, 158, 11, 0.4);
+
+            --sidebar-width: 280px;
+
+            /* Neon Palette Variables */
+            /* Row 1 */
+            --neon-electric-cyan: #02fdc0;
+            --neon-bubblegum-pink: #f578b3;
+            --neon-pale-turquoise: #60dced;
+            --neon-seafoam-green: #95f4b0;
+            --neon-orchid: #ba44cd;
+            --neon-vivid-purple: #9900ff;
+            --neon-royal-blue: #0046c2;
+            --neon-azure-blue: #006efe;
+            --neon-bright-teal: #07ebb2;
+            --neon-lime-green: #3fff00;
+
+            /* Row 2 - Highlights */
+            --neon-spring-green: #00ff66;
+            --neon-hot-pink: #ff0099;
+            --neon-sky-blue: #00ccff;
+            --neon-orange: #ff9900;
+            --neon-yellow: #e6ff00;
+
+            /* Row 3 - Accents */
+            --neon-red: #ff0033;
+            --neon-cyan: #00ffff;
+            --neon-amber: #ffbf00;
+            --neon-acid-green: #33ff00;
+            --neon-sunset-orange: #ff4d00;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* Main Layout */
+        .app-layout {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           SIDEBAR
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-right: 2px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Logo Section */
+        .sidebar-header {
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 10px var(--glow-primary));
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16pt;
+            font-weight: 700;
+            color: var(--secondary);
+            text-shadow: 0 0 20px var(--glow-secondary);
+        }
+
+        /* View Tabs */
+        .view-switcher {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .view-tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .view-tab {
+            flex: 1;
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 10px 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .view-tab:hover:not(.active) {
+            background: var(--bg-input);
+            color: var(--text-primary);
+        }
+
+        .view-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 10px var(--glow-primary);
+        }
+
+        /* Scrollable Menu Area */
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 0;
+        }
+
+        /* Accordion Sections */
+        .menu-section {
+            margin-bottom: 4px;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-header:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-left-color: var(--primary);
+        }
+
+        .menu-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-header-icon {
+            font-size: 1.1rem;
+        }
+
+        .menu-header-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .menu-header-title.accent {
+            color: var(--secondary);
+            text-shadow: 0 0 15px var(--glow-secondary);
+            font-size: 14pt;
+        }
+
+        .menu-header-arrow {
+            font-size: 10px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .menu-section.open .menu-header-arrow {
+            transform: rotate(180deg);
+        }
+
+        .menu-section.open .menu-header {
+            background: rgba(59, 130, 246, 0.1);
+            border-left-color: var(--primary);
+        }
+
+        .menu-content {
+            display: none;
+            padding: 8px 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-section.open .menu-content {
+            display: block;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px 10px 40px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary-light);
+        }
+
+        .menu-item-icon {
+            font-size: 0.95rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 8px 16px;
+        }
+
+        .menu-label {
+            padding: 8px 16px 4px 40px;
+            font-size: 12pt;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Subfolder Styles */
+        .menu-subfolder {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px 10px 40px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .menu-subfolder:hover {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--secondary);
+        }
+
+        .subfolder-icon {
+            font-size: 0.95rem;
+            transition: transform 0.2s ease;
+        }
+
+        .subfolder-title {
+            flex: 1;
+            font-weight: 700;
+        }
+
+        /* Custom folder colors - using neon palette with enhanced glow */
+        .folder-uworld .subfolder-title {
+            color: #ff4d6a;
+            text-shadow: 0 0 10px rgba(255, 77, 106, 0.7), 0 0 20px rgba(255, 77, 106, 0.4);
+        }
+
+        .folder-pharmacology .subfolder-title {
+            color: #ff66b3;
+            text-shadow: 0 0 10px rgba(255, 102, 179, 0.7), 0 0 20px rgba(255, 102, 179, 0.4);
+        }
+
+        .folder-study-guides .subfolder-title {
+            color: #bb66ff;
+            text-shadow: 0 0 10px rgba(187, 102, 255, 0.7), 0 0 20px rgba(187, 102, 255, 0.4);
+        }
+
+        .folder-cheat-sheets .subfolder-title {
+            color: #66ff66;
+            text-shadow: 0 0 10px rgba(102, 255, 102, 0.7), 0 0 20px rgba(102, 255, 102, 0.4);
+        }
+
+        .folder-question-banks .subfolder-title {
+            color: #66b3ff;
+            text-shadow: 0 0 10px rgba(102, 179, 255, 0.7), 0 0 20px rgba(102, 179, 255, 0.4);
+        }
+
+        .folder-private .subfolder-title {
+            color: #ffcc66;
+            text-shadow: 0 0 10px rgba(255, 204, 102, 0.7), 0 0 20px rgba(255, 204, 102, 0.4);
+        }
+
+        .folder-klimek .subfolder-title {
+            color: #ff66b3;
+            text-shadow: 0 0 10px rgba(255, 102, 179, 0.7), 0 0 20px rgba(255, 102, 179, 0.4);
+        }
+
+        .folder-saunders .subfolder-title {
+            color: #ff8866;
+            text-shadow: 0 0 10px rgba(255, 136, 102, 0.7), 0 0 20px rgba(255, 136, 102, 0.4);
+        }
+
+        .folder-beautiful-nursing .subfolder-title {
+            color: #ffb3d9;
+            text-shadow: 0 0 10px rgba(255, 179, 217, 0.7), 0 0 20px rgba(255, 179, 217, 0.4);
+        }
+
+        /* Neon Text Utility Classes */
+        .neon-sky-blue {
+            color: var(--neon-sky-blue);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 204, 255, 0.8);
+        }
+
+        .neon-yellow {
+            color: var(--neon-yellow);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(230, 255, 0, 0.8);
+        }
+
+        .neon-pale-turquoise {
+            color: var(--neon-pale-turquoise);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(96, 220, 237, 0.8);
+        }
+
+        .neon-hot-pink {
+            color: var(--neon-hot-pink);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 0, 153, 0.8);
+        }
+
+        .neon-electric-cyan {
+            color: var(--neon-electric-cyan);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(2, 253, 192, 0.8);
+        }
+
+        .neon-vivid-purple {
+            color: var(--neon-vivid-purple);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(153, 0, 255, 0.8);
+        }
+
+        .neon-red {
+            color: var(--neon-red);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 0, 51, 0.8);
+        }
+
+        .neon-acid-green {
+            color: var(--neon-acid-green);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(51, 255, 0, 0.8);
+        }
+
+        .neon-orange {
+            color: var(--neon-orange);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 153, 0, 0.8);
+        }
+
+        .neon-amber {
+            color: var(--neon-amber);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 191, 0, 0.8);
+        }
+
+        .neon-cyan {
+            color: var(--neon-cyan);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+        }
+
+        .neon-spring-green {
+            color: var(--neon-spring-green);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+        }
+
+        .neon-lime-green {
+            color: var(--neon-lime-green);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(63, 255, 0, 0.8);
+        }
+
+        .neon-bubblegum-pink {
+            color: var(--neon-bubblegum-pink);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(245, 120, 179, 0.8);
+        }
+
+        .neon-orchid {
+            color: var(--neon-orchid);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(186, 68, 205, 0.8);
+        }
+
+        .neon-azure-blue {
+            color: var(--neon-azure-blue);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 110, 254, 0.8);
+        }
+
+        .neon-bright-teal {
+            color: var(--neon-bright-teal);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(7, 235, 178, 0.8);
+        }
+
+        .neon-seafoam-green {
+            color: var(--neon-seafoam-green);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(149, 244, 176, 0.8);
+        }
+
+        .neon-royal-blue {
+            color: var(--neon-royal-blue);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 70, 194, 0.8);
+        }
+
+        .neon-sunset-orange {
+            color: var(--neon-sunset-orange);
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255, 77, 0, 0.8);
+        }
+
+        .neon-bright-pink {
+            color: #ffb3d9;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 179, 217, 0.7), 0 0 20px rgba(255, 179, 217, 0.4);
+        }
+
+        .subfolder-badge {
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        .subfolder-arrow {
+            font-size: 8px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .menu-subfolder.open .subfolder-arrow {
+            transform: rotate(90deg);
+        }
+
+        .subfolder-content {
+            display: none;
+            background: rgba(0, 0, 0, 0.15);
+            border-left: 2px solid var(--secondary);
+            margin-left: 48px;
+        }
+
+        .subfolder-content.open {
+            display: block;
+        }
+
+        .subfolder-item {
+            padding-left: 20px !important;
+        }
+
+        /* PDF Navigation Bar (below PDF) */
+        .pdf-nav {
+            display: none;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--primary);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            padding: 12px 16px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            white-space: nowrap;
+        }
+
+        .pdf-nav.visible {
+            display: flex;
+        }
+
+        .pdf-nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pdf-nav-btn:hover:not(:disabled) {
+            background: var(--primary-dim);
+            transform: scale(1.05);
+        }
+
+        .pdf-nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pdf-nav-page-info {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-card);
+            padding: 10px 16px;
+            border-radius: 20px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .pdf-nav-zoom-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .pdf-nav-zoom-btn:hover {
+            background: var(--accent-dim);
+            transform: scale(1.05);
+        }
+
+        .pdf-nav-zoom-level {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .pdf-nav-close-btn {
+            background: var(--error);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .pdf-nav-close-btn:hover {
+            background: var(--error-dim);
+            transform: scale(1.02);
+        }
+
+        /* PDF wrapper to contain canvas and nav */
+        .pdf-wrapper {
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        .pdf-page-container {
+            background: white;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow-primary);
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            display: block;
+        }
+
+        .pdf-wrapper .pdf-page-container {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .pdf-wrapper .pdf-nav {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px var(--glow-primary);
+        }
+
+        @media (max-width: 600px) {
+            .pdf-nav {
+                padding: 8px 10px;
+                gap: 6px;
+            }
+
+            .pdf-nav-btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+
+            .pdf-nav-page-info {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+                min-width: 60px;
+            }
+
+            .pdf-nav-zoom-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+
+            .pdf-nav-zoom-level {
+                font-size: 0.75rem;
+                min-width: 40px;
+            }
+
+            .pdf-nav-close-btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           MAIN CONTENT AREA
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .content-area {
+            flex: 1;
+            overflow: auto;
+            padding: 24px;
+        }
+
+        .pdf-canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            padding: 40px;
+        }
+
+        .upload-box {
+            background: var(--bg-card);
+            border: 3px dashed var(--border-subtle);
+            border-radius: 24px;
+            padding: 60px 50px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 40px var(--glow-primary);
+            transform: translateY(-4px);
+        }
+
+        .upload-box.dragover {
+            border-color: var(--secondary);
+            background: rgba(245, 158, 11, 0.1);
+            box-shadow: 0 0 40px var(--glow-secondary);
+        }
+
+        .upload-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 20px var(--glow-primary));
+        }
+
+        .upload-text {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-subtext {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--bg-card);
+            border-top-color: var(--primary);
+            border-right-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 24px;
+            color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* View Containers */
+        .view-container {
+            display: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        .view-container.active {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .password-modal.hidden {
+            display: none !important;
+        }
+
+        .password-dialog {
+            background: var(--bg-secondary);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow-primary);
+            text-align: center;
+        }
+
+        .password-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .password-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .password-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .password-input:focus {
+            border-color: var(--primary);
+        }
+
+        .password-input.error {
+            border-color: var(--error);
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .password-error-msg {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            min-height: 20px;
+        }
+
+        .password-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .password-btn.cancel {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+        }
+
+        .password-btn.cancel:hover {
+            background: var(--bg-input);
+            color: var(--text-primary);
+        }
+
+        .password-btn.submit {
+            background: var(--primary);
+            color: white;
+        }
+
+        .password-btn.submit:hover {
+            background: var(--primary-dim);
+        }
+
+        .protected-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            margin-left: 6px;
+            opacity: 0.7;
+        }
+
+        /* Help Modal */
+        .help-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .help-modal.hidden {
+            display: none !important;
+        }
+
+        .help-dialog {
+            background: var(--bg-secondary);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow-primary);
+        }
+
+        .help-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .help-icon {
+            font-size: 36px;
+        }
+
+        .help-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .help-section {
+            margin-bottom: 20px;
+        }
+
+        .help-section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 10px;
+        }
+
+        .help-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .help-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .help-list li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .help-list li:last-child {
+            border-bottom: none;
+        }
+
+        .help-list .key {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: center;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .help-close-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .help-close-btn:hover {
+            background: var(--primary-dim);
+        }
+
+        /* Mobile Sidebar Toggle */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--glow-primary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 999;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 998;
+            }
+
+            .sidebar-overlay.open {
+                display: block;
+            }
+
+            .content-area {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --sidebar-width: 260px;
+            }
+
+            .upload-box {
+                padding: 40px 30px;
+            }
+
+            .upload-icon {
+                font-size: 60px;
+            }
+
+            .upload-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Logo -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🏆</span>
+                    <span class="logo-text">Success Vault</span>
+                </div>
+            </div>
+
+            <!-- View Switcher -->
+            <div class="view-switcher">
+                <div class="view-tabs">
+                    <button class="view-tab active" id="library-tab" onclick="switchToLibrary()">📖 Library</button>
+                    <button class="view-tab" id="upload-tab" onclick="switchToUpload()">📤 Upload</button>
+                </div>
+            </div>
+
+            <!-- Scrollable Menu -->
+            <nav class="sidebar-menu">
+                <!-- Catalog Section -->
+                <div class="menu-section open">
+                    <div class="menu-header" onclick="toggleSection(this)">
+                        <div class="menu-header-left">
+                            <span class="menu-header-icon">📚</span>
+                            <span class="menu-header-title accent">CATALOG</span>
+                        </div>
+                        <span class="menu-header-arrow">▼</span>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-label">NCLEX</div>
+
+                        <!-- Study Guides Folder -->
+                        <div class="menu-subfolder folder-study-guides" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">Study Guides</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('nursing-bundle')">
+                                <span class="menu-item-icon">🤱</span> <span class="neon-cyan">Nursing Bundle</span>
+                            </div>
+                            <!-- Klimek Subfolder -->
+                            <div class="menu-subfolder folder-klimek" onclick="toggleSubfolder(this)" style="padding-left: 20px;">
+                                <span class="subfolder-icon">📁</span>
+                                <span class="subfolder-title">Klimek</span>
+                                <span class="subfolder-arrow">▶</span>
+                            </div>
+                            <div class="subfolder-content" style="margin-left: 20px;">
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('klimek-blue')">
+                                    <span class="menu-item-icon">📘</span> <span class="neon-sky-blue">Blue Book</span>
+                                </div>
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('klimek')">
+                                    <span class="menu-item-icon">📔</span> <span class="neon-yellow">Yellow Book</span>
+                                </div>
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('klimek-lecture')">
+                                    <span class="menu-item-icon">🧠</span> <span class="neon-spring-green">Lecture Guide</span>
+                                </div>
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('klimek-notes')">
+                                    <span class="menu-item-icon">🧠</span> <span class="neon-pale-turquoise">Full Notes</span>
+                                </div>
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('klimek-review')">
+                                    <span class="menu-item-icon">🧠</span> <span class="neon-royal-blue">Condensed Review</span>
+                                </div>
+                            </div>
+                            <!-- Saunders Subfolder -->
+                            <div class="menu-subfolder folder-saunders" onclick="toggleSubfolder(this)" style="padding-left: 20px;">
+                                <span class="subfolder-icon">📁</span>
+                                <span class="subfolder-title">Saunders</span>
+                                <span class="subfolder-arrow">▶</span>
+                            </div>
+                            <div class="subfolder-content" style="margin-left: 20px;">
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('saunders-comp')">
+                                    <span class="menu-item-icon">📙</span> <span class="neon-sunset-orange">Full Review</span>
+                                </div>
+                                <div class="menu-item subfolder-item" onclick="loadLibraryPDF('saunders-nclex')">
+                                    <span class="menu-item-icon">📙</span> <span class="neon-sunset-orange">NCLEX Guide</span>
+                                </div>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('archer-review')">
+                                <span class="menu-item-icon">🏹</span> <span class="neon-orchid">Archer Review</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('ncsbn-review')">
+                                <span class="menu-item-icon">📘</span> NCSBN Review
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('fundamentals')">
+                                <span class="menu-item-icon">📘</span> Fundamentals
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('roadmap')">
+                                <span class="menu-item-icon">🗺️</span> NCLEX Roadmap
+                            </div>
+                        </div>
+
+                        <!-- Beautiful Nursing Folder -->
+                        <div class="menu-subfolder folder-beautiful-nursing" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">Beautiful Nursing</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-abgs')">
+                                <span class="menu-item-icon">🩺</span>  <span class="neon-bright-pink">ABGs</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-pharm')">
+                                <span class="menu-item-icon">💊</span>  <span class="neon-bright-pink">Pharm</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-transfusions')">
+                                <span class="menu-item-icon">🩸</span>  <span class="neon-bright-pink">Transfusions</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-care-plans')">
+                                <span class="menu-item-icon">📋</span>  <span class="neon-bright-pink">Care Plans</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-concept-maps')">
+                                <span class="menu-item-icon">🗺️</span>  <span class="neon-bright-pink">Concept Maps</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-critical-care')">
+                                <span class="menu-item-icon">🏥</span>  <span class="neon-bright-pink">Critical Care</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-diabetes')">
+                                <span class="menu-item-icon">🍬</span>  <span class="neon-bright-pink">Diabetes</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-drug-fixes')">
+                                <span class="menu-item-icon">💉</span>  <span class="neon-bright-pink">Drug Fixes</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-head-toe')">
+                                <span class="menu-item-icon">👤</span>  <span class="neon-bright-pink">Head to Toe</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-iv-fluids')">
+                                <span class="menu-item-icon">💧</span>  <span class="neon-bright-pink">IV Fluids</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-color-packet')">
+                                <span class="menu-item-icon">🎨</span>  <span class="neon-bright-pink">Color Packet</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-maternal')">
+                                <span class="menu-item-icon">👶</span>  <span class="neon-bright-pink">Maternal</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-med-dose')">
+                                <span class="menu-item-icon">⚖️</span>  <span class="neon-bright-pink">Med Dosing</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-med-surg')">
+                                <span class="menu-item-icon">🏨</span>  <span class="neon-bright-pink">Med Surg</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-abbreviations')">
+                                <span class="menu-item-icon">📝</span>  <span class="neon-bright-pink">Abbreviations</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('bn-pharm-guide')">
+                                <span class="menu-item-icon">📖</span>  <span class="neon-bright-pink">Pharm Guide</span>
+                            </div>
+                        </div>
+
+                        <!-- UWorld Folder -->
+                        <div class="menu-subfolder folder-uworld" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">UWorld</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('uworld')">
+                                <span class="menu-item-icon">📕</span> <span class="neon-red">UWorld Review</span>
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('uworld-nclex')">
+                                <span class="menu-item-icon">📕</span> <span class="neon-red">UWorld Guide</span>
+                            </div>
+                        </div>
+
+                        <!-- Question Banks Folder -->
+                        <div class="menu-subfolder folder-question-banks" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">Question Banks</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('nclex-mastery')">
+                                <span class="menu-item-icon">🏆</span> NCLEX Mastery
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('pearson-prep')">
+                                <span class="menu-item-icon">📚</span> Pearson NCLEX Prep
+                            </div>
+                        </div>
+
+                        <!-- Cheat Sheets Folder -->
+                        <div class="menu-subfolder folder-cheat-sheets" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">Cheat Sheets</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('cram-sheet')">
+                                <span class="menu-item-icon">🧐</span> NCLEX Cram Sheet
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('nclex-bullets')">
+                                <span class="menu-item-icon">🧐</span> NCLEX Bullets
+                            </div>
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('picmonics-best')">
+                                <span class="menu-item-icon">🎨</span> Picmonic's Best
+                            </div>
+                        </div>
+
+                        <!-- Pharmacology Folder -->
+                        <div class="menu-subfolder folder-pharmacology" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">Pharmacology</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('hesi-pharm')">
+                                <span class="menu-item-icon">💊</span> HESI RN Exit - Pharm Guide
+                            </div>
+                        </div>
+
+                        <div class="menu-divider"></div>
+                        <div class="menu-label">Catalog Manager</div>
+                        <div class="menu-item" onclick="switchToUpload()">
+                            <span class="menu-item-icon">📤</span> Upload New PDF
+                        </div>
+
+                        <div class="menu-divider"></div>
+
+                        <!-- Private Folder -->
+                        <div class="menu-subfolder folder-private" onclick="toggleSubfolder(this)">
+                            <span class="subfolder-icon">📁</span>
+                            <span class="subfolder-title">Private</span>
+                            <span class="subfolder-badge">🔒</span>
+                            <span class="subfolder-arrow">▶</span>
+                        </div>
+                        <div class="subfolder-content">
+                            <div class="menu-item subfolder-item" onclick="loadLibraryPDF('career-plan')">
+                                <span class="menu-item-icon">📋</span> 5-Year Career Plan <span class="protected-badge">🔒</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div class="menu-section">
+                    <div class="menu-header" onclick="toggleSection(this)">
+                        <div class="menu-header-left">
+                            <span class="menu-header-icon">🔗</span>
+                            <span class="menu-header-title">Resources</span>
+                        </div>
+                        <span class="menu-header-arrow">▼</span>
+                    </div>
+                    <div class="menu-content">
+                        <a href="https://www.adobe.com/acrobat/online/pdf-reader.html" target="_blank" class="menu-item">
+                            <span class="menu-item-icon">🌐</span> Adobe PDF Reader
+                        </a>
+                        <a href="https://smallpdf.com/" target="_blank" class="menu-item">
+                            <span class="menu-item-icon">🛠️</span> SmallPDF Tools
+                        </a>
+                        <a href="https://www.ilovepdf.com/" target="_blank" class="menu-item">
+                            <span class="menu-item-icon">❤️</span> iLovePDF
+                        </a>
+                        <div class="menu-divider"></div>
+                        <div class="menu-label">Help</div>
+                        <div class="menu-item" onclick="showUserGuide()">
+                            <span class="menu-item-icon">❓</span> User Guide
+                        </div>
+                        <div class="menu-item" onclick="showKeyboardShortcuts()">
+                            <span class="menu-item-icon">⌨️</span> Keyboard Shortcuts
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="menu-section">
+                    <div class="menu-header" onclick="toggleSection(this)">
+                        <div class="menu-header-left">
+                            <span class="menu-header-icon">⚙️</span>
+                            <span class="menu-header-title">Settings</span>
+                        </div>
+                        <span class="menu-header-arrow">▼</span>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-label">Zoom Presets</div>
+                        <div class="menu-item" onclick="setDefaultZoom(0.75)">
+                            <span class="menu-item-icon">🔍</span> Zoom: 75%
+                        </div>
+                        <div class="menu-item" onclick="setDefaultZoom(1.0)">
+                            <span class="menu-item-icon">🔍</span> Zoom: 100%
+                        </div>
+                        <div class="menu-item" onclick="setDefaultZoom(1.25)">
+                            <span class="menu-item-icon">����</span> Zoom: 125%
+                        </div>
+                        <div class="menu-item" onclick="setDefaultZoom(1.5)">
+                            <span class="menu-item-icon">🔍</span> Zoom: 150%
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+        </aside>
+
+        <!-- Password Modal -->
+        <div class="password-modal hidden" id="password-modal">
+            <div class="password-dialog">
+                <div class="password-icon">🔒</div>
+                <div class="password-title">Protected Document</div>
+                <div class="password-subtitle" id="password-doc-name">Enter password to access this document</div>
+                <input type="password" class="password-input" id="password-input" placeholder="Enter password">
+                <div class="password-error-msg" id="password-error"></div>
+                <div class="password-buttons">
+                    <button class="password-btn cancel" id="password-cancel">Cancel</button>
+                    <button class="password-btn submit" id="password-submit">Unlock</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Guide Modal -->
+        <div class="help-modal hidden" id="user-guide-modal">
+            <div class="help-dialog">
+                <div class="help-header">
+                    <span class="help-icon">📖</span>
+                    <span class="help-title">User Guide</span>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">📚 Getting Started</div>
+                    <p class="help-text">Welcome to Success Vault! This application helps you organize and view your NCLEX study materials in one convenient place.</p>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">📂 Browsing Documents</div>
+                    <p class="help-text">Use the left sidebar to navigate your document library. Click on folder names to expand or collapse them. Click on any document to view it in the main panel.</p>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">📤 Uploading PDFs</div>
+                    <p class="help-text">Switch to the "Upload" tab to add your own PDF files. Drag and drop a file onto the upload area, or click to browse your device. Uploaded files are stored temporarily in your browser session.</p>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">🔍 Viewing & Navigation</div>
+                    <p class="help-text">Use the navigation bar below each PDF to move between pages, zoom in/out, or close the document. You can also use keyboard shortcuts for faster navigation.</p>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">🔒 Protected Documents</div>
+                    <p class="help-text">Some documents in the Private folder require a password to access. Enter the correct password when prompted to unlock and view these files.</p>
+                </div>
+
+                <button class="help-close-btn" onclick="hideUserGuide()">Got It!</button>
+            </div>
+        </div>
+
+        <!-- Keyboard Shortcuts Modal -->
+        <div class="help-modal hidden" id="shortcuts-modal">
+            <div class="help-dialog">
+                <div class="help-header">
+                    <span class="help-icon">⌨️</span>
+                    <span class="help-title">Keyboard Shortcuts</span>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">Page Navigation</div>
+                    <ul class="help-list">
+                        <li><span class="key">← ↑</span> Previous page</li>
+                        <li><span class="key">→ ↓</span> Next page</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">Zoom Controls</div>
+                    <ul class="help-list">
+                        <li><span class="key">+ =</span> Zoom in</li>
+                        <li><span class="key">−</span> Zoom out</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-section-title">Tips</div>
+                    <p class="help-text">• Use the Settings menu to set a default zoom level that applies to all documents.</p>
+                    <p class="help-text">• On mobile devices, use the navigation buttons below the PDF for easy control.</p>
+                </div>
+
+                <button class="help-close-btn" onclick="hideKeyboardShortcuts()">Close</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-area">
+                <!-- Library View -->
+                <div class="view-container active" id="library-view">
+                    <div class="loading" id="library-loading">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Select a document from the library</div>
+                    </div>
+                    <div class="pdf-wrapper hidden" id="library-pdf-content">
+                        <div class="pdf-page-container">
+                            <canvas class="pdf-canvas" id="library-canvas"></canvas>
+                        </div>
+                        <div class="pdf-nav visible" id="library-nav">
+                            <button class="pdf-nav-btn" id="library-prev-btn" disabled="">◀ Prev</button>
+                            <div class="pdf-nav-page-info" id="library-page-info">Page 0 of 0</div>
+                            <button class="pdf-nav-btn" id="library-next-btn" disabled="">Next ▶</button>
+                            <button class="pdf-nav-zoom-btn" id="library-zoom-out-btn">−</button>
+                            <span class="pdf-nav-zoom-level" id="library-zoom-level">100%</span>
+                            <button class="pdf-nav-zoom-btn" id="library-zoom-in-btn">+</button>
+                            <button class="pdf-nav-close-btn" id="library-close-btn">✕ Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload View -->
+                <div class="view-container" id="upload-view">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-box" id="upload-box">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">Drop PDF here or click to upload</div>
+                            <div class="upload-subtext">Supports PDF files • Stored in browser memory only</div>
+                        </div>
+                        <input type="file" id="file-input" accept=".pdf,application/pdf">
+                    </div>
+                    <div class="loading hidden" id="upload-loading">
+                        <div class="spinner"></div>
+                        <div class="loading-text">Loading PDF...</div>
+                    </div>
+                    <div class="pdf-wrapper hidden" id="upload-pdf-content">
+                        <div class="pdf-page-container">
+                            <canvas class="pdf-canvas" id="upload-canvas"></canvas>
+                        </div>
+                        <div class="pdf-nav visible" id="upload-nav">
+                            <button class="pdf-nav-btn" id="upload-prev-btn" disabled="">◀ Prev</button>
+                            <div class="pdf-nav-page-info" id="upload-page-info">Page 0 of 0</div>
+                            <button class="pdf-nav-btn" id="upload-next-btn" disabled="">Next ▶</button>
+                            <button class="pdf-nav-zoom-btn" id="upload-zoom-out-btn">−</button>
+                            <span class="pdf-nav-zoom-level" id="upload-zoom-level">100%</span>
+                            <button class="pdf-nav-zoom-btn" id="upload-zoom-in-btn">+</button>
+                            <button class="pdf-nav-close-btn" id="upload-close-btn">✕ Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Toggle Button -->
+        <button class="mobile-toggle" id="mobile-toggle">☰</button>
+    </div>
+
+    <script>
+        // Page load animation
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('loaded');
+        });
+
+        // PDF.js configuration
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        // Document Library - All permanent PDFs
+        const LIBRARY_DOCS = {
+            'career-plan': {
+                name: '5-Year Career Plan - David Carroll',
+                url: 'https://pfst.cf2.poecdn.net/base/application/7c68b458488f6441cf7b7e0449bb2019d72aeadad44671c3c9018ea8b098b0e9',
+                password: 'calteck'
+            },
+            'klimek': {
+                name: 'Klimek Yellow Book',
+                url: 'https://pfst.cf2.poecdn.net/base/application/6e08eb88cc0cd426c184abe7f43cb8595c1a89a377580f3f5045272aa96e56eb'
+            },
+            'saunders-comp': {
+                name: 'Saunders Comprehensive Review for NCLEX-RN',
+                url: 'https://pfst.cf2.poecdn.net/base/application/84aeeccb0543abd73a2766eb6517e610d2d4f135de2d6afff377a053038da739'
+            },
+            'saunders-nclex': {
+                name: 'Saunders NCLEX',
+                url: 'https://pfst.cf2.poecdn.net/base/application/d6a88d2b953e768a0c5e6abb451d168dd4050cadc3176f003dd7221ae1c7f197'
+            },
+            'uworld': {
+                name: 'UWorld Review',
+                url: 'https://pfst.cf2.poecdn.net/base/application/c69d8abe8e0eb14219c1181ed9fac7d93357a8169aa1b11991032449a793dfd9'
+            },
+            'fundamentals': {
+                name: 'Fundamentals',
+                url: 'https://pfst.cf2.poecdn.net/base/application/438a8723c552bf4f35b14ee2ae714defc21a148e2072e8024ea4c2662bcd58a5'
+            },
+            'ncsbn-review': {
+                name: 'NCSBN Review',
+                url: 'https://pfst.cf2.poecdn.net/base/application/5b6418be2560576b30fe1f56c96b83b11d0e4c525595981ff24748642e598a13'
+            },
+            'cram-sheet': {
+                name: 'NCLEX Cram Sheet',
+                url: 'https://pfst.cf2.poecdn.net/base/application/d68507a9c04b2382557622019dcc0da6d4f510caf2f98f907e3a8618c4ec7d8c'
+            },
+            'nclex-bullets': {
+                name: 'NCLEX Bullets',
+                url: 'https://pfst.cf2.poecdn.net/base/application/84ae39d76309ae3ac8f42db367b2ee250a048343ea9c43b747143f38b11b49e3'
+            },
+            'roadmap': {
+                name: 'NCLEX Roadmap',
+                url: 'https://pfst.cf2.poecdn.net/base/application/ab5783f163a4ec921205e07c61ed5cb57395a0ad88ce47be9b49af1601e34408'
+            },
+            'nclex-mastery': {
+                name: 'NCLEX Mastery',
+                url: 'https://pfst.cf2.poecdn.net/base/application/6a39aceef52bde7b152c850a4f1e27cff6f9206229810179eb26e9ce58f898c1'
+            },
+            'pearson-prep': {
+                name: 'Pearson NCLEX Prep',
+                url: 'https://pfst.cf2.poecdn.net/base/application/92c5aa17d6c2c2c0d896f28c94519e95d9ef75118d096809fb354c7f9088483d'
+            },
+            'klimek-notes': {
+                name: 'Klimek Notes',
+                url: 'https://pfst.cf2.poecdn.net/base/application/71a8030ba0c4389b85331ea8d1cda52b820e8a9eee01c42dd0fab633b6a89d15'
+            },
+            'uworld-nclex': {
+                name: 'UWorld NCLEX Review',
+                url: 'https://pfst.cf2.poecdn.net/base/application/bd49d4f2435878e80b9977dead393b7937eeb8d9e2d1eb8602a1e0aef7e3865d'
+            },
+            'klimek-review': {
+                name: 'Klimek Review',
+                url: 'https://pfst.cf2.poecdn.net/base/application/3e3e1d9c386e06240cd14cc44187c4326a3a3f13bbc31bc7060273adf7f5c9f8'
+            },
+            'picmonics-best': {
+                name: 'Picmonic\'s Best',
+                url: 'https://pfst.cf2.poecdn.net/base/application/3464f83ff48fe4681076b93e68366308f0abfe4ca0bd0f95a35c5601bd5f5732'
+            },
+            'hesi-pharm': {
+                name: 'HESI RN Exit - Pharm Guide',
+                url: 'https://pfst.cf2.poecdn.net/base/application/638abbf1f55486eb2f3acdf683f7f2bec4d6ae23e5cfee07ae1261352e4975ac'
+            },
+            'nursing-bundle': {
+                name: 'Nursing School Bundle',
+                url: 'https://pfst.cf2.poecdn.net/base/application/54d908016f5716c3f34847eaa85e028910abc04b0b1b3a30e3398dde45953fae'
+            },
+            'klimek-blue': {
+                name: 'Klimek Blue Book',
+                url: 'https://pfst.cf2.poecdn.net/base/application/bfca9b6724981324a2f3cdd0f52be798a58742f2e659872ab20b560921a9f415'
+            },
+            'klimek-lecture': {
+                name: 'Klimek Lecture Guide',
+                url: 'https://pfst.cf2.poecdn.net/base/application/e3dd4bf04eb3f7f5369c5b09527bc7f6086e8b448e16a505011737977f5b9bee'
+            },
+            'archer-review': {
+                name: 'Archer Review',
+                url: 'https://pfst.cf2.poecdn.net/base/application/e0d9c39b3592ec84d8b428b7a4c2e34c1b7e2634f557916ccfd4a96b4bd075f9'
+            },
+            'bn-abgs': {
+                name: 'ABGs',
+                url: 'https://pfst.cf2.poecdn.net/base/application/e7f155e73f773a61e939c4e1c6e5e1076bddc3b29790263354f73228b5fac77a'
+            },
+            'bn-pharm': {
+                name: 'Beautiful Nursing Pharm',
+                url: 'https://pfst.cf2.poecdn.net/base/application/1f07228bafc8df31f0dce1df592951e9e4564fdbbcb5e9fb6823650b70faacc4'
+            },
+            'bn-transfusions': {
+                name: 'Blood Transfusions',
+                url: 'https://pfst.cf2.poecdn.net/base/application/dc4b6f89e2edb44b58b7d0b94c226c359ad9289d546b6e82e2ffa19083adbfa5'
+            },
+            'bn-care-plans': {
+                name: 'Care Plan Guide',
+                url: 'https://pfst.cf2.poecdn.net/base/application/8273134aa2ebce73d37a5bc7821a5faa611800f747051501ac69ba876af8cab8'
+            },
+            'bn-concept-maps': {
+                name: 'Concept Map Organizer',
+                url: 'https://pfst.cf2.poecdn.net/base/application/40f43f61a2fed6d482507b8ba3959ecc7df89894c307a3f833501a4d2d0cb956'
+            },
+            'bn-critical-care': {
+                name: 'Critical Care',
+                url: 'https://pfst.cf2.poecdn.net/base/application/5d1db301908a1885db084e8e1354284e58d017a8a743f774304cd4e58a56d5a5'
+            },
+            'bn-diabetes': {
+                name: 'Diabetes',
+                url: 'https://pfst.cf2.poecdn.net/base/application/4a34c45979480de5660f31d027b32e8d1304b6188f633ebf2c878dcc3bda8947'
+            },
+            'bn-drug-fixes': {
+                name: 'Drug Prefixes & Suffixes',
+                url: 'https://pfst.cf2.poecdn.net/base/application/5c895a8e019c6ffaa5b8f868953f15183156380cfd988d2ecadef9c4915c06b0'
+            },
+            'bn-head-toe': {
+                name: 'Head To Toe',
+                url: 'https://pfst.cf2.poecdn.net/base/application/6d5d70f321eafe318647b6a063b9a09bc853e2f5c92ac35e585e9be3f695d45c'
+            },
+            'bn-iv-fluids': {
+                name: 'IV Fluids',
+                url: 'https://pfst.cf2.poecdn.net/base/application/3633a391dffb5aa950fd57d2703a7ec101478a987230632588a335fbe7d9828c'
+            },
+            'bn-color-packet': {
+                name: 'Learn and Color Packet',
+                url: 'https://pfst.cf2.poecdn.net/base/application/a9b6d8fa99f28d2a63b40092596e18dce64814a01b6bbca35e9c84fb54d9406c'
+            },
+            'bn-maternal': {
+                name: 'Maternal Newborn',
+                url: 'https://pfst.cf2.poecdn.net/base/application/fef40d503209d0e9fe85b143f54558a218cf3ee41aef18a073dd0f52d39a92b8'
+            },
+            'bn-med-dose': {
+                name: 'Med Dose',
+                url: 'https://pfst.cf2.poecdn.net/base/application/64a57211531eee68da7b4c97d877e146c268c70f49fb4d61f420229a4b98bb40'
+            },
+            'bn-med-surg': {
+                name: 'Med Surg',
+                url: 'https://pfst.cf2.poecdn.net/base/application/d6d1e09f935a1e93410a8ecb20f693583cb835cc2b7e5bd233d73de7f272c116'
+            },
+            'bn-abbreviations': {
+                name: 'Medical Abbreviations',
+                url: 'https://pfst.cf2.poecdn.net/base/application/aafda5e665848f8f0cd9277abd588e186c5cccf7424eb901accbb7f4816692f1'
+            },
+            'bn-pharm-guide': {
+                name: 'Pharm Guide',
+                url: 'https://pfst.cf2.poecdn.net/base/application/4a6d88828e3a39a8a2cefde769bfb875ebbbad8b66a2c80f92eacdda9ea6d8bf'
+            }
+        };
+
+        // Current active view and state
+        let activeView = 'library';
+        let currentLibraryDocId = 'career-plan';
+        const state = {
+            library: { pdfDoc: null, currentPage: 1, totalPages: 0, scale: 1.0, rendering: false, docName: '' },
+            upload: { pdfDoc: null, currentPage: 1, totalPages: 0, scale: 1.0, rendering: false, docName: '' }
+        };
+
+        // DOM Elements
+        const elements = {
+            libraryView: document.getElementById('library-view'),
+            uploadView: document.getElementById('upload-view'),
+            libraryTab: document.getElementById('library-tab'),
+            uploadTab: document.getElementById('upload-tab'),
+            libraryLoading: document.getElementById('library-loading'),
+            libraryPdfContent: document.getElementById('library-pdf-content'),
+            libraryCanvas: document.getElementById('library-canvas'),
+            uploadArea: document.getElementById('upload-area'),
+            uploadBox: document.getElementById('upload-box'),
+            uploadLoading: document.getElementById('upload-loading'),
+            uploadPdfContent: document.getElementById('upload-pdf-content'),
+            uploadCanvas: document.getElementById('upload-canvas'),
+            fileInput: document.getElementById('file-input'),
+            sidebar: document.getElementById('sidebar'),
+            sidebarOverlay: document.getElementById('sidebar-overlay'),
+            mobileToggle: document.getElementById('mobile-toggle'),
+            passwordModal: document.getElementById('password-modal'),
+            passwordInput: document.getElementById('password-input'),
+            passwordError: document.getElementById('password-error'),
+            passwordDocName: document.getElementById('password-doc-name'),
+            passwordCancel: document.getElementById('password-cancel'),
+            passwordSubmit: document.getElementById('password-submit'),
+            libraryPrevBtn: document.getElementById('library-prev-btn'),
+            libraryNextBtn: document.getElementById('library-next-btn'),
+            libraryPageInfo: document.getElementById('library-page-info'),
+            libraryZoomInBtn: document.getElementById('library-zoom-in-btn'),
+            libraryZoomOutBtn: document.getElementById('library-zoom-out-btn'),
+            libraryZoomLevel: document.getElementById('library-zoom-level'),
+            libraryCloseBtn: document.getElementById('library-close-btn'),
+            uploadPrevBtn: document.getElementById('upload-prev-btn'),
+            uploadNextBtn: document.getElementById('upload-next-btn'),
+            uploadPageInfo: document.getElementById('upload-page-info'),
+            uploadZoomInBtn: document.getElementById('upload-zoom-in-btn'),
+            uploadZoomOutBtn: document.getElementById('upload-zoom-out-btn'),
+            uploadZoomLevel: document.getElementById('upload-zoom-level'),
+            uploadCloseBtn: document.getElementById('upload-close-btn')
+        };
+
+        // Track pending password-protected document
+        let pendingPasswordDoc = null;
+
+        const libraryCtx = elements.libraryCanvas.getContext('2d');
+        const uploadCtx = elements.uploadCanvas.getContext('2d');
+
+        // Toggle Menu Sections
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('open');
+        }
+
+        // Toggle Subfolder
+        function toggleSubfolder(subfolder) {
+            subfolder.classList.toggle('open');
+            const content = subfolder.nextElementSibling;
+            if (content && content.classList.contains('subfolder-content')) {
+                content.classList.toggle('open');
+                // Update folder icon
+                const icon = subfolder.querySelector('.subfolder-icon');
+                if (subfolder.classList.contains('open')) {
+                    icon.textContent = '📂';
+                } else {
+                    icon.textContent = '📁';
+                }
+            }
+        }
+
+        // Mobile Sidebar Toggle
+        elements.mobileToggle.addEventListener('click', () => {
+            elements.sidebar.classList.toggle('open');
+            elements.sidebarOverlay.classList.toggle('open');
+        });
+
+        elements.sidebarOverlay.addEventListener('click', () => {
+            elements.sidebar.classList.remove('open');
+            elements.sidebarOverlay.classList.remove('open');
+        });
+
+        // View Switching
+        function switchToLibrary() {
+            activeView = 'library';
+            elements.libraryView.classList.add('active');
+            elements.uploadView.classList.remove('active');
+            elements.libraryTab.classList.add('active');
+            elements.uploadTab.classList.remove('active');
+            updateControlsUI();
+            closeMobileSidebar();
+        }
+
+        function switchToUpload() {
+            activeView = 'upload';
+            elements.uploadView.classList.add('active');
+            elements.libraryView.classList.remove('active');
+            elements.uploadTab.classList.add('active');
+            elements.libraryTab.classList.remove('active');
+            updateControlsUI();
+            closeMobileSidebar();
+        }
+
+        function closeMobileSidebar() {
+            elements.sidebar.classList.remove('open');
+            elements.sidebarOverlay.classList.remove('open');
+        }
+
+        // Update Controls UI
+        function updateControlsUI() {
+            const currentState = state[activeView];
+            if (currentState.pdfDoc) {
+                // Update inline PDF nav for current view
+                if (activeView === 'library') {
+                    elements.libraryPageInfo.textContent = `Page ${currentState.currentPage} of ${currentState.totalPages}`;
+                    elements.libraryPrevBtn.disabled = currentState.currentPage <= 1;
+                    elements.libraryNextBtn.disabled = currentState.currentPage >= currentState.totalPages;
+                    elements.libraryZoomLevel.textContent = Math.round(currentState.scale * 100) + '%';
+                } else {
+                    elements.uploadPageInfo.textContent = `Page ${currentState.currentPage} of ${currentState.totalPages}`;
+                    elements.uploadPrevBtn.disabled = currentState.currentPage <= 1;
+                    elements.uploadNextBtn.disabled = currentState.currentPage >= currentState.totalPages;
+                    elements.uploadZoomLevel.textContent = Math.round(currentState.scale * 100) + '%';
+                }
+            }
+        }
+
+        // Set Default Zoom
+        function setDefaultZoom(zoomValue) {
+            state.library.scale = zoomValue;
+            state.upload.scale = zoomValue;
+            // Update zoom level displays
+            elements.libraryZoomLevel.textContent = Math.round(zoomValue * 100) + '%';
+            elements.uploadZoomLevel.textContent = Math.round(zoomValue * 100) + '%';
+            if (state.library.pdfDoc) renderPage('library');
+            if (state.upload.pdfDoc) renderPage('upload');
+            closeMobileSidebar();
+        }
+
+        // Render Page
+        async function renderPage(viewType) {
+            const currentState = state[viewType];
+            const canvas = viewType === 'library' ? elements.libraryCanvas : elements.uploadCanvas;
+            const ctx = viewType === 'library' ? libraryCtx : uploadCtx;
+
+            if (currentState.rendering || !currentState.pdfDoc) return;
+            currentState.rendering = true;
+
+            try {
+                const page = await currentState.pdfDoc.getPage(currentState.currentPage);
+                const viewport = page.getViewport({ scale: currentState.scale });
+
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+            } catch (error) {
+                console.error('Error rendering page:', JSON.stringify(error));
+            }
+
+            currentState.rendering = false;
+            if (viewType === activeView) updateControlsUI();
+        }
+
+        // Calculate scale to display PDF at standard letter size (8.5 x 11 inches)
+        async function calculateStandardPageScale(pdfDoc) {
+            try {
+                const page = await pdfDoc.getPage(1);
+                const defaultViewport = page.getViewport({ scale: 1.0 });
+
+                // Standard letter size: 8.5 x 11 inches
+                // At 96 DPI (common screen resolution): 816 x 1056 pixels
+                // PDF points are at 72 DPI, so 11 inches = 792 points
+                const standardLetterHeightPx = 1056; // 11 inches at 96 DPI
+
+                // Calculate the scale needed to display at standard letter height
+                const optimalScale = standardLetterHeightPx / defaultViewport.height;
+
+                // Clamp between 0.5 and 3.0 (our zoom limits)
+                return Math.max(0.5, Math.min(3.0, optimalScale));
+            } catch (error) {
+                console.error('Error calculating standard page scale:', JSON.stringify(error));
+                return 1.0; // Default fallback
+            }
+        }
+
+        // Show Password Modal
+        function showPasswordModal(docId) {
+            const doc = LIBRARY_DOCS[docId];
+            pendingPasswordDoc = docId;
+            elements.passwordDocName.textContent = 'Enter password to access: ' + doc.name;
+            elements.passwordInput.value = '';
+            elements.passwordError.textContent = '';
+            elements.passwordInput.classList.remove('error');
+            elements.passwordModal.classList.remove('hidden');
+            setTimeout(() => elements.passwordInput.focus(), 100);
+        }
+
+        // Hide Password Modal
+        function hidePasswordModal() {
+            elements.passwordModal.classList.add('hidden');
+            pendingPasswordDoc = null;
+            elements.passwordInput.value = '';
+            elements.passwordError.textContent = '';
+            elements.passwordInput.classList.remove('error');
+        }
+
+        // Validate Password and Load Document
+        function validatePassword() {
+            const doc = LIBRARY_DOCS[pendingPasswordDoc];
+            const enteredPassword = elements.passwordInput.value;
+
+            if (enteredPassword === doc.password) {
+                hidePasswordModal();
+                loadLibraryPDFDirect(pendingPasswordDoc);
+            } else {
+                elements.passwordError.textContent = 'Incorrect password. Please try again.';
+                elements.passwordInput.classList.add('error');
+                elements.passwordInput.value = '';
+                elements.passwordInput.focus();
+                setTimeout(() => elements.passwordInput.classList.remove('error'), 400);
+            }
+        }
+
+        // Password Modal Event Listeners
+        elements.passwordCancel.addEventListener('click', hidePasswordModal);
+        elements.passwordSubmit.addEventListener('click', validatePassword);
+        elements.passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                validatePassword();
+            } else if (e.key === 'Escape') {
+                hidePasswordModal();
+            }
+        });
+
+        // Help Modal Functions
+        function showUserGuide() {
+            document.getElementById('user-guide-modal').classList.remove('hidden');
+            closeMobileSidebar();
+        }
+
+        function hideUserGuide() {
+            document.getElementById('user-guide-modal').classList.add('hidden');
+        }
+
+        function showKeyboardShortcuts() {
+            document.getElementById('shortcuts-modal').classList.remove('hidden');
+            closeMobileSidebar();
+        }
+
+        function hideKeyboardShortcuts() {
+            document.getElementById('shortcuts-modal').classList.add('hidden');
+        }
+
+        // Close help modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideUserGuide();
+                hideKeyboardShortcuts();
+            }
+        });
+
+        // Load Library PDF (checks for password first)
+        function loadLibraryPDF(docId = 'career-plan') {
+            const doc = LIBRARY_DOCS[docId];
+            if (!doc) {
+                console.error('Document not found:', docId);
+                return;
+            }
+
+            // Check if document is password protected
+            if (doc.password) {
+                showPasswordModal(docId);
+                return;
+            }
+
+            // No password required, load directly
+            loadLibraryPDFDirect(docId);
+        }
+
+        // Load Library PDF Directly (after password check)
+        async function loadLibraryPDFDirect(docId) {
+            const doc = LIBRARY_DOCS[docId];
+
+            currentLibraryDocId = docId;
+            switchToLibrary();
+            elements.libraryLoading.classList.remove('hidden');
+            elements.libraryPdfContent.classList.add('hidden');
+
+            // Reset loading state display
+            elements.libraryLoading.innerHTML = '<div class="spinner"></div><div class="loading-text">Loading ' + doc.name + '...</div>';
+
+            try {
+                const response = await fetch(doc.url);
+                const arrayBuffer = await response.arrayBuffer();
+                state.library.pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                state.library.totalPages = state.library.pdfDoc.numPages;
+                state.library.currentPage = 1;
+                state.library.docName = doc.name;
+
+                // Calculate scale for standard letter size (8.5 x 11 inches)
+                state.library.scale = await calculateStandardPageScale(state.library.pdfDoc);
+
+                elements.libraryLoading.classList.add('hidden');
+                elements.libraryPdfContent.classList.remove('hidden');
+
+                renderPage('library');
+                updateControlsUI();
+            } catch (error) {
+                console.error('Error loading library PDF:', JSON.stringify(error));
+                elements.libraryLoading.innerHTML = '<span style="color: var(--error);">Error loading PDF</span>';
+            }
+        }
+
+        // Upload File Handlers
+        elements.uploadBox.addEventListener('click', () => elements.fileInput.click());
+
+        elements.uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            elements.uploadBox.classList.add('dragover');
+        });
+
+        elements.uploadBox.addEventListener('dragleave', () => {
+            elements.uploadBox.classList.remove('dragover');
+        });
+
+        elements.uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            elements.uploadBox.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type === 'application/pdf') {
+                loadUploadPDF(file);
+            }
+        });
+
+        elements.fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) loadUploadPDF(file);
+        });
+
+        // Load Uploaded PDF
+        async function loadUploadPDF(file) {
+            elements.uploadArea.classList.add('hidden');
+            elements.uploadLoading.classList.remove('hidden');
+            elements.uploadPdfContent.classList.add('hidden');
+
+            const filename = file.name.replace('.pdf', '');
+
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                state.upload.pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                state.upload.totalPages = state.upload.pdfDoc.numPages;
+                state.upload.currentPage = 1;
+                state.upload.docName = filename;
+
+                // Calculate scale for standard letter size (8.5 x 11 inches)
+                state.upload.scale = await calculateStandardPageScale(state.upload.pdfDoc);
+
+                elements.uploadLoading.classList.add('hidden');
+                elements.uploadPdfContent.classList.remove('hidden');
+
+                renderPage('upload');
+                updateControlsUI();
+            } catch (error) {
+                console.error('Error loading uploaded PDF:', JSON.stringify(error));
+                elements.uploadLoading.classList.add('hidden');
+                elements.uploadArea.classList.remove('hidden');
+            }
+        }
+
+        // Inline PDF Navigation Controls - Library
+        elements.libraryPrevBtn.addEventListener('click', () => {
+            if (state.library.currentPage > 1) {
+                state.library.currentPage--;
+                renderPage('library');
+            }
+        });
+
+        elements.libraryNextBtn.addEventListener('click', () => {
+            if (state.library.currentPage < state.library.totalPages) {
+                state.library.currentPage++;
+                renderPage('library');
+            }
+        });
+
+        // Inline PDF Navigation Controls - Upload
+        elements.uploadPrevBtn.addEventListener('click', () => {
+            if (state.upload.currentPage > 1) {
+                state.upload.currentPage--;
+                renderPage('upload');
+            }
+        });
+
+        elements.uploadNextBtn.addEventListener('click', () => {
+            if (state.upload.currentPage < state.upload.totalPages) {
+                state.upload.currentPage++;
+                renderPage('upload');
+            }
+        });
+
+        // Inline PDF Zoom Controls - Library
+        elements.libraryZoomInBtn.addEventListener('click', () => {
+            if (state.library.scale < 3) {
+                state.library.scale += 0.25;
+                elements.libraryZoomLevel.textContent = Math.round(state.library.scale * 100) + '%';
+                renderPage('library');
+            }
+        });
+
+        elements.libraryZoomOutBtn.addEventListener('click', () => {
+            if (state.library.scale > 0.5) {
+                state.library.scale -= 0.25;
+                elements.libraryZoomLevel.textContent = Math.round(state.library.scale * 100) + '%';
+                renderPage('library');
+            }
+        });
+
+        // Inline PDF Zoom Controls - Upload
+        elements.uploadZoomInBtn.addEventListener('click', () => {
+            if (state.upload.scale < 3) {
+                state.upload.scale += 0.25;
+                elements.uploadZoomLevel.textContent = Math.round(state.upload.scale * 100) + '%';
+                renderPage('upload');
+            }
+        });
+
+        elements.uploadZoomOutBtn.addEventListener('click', () => {
+            if (state.upload.scale > 0.5) {
+                state.upload.scale -= 0.25;
+                elements.uploadZoomLevel.textContent = Math.round(state.upload.scale * 100) + '%';
+                renderPage('upload');
+            }
+        });
+
+        // Inline PDF Close Buttons
+        elements.libraryCloseBtn.addEventListener('click', () => {
+            state.library.pdfDoc = null;
+            state.library.currentPage = 1;
+            state.library.totalPages = 0;
+            state.library.scale = 1.0;
+            state.library.docName = '';
+            elements.libraryPdfContent.classList.add('hidden');
+            elements.libraryLoading.classList.remove('hidden');
+            elements.libraryLoading.innerHTML = '<div class="upload-icon">📄</div><div class="upload-text">Select a document from the library</div>';
+            libraryCtx.clearRect(0, 0, elements.libraryCanvas.width, elements.libraryCanvas.height);
+            updateControlsUI();
+        });
+
+        elements.uploadCloseBtn.addEventListener('click', () => {
+            state.upload.pdfDoc = null;
+            state.upload.currentPage = 1;
+            state.upload.totalPages = 0;
+            state.upload.scale = 1.0;
+            state.upload.docName = '';
+            elements.uploadPdfContent.classList.add('hidden');
+            elements.uploadArea.classList.remove('hidden');
+            elements.fileInput.value = '';
+            uploadCtx.clearRect(0, 0, elements.uploadCanvas.width, elements.uploadCanvas.height);
+            updateControlsUI();
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            const currentState = state[activeView];
+            if (!currentState.pdfDoc) return;
+
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                if (activeView === 'library') {
+                    elements.libraryPrevBtn.click();
+                } else {
+                    elements.uploadPrevBtn.click();
+                }
+            } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                if (activeView === 'library') {
+                    elements.libraryNextBtn.click();
+                } else {
+                    elements.uploadNextBtn.click();
+                }
+            } else if (e.key === '+' || e.key === '=') {
+                if (activeView === 'library') {
+                    elements.libraryZoomInBtn.click();
+                } else {
+                    elements.uploadZoomInBtn.click();
+                }
+            } else if (e.key === '-') {
+                if (activeView === 'library') {
+                    elements.libraryZoomOutBtn.click();
+                } else {
+                    elements.uploadZoomOutBtn.click();
+                }
+            }
+        });
+
+        // Initialize - show default welcome view (no PDF loaded)
+        // User must select a document from the library
+    </script>
+
+
+
+</body></html>
+
