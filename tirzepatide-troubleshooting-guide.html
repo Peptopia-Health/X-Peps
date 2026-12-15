@@ -12,10 +12,14 @@
 body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;padding:26px 14px 44px}
 .wrap{max-width:860px;margin:0 auto}
 h1,h2,h3{font-family:'Outfit',sans-serif}
-.title-card{background:linear-gradient(135deg,#9000F5,#06B6D4);border-radius:18px;padding:26px 26px 22px;color:#fff}
-.title-card .kick{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;opacity:.9}
-.title-card h1{font-size:31px;font-weight:800;line-height:1.2;margin:6px 0 8px}
-.title-card p{font-size:15.5px;line-height:1.55;max-width:640px}
+.title-card{background:#fff;border:2px solid var(--purple);border-radius:18px;padding:24px 26px 20px}
+.title-card .kick{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--cyan-d)}
+.title-card h1{font-size:30px;font-weight:800;line-height:1.22;margin:6px 0 8px;color:var(--ink)}
+.title-card h1 .accent{color:var(--purple)}
+.title-card p{font-size:15.5px;line-height:1.55;max-width:640px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:flex;align-items:center;gap:7px;background:#F8FAFF;border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 6px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13.5px}
+.chip i{font-style:normal;width:23px;height:23px;border-radius:50%;background:var(--purple);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:16px}
 .card h2{font-size:21px;font-weight:800;color:var(--purple);display:flex;align-items:center;gap:10px;line-height:1.25}
 .card h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
@@ -49,15 +53,22 @@ tr.hl td{background:#F3E8FF;font-weight:700}
 .check li{padding:5px 0 5px 32px;position:relative}
 .check li::before{content:"✓";position:absolute;left:2px;top:3px;width:21px;height:21px;border-radius:6px;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .small{font-size:13px;color:var(--muted);line-height:1.55}
-@media(max-width:560px){.err-grid{grid-template-columns:1fr}.title-card h1{font-size:25px}}
+@media(max-width:560px){.err-grid{grid-template-columns:1fr}.title-card h1{font-size:24px}.title-card{padding:18px 18px 15px}.card{padding:16px 15px}.card h2{font-size:18.5px}table{font-size:13.5px}th,td{padding:6px 6px}body{padding:16px 9px 34px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="title-card">
   <div class="kick">Follow-Up Guide</div>
-  <h1>On Tirzepatide and Not Seeing Results?</h1>
-  <p>Tirzepatide works — but it works on a schedule, at the right dose, mixed the right way, and alongside habits that let it do its job. When results stall, it is almost never random. Work through the five reasons below, in order. Most people find theirs in #1 or #2.</p>
+  <h1>Tirzepatide <span class="accent">Not Working?</span></h1>
+  <p>Five reasons results stall — and the fix for each. Most people find theirs in #1 or #2.</p>
+  <div class="chips">
+    <span class="chip"><i>1</i> Dose</span>
+    <span class="chip"><i>2</i> Mixing</span>
+    <span class="chip"><i>3</i> Time</span>
+    <span class="chip"><i>4</i> Food</span>
+    <span class="chip"><i>5</i> Biology</span>
+  </div>
 </div>
 
 <div class="card">
@@ -65,14 +76,14 @@ tr.hl td{background:#F3E8FF;font-weight:700}
   <p class="lede">Tirzepatide is a staircase, not a switch. The starting doses are <b>acclimation doses</b> — they exist to get your body used to the medicine, not to produce maximum loss. Many people see little change at 2.5 mg or 5 mg and wrongly conclude the medicine "doesn't work for them." The full schedule runs to <b>16 mg per week</b>, and the strongest results in studies came at the top of the staircase, months in.</p>
   <div class="fig"><svg viewBox="0 0 780 240" style="width:100%;height:auto" role="img" aria-label="Titration staircase rising to 16 milligrams"><rect x="45" y="156" width="93" height="49" rx="6" fill="#9000F5"/><text x="92" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">2.5 mg</text><text x="92" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 1–4</text><rect x="146" y="134" width="93" height="71" rx="6" fill="#9000F5"/><text x="192" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">5 mg</text><text x="192" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 5–8</text><rect x="247" y="111" width="93" height="94" rx="6" fill="#9000F5"/><text x="294" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">7.5 mg</text><text x="294" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 9–12</text><rect x="348" y="88" width="93" height="117" rx="6" fill="#9000F5"/><text x="394" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">10 mg</text><text x="394" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 13–16</text><rect x="449" y="66" width="93" height="139" rx="6" fill="#9000F5"/><text x="496" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">12.5 mg</text><text x="496" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 17–20</text><rect x="550" y="43" width="93" height="162" rx="6" fill="#9000F5"/><text x="596" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">15 mg</text><text x="596" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 21–24</text><rect x="651" y="34" width="93" height="171" rx="6" fill="#FF85E1"/><text x="698" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">16 mg</text><text x="698" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 25+</text><line x1="40" y1="205" x2="770" y2="205" stroke="#CBD5E1" stroke-width="2"/></svg><div class="cap">The full titration staircase. Each step lasts at least 4 weeks — your body needs the full step before the next one.</div></div>
   <table>
-    <tr><th>Timeline</th><th>Weekly Dose</th><th>Phase</th><th>Goal / Notes</th></tr>
-    <tr><td>Weeks 1–4</td><td>2.5 mg</td><td>Initiation</td><td>Acclimate the body. Little loss is normal here.</td></tr>
-    <tr><td>Weeks 5–8</td><td>5.0 mg</td><td>Therapeutic</td><td>First therapeutic dose. Evaluate GI tolerance before increasing.</td></tr>
-    <tr><td>Weeks 9–12</td><td>7.5 mg</td><td>Therapeutic</td><td>Continue if 5 mg efficacy wanes and tolerance is good.</td></tr>
-    <tr><td>Weeks 13–16</td><td>10.0 mg</td><td>Therapeutic</td><td>Where most people see the curve bend downward.</td></tr>
-    <tr><td>Weeks 17–20</td><td>12.5 mg</td><td>Advanced</td><td>For plateaus at 10 mg with good tolerance.</td></tr>
-    <tr><td>Weeks 21–24</td><td>15.0 mg</td><td>Advanced</td><td>Near-maximum effect for most users.</td></tr>
-    <tr class="hl"><td>Weeks 25+</td><td>16.0 mg</td><td>Maximum</td><td>The top of the schedule. Only step up if the dose below is tolerated well.</td></tr>
+    <tr><th>Weeks</th><th>Dose</th><th>Notes</th></tr>
+    <tr><td>1–4</td><td><b>2.5 mg</b></td><td>Initiation. Acclimate the body — little loss is normal here.</td></tr>
+    <tr><td>5–8</td><td><b>5.0 mg</b></td><td>First therapeutic dose. Check GI tolerance before increasing.</td></tr>
+    <tr><td>9–12</td><td><b>7.5 mg</b></td><td>Continue if 5 mg efficacy wanes and tolerance is good.</td></tr>
+    <tr><td>13–16</td><td><b>10.0 mg</b></td><td>Where most people see the curve bend downward.</td></tr>
+    <tr><td>17–20</td><td><b>12.5 mg</b></td><td>For plateaus at 10 mg with good tolerance.</td></tr>
+    <tr><td>21–24</td><td><b>15.0 mg</b></td><td>Near-maximum effect for most users.</td></tr>
+    <tr class="hl"><td>25+</td><td><b>16.0 mg</b></td><td>Maximum. Only step up if the dose below is tolerated well.</td></tr>
   </table>
   <h3>What to do</h3>
   <ol class="steps">
@@ -107,11 +118,14 @@ tr.hl td{background:#F3E8FF;font-weight:700}
     <li><b>Inject &amp; dissolve.</b> Pierce the peptide vial and angle the needle so the water drips slowly <b>down the glass wall</b> — never spray it directly onto the powder.</li>
     <li><b>Swirl gently.</b> NEVER SHAKE. Roll the vial between your fingers until the solution is completely clear. Refrigerate immediately (36–46°F), keep it dark, and discard 28 days after mixing.</li>
   </ol>
-  <h3>The dose table — 1 mg per 10 units</h3>
+  <h3>Your dose in syringe units</h3>
+  <p>Both standard mixes — <b>10 mg vial + 1 mL</b> and <b>30 mg vial + 3 mL</b> — give the same concentration, so one table covers both:</p>
   <table>
-    <tr><th>Vial</th><th>BAC Water</th><th>2.5 mg</th><th>5 mg</th><th>7.5 mg</th><th>10 mg</th><th>12.5 mg</th><th>15 mg</th><th>16 mg</th></tr>
-    <tr><td>10 mg</td><td>1 mL</td><td>25 u</td><td>50 u</td><td>75 u</td><td>100 u</td><td>125 u</td><td>150 u</td><td>160 u</td></tr>
-    <tr><td>30 mg</td><td>3 mL</td><td>25 u</td><td>50 u</td><td>75 u</td><td>100 u</td><td>125 u</td><td>150 u</td><td>160 u</td></tr>
+    <tr><th>Dose</th><th>Draw to</th><th>Dose</th><th>Draw to</th></tr>
+    <tr><td><b>2.5 mg</b></td><td>25 units</td><td><b>10 mg</b></td><td>100 units</td></tr>
+    <tr><td><b>5 mg</b></td><td>50 units</td><td><b>12.5 mg</b></td><td>125 units</td></tr>
+    <tr><td><b>7.5 mg</b></td><td>75 units</td><td><b>15 mg</b></td><td>150 units</td></tr>
+    <tr><td></td><td></td><td><b>16 mg</b></td><td>160 units</td></tr>
   </table>
   <p class="small">Units are U-100 insulin-syringe units (100 units = 1 mL). Doses above 100 units are more than one standard 1 mL syringe holds — draw them with a 3 mL syringe or split into two injections at two sites.</p>
   <div class="err-grid">
