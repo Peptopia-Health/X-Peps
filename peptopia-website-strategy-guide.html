@@ -12,7 +12,7 @@
 --teal:#0D9488;--teald:#0F766E;--amber:#D97706;--orange:#EA580C;--purple:#7C3AED;--pink:#EC4899;--pinkd:#BE185D;--blue:#2563EB;--green:#4D7C0F;--red:#DC2626}
 html.dark{--bg:#0B1120;--card:#111a2e;--t1:#F1F5F9;--t2:#CBD5E1;--t3:#64748B;--border:rgba(255,255,255,.12)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7}
-main{max-width:980px;margin:0 auto;padding:8px 24px 60px}
+main{max-width:1200px;margin:0 auto;padding:8px 24px 60px}
 .hero{border-radius:20px;padding:40px 36px;margin:18px 0 30px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#0D9488,#0EA5E9 45%,#7C3AED 100%)}
 .hero h1{font-size:2.1rem;line-height:1.25;margin:12px 0 10px;font-weight:800}
 .hero .tag{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.08em}
@@ -242,7 +242,7 @@ var ppStore=(function(){try{if(window.self!==window.top)return null;var s=window
 function toggleTheme(){var d=document.documentElement.classList.toggle('dark');if(ppStore){try{ppStore.setItem('peptopia-theme',d?'dark':'light')}catch(e){}}return false}
 (function(){try{var t=ppStore&&ppStore.getItem('peptopia-theme');if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}})();
 </script>
-<style>.peptopia-hdr{max-width:980px!important}</style>
+<style>.peptopia-hdr{max-width:1200px!important}</style>
 <!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
 <!-- ===== FLOATING TRIO — STANDARD (Dec 7, 2026, §67) ===== -->
 <style id="pgt-trio-style">
