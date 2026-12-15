@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirz Troubleshooting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FA;--card:#FFF;--ink:#14213D;--muted:#5B6B82;--purple:#9000F5;--cyan:#06B6D4;--cyan-d:#0891B2;--cyan-l:#22D3EE;--pink:#FF85E1;--line:#E2E8F2;--amber:#D97706;--red:#DC2626;--green:#1E9E62}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;padding:26px 14px 44px}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+.title-card{background:linear-gradient(135deg,#9000F5,#06B6D4);border-radius:18px;padding:26px 26px 22px;color:#fff}
+.title-card .kick{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;opacity:.9}
+.title-card h1{font-size:31px;font-weight:800;line-height:1.2;margin:6px 0 8px}
+.title-card p{font-size:15.5px;line-height:1.55;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:16px}
+.card h2{font-size:21px;font-weight:800;color:var(--purple);display:flex;align-items:center;gap:10px;line-height:1.25}
+.card h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.card h3{font-size:16px;font-weight:700;margin:14px 0 6px;color:var(--cyan-d)}
+.card p,.card li{font-size:15px;line-height:1.6}
+.card ul,.card ol{margin:6px 0 4px 20px}
+.card li{margin:3px 0}
+.lede{font-size:15.5px;line-height:1.6;color:var(--ink)}
+.fig{background:#F8FAFF;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.fig .cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.45}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th{font-family:'Outfit',sans-serif;text-align:left;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:7px 9px;border-bottom:2px solid var(--line)}
+td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr.hl td{background:#F3E8FF;font-weight:700}
+.steps{counter-reset:st;list-style:none;margin:8px 0 2px}
+.steps li{counter-increment:st;position:relative;padding:5px 0 5px 40px;margin:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:3px;width:27px;height:27px;border-radius:50%;background:var(--cyan);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.warn{background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.55;margin-top:12px}
+.warn b{color:var(--amber)}
+.err-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.err{background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 13px;font-size:13.5px;line-height:1.5}
+.err b{color:var(--red);display:block;font-size:13px;letter-spacing:.4px}
+.fix{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.fix b{color:var(--green)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+.tile{background:#F8FAFF;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile .ti{font-size:26px}
+.tile b{display:block;font-family:'Outfit',sans-serif;font-size:14px;margin:5px 0 3px}
+.tile span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.check{list-style:none;margin:8px 0 2px}
+.check li{padding:5px 0 5px 32px;position:relative}
+.check li::before{content:"✓";position:absolute;left:2px;top:3px;width:21px;height:21px;border-radius:6px;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+@media(max-width:560px){.err-grid{grid-template-columns:1fr}.title-card h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="title-card">
+  <div class="kick">Follow-Up Guide</div>
+  <h1>On Tirzepatide and Not Seeing Results?</h1>
+  <p>Tirzepatide works — but it works on a schedule, at the right dose, mixed the right way, and alongside habits that let it do its job. When results stall, it is almost never random. Work through the five reasons below, in order. Most people find theirs in #1 or #2.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span> The Dose Is Still Too Low</h2>
+  <p class="lede">Tirzepatide is a staircase, not a switch. The starting doses are <b>acclimation doses</b> — they exist to get your body used to the medicine, not to produce maximum loss. Many people see little change at 2.5 mg or 5 mg and wrongly conclude the medicine "doesn't work for them." The full schedule runs to <b>16 mg per week</b>, and the strongest results in studies came at the top of the staircase, months in.</p>
+  <div class="fig"><svg viewBox="0 0 780 240" style="width:100%;height:auto" role="img" aria-label="Titration staircase rising to 16 milligrams"><rect x="45" y="156" width="93" height="49" rx="6" fill="#9000F5"/><text x="92" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">2.5 mg</text><text x="92" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 1–4</text><rect x="146" y="134" width="93" height="71" rx="6" fill="#9000F5"/><text x="192" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">5 mg</text><text x="192" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 5–8</text><rect x="247" y="111" width="93" height="94" rx="6" fill="#9000F5"/><text x="294" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">7.5 mg</text><text x="294" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 9–12</text><rect x="348" y="88" width="93" height="117" rx="6" fill="#9000F5"/><text x="394" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">10 mg</text><text x="394" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 13–16</text><rect x="449" y="66" width="93" height="139" rx="6" fill="#9000F5"/><text x="496" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">12.5 mg</text><text x="496" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 17–20</text><rect x="550" y="43" width="93" height="162" rx="6" fill="#9000F5"/><text x="596" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">15 mg</text><text x="596" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 21–24</text><rect x="651" y="34" width="93" height="171" rx="6" fill="#FF85E1"/><text x="698" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">16 mg</text><text x="698" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 25+</text><line x1="40" y1="205" x2="770" y2="205" stroke="#CBD5E1" stroke-width="2"/></svg><div class="cap">The full titration staircase. Each step lasts at least 4 weeks — your body needs the full step before the next one.</div></div>
+  <table>
+    <tr><th>Timeline</th><th>Weekly Dose</th><th>Phase</th><th>Goal / Notes</th></tr>
+    <tr><td>Weeks 1–4</td><td>2.5 mg</td><td>Initiation</td><td>Acclimate the body. Little loss is normal here.</td></tr>
+    <tr><td>Weeks 5–8</td><td>5.0 mg</td><td>Therapeutic</td><td>First therapeutic dose. Evaluate GI tolerance before increasing.</td></tr>
+    <tr><td>Weeks 9–12</td><td>7.5 mg</td><td>Therapeutic</td><td>Continue if 5 mg efficacy wanes and tolerance is good.</td></tr>
+    <tr><td>Weeks 13–16</td><td>10.0 mg</td><td>Therapeutic</td><td>Where most people see the curve bend downward.</td></tr>
+    <tr><td>Weeks 17–20</td><td>12.5 mg</td><td>Advanced</td><td>For plateaus at 10 mg with good tolerance.</td></tr>
+    <tr><td>Weeks 21–24</td><td>15.0 mg</td><td>Advanced</td><td>Near-maximum effect for most users.</td></tr>
+    <tr class="hl"><td>Weeks 25+</td><td>16.0 mg</td><td>Maximum</td><td>The top of the schedule. Only step up if the dose below is tolerated well.</td></tr>
+  </table>
+  <h3>What to do</h3>
+  <ol class="steps">
+    <li>Find your current step on the table. If you are below 10 mg and have been on the same dose for 4+ weeks with no side effects, you are probably <b>under-dosed, not a non-responder</b>.</li>
+    <li>Step up by one level every 4 weeks — never faster. Stepping up too fast causes the nausea that makes people quit.</li>
+    <li>Judge each dose only after a full 4 weeks on it. Weigh weekly, same day, same time, and compare 4-week averages.</li>
+    <li>If side effects hit at a new step, drop back to the last tolerated dose for 2–4 weeks, then try the step again.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span> Reconstitution Mistakes — the Silent Underdose</h2>
+  <p class="lede">This is the most missed reason of all. If the water amount is wrong, <b>every single injection is wrong</b> — usually too weak. A vial mixed with double the water delivers half the dose on every shot, for the life of the vial. The fix is pure math, done once, carefully.</p>
+  <div class="fig"><svg viewBox="0 0 780 250" style="width:100%;height:auto" role="img" aria-label="Vial and syringe concentration diagram">
+<rect x="90" y="60" width="120" height="150" rx="12" fill="#E0F2FE" stroke="#0891B2" stroke-width="2.5"/>
+<rect x="90" y="150" width="120" height="60" rx="12" fill="#22D3EE" opacity="0.55"/>
+<rect x="118" y="34" width="64" height="28" rx="6" fill="#94A3B8"/>
+<text x="150" y="130" text-anchor="middle" font-size="15" font-weight="800" fill="#14213D" font-family="Outfit">30 mg vial</text>
+<text x="150" y="185" text-anchor="middle" font-size="13" fill="#0C4A5E">+ 3 mL BAC water</text>
+<text x="290" y="140" text-anchor="middle" font-size="30" fill="#9000F5" font-weight="800">=</text>
+<rect x="360" y="86" width="300" height="58" rx="29" fill="#fff" stroke="#9000F5" stroke-width="2.5"/>
+<rect x="372" y="98" width="180" height="34" rx="17" fill="#F3E8FF"/>
+<rect x="660" y="106" width="52" height="18" fill="#94A3B8"/>
+<polygon points="712,115 748,115 712,124" fill="#64748B"/>
+<text x="462" y="121" text-anchor="middle" font-size="14.5" font-weight="800" fill="#14213D" font-family="Outfit">1 mg in every 10 units</text>
+<text x="510" y="185" text-anchor="middle" font-size="13.5" fill="#5B6B82">0.1 mL on a U-100 insulin syringe = 1 mg of tirzepatide</text>
+</svg><div class="cap">One concentration worth memorizing: a 30 mg vial + 3 mL of BAC water gives 1 mg per 10 units — the same math as 10 mg + 1 mL.</div></div>
+  <h3>How to mix, step by step</h3>
+  <ol class="steps">
+    <li><b>Prep &amp; sanitize.</b> Wash hands. Pop the caps off the peptide vial and the BAC water vial. Swab both rubber stoppers with alcohol and let them air dry.</li>
+    <li><b>Draw the BAC water.</b> Draw exactly the amount for your vial size (table below) with a sterile mixing syringe. Measure at eye level — a 0.5 mL error is a real dose error.</li>
+    <li><b>Inject &amp; dissolve.</b> Pierce the peptide vial and angle the needle so the water drips slowly <b>down the glass wall</b> — never spray it directly onto the powder.</li>
+    <li><b>Swirl gently.</b> NEVER SHAKE. Roll the vial between your fingers until the solution is completely clear. Refrigerate immediately (36–46°F), keep it dark, and discard 28 days after mixing.</li>
+  </ol>
+  <h3>The dose table — 1 mg per 10 units</h3>
+  <table>
+    <tr><th>Vial</th><th>BAC Water</th><th>2.5 mg</th><th>5 mg</th><th>7.5 mg</th><th>10 mg</th><th>12.5 mg</th><th>15 mg</th><th>16 mg</th></tr>
+    <tr><td>10 mg</td><td>1 mL</td><td>25 u</td><td>50 u</td><td>75 u</td><td>100 u</td><td>125 u</td><td>150 u</td><td>160 u</td></tr>
+    <tr><td>30 mg</td><td>3 mL</td><td>25 u</td><td>50 u</td><td>75 u</td><td>100 u</td><td>125 u</td><td>150 u</td><td>160 u</td></tr>
+  </table>
+  <p class="small">Units are U-100 insulin-syringe units (100 units = 1 mL). Doses above 100 units are more than one standard 1 mL syringe holds — draw them with a 3 mL syringe or split into two injections at two sites.</p>
+  <div class="err-grid">
+    <div class="err"><b>✗ TOO MUCH WATER</b>Double water = half-strength shots. The #1 cause of "it's not working."</div>
+    <div class="err"><b>✗ SHAKING THE VIAL</b>Shaking can damage the peptide. Always swirl or roll gently.</div>
+    <div class="err"><b>✗ WRONG WATER</b>Sterile water has no preservative — a mixed vial lasts days, not 28. Use Bacteriostatic (BAC) water.</div>
+    <div class="err"><b>✗ OLD OR WARM VIALS</b>Past 28 days after mixing, frozen, or left out warm — potency fades quietly.</div>
+  </div>
+  <div class="fix"><b>✓ The 30-second check:</b> before your next shot, re-read the vial size, re-read how much water you added, and recompute your units from the table. If the math doesn't match what you've been drawing, you've found your reason.</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">3</span> Not Enough Time — and the Plateau Trap</h2>
+  <p class="lede">In the large clinical trials, average loss kept building for over a year. The first month is mostly your body adjusting; the medicine's full effect on appetite and blood sugar builds dose by dose. Judging tirzepatide at week 4 is like judging a marathon at mile 2.</p>
+  <div class="fig"><svg viewBox="0 0 780 250" style="width:100%;height:auto" role="img" aria-label="Typical weight loss curve over time">
+<line x1="55" y1="205" x2="745" y2="205" stroke="#CBD5E1" stroke-width="2"/>
+<line x1="55" y1="30" x2="55" y2="205" stroke="#CBD5E1" stroke-width="2"/>
+<path d="M55,60 C180,66 240,84 330,104 C400,120 430,118 480,132 C560,154 640,182 740,196" fill="none" stroke="#9000F5" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="408" y="86" width="150" height="30" rx="15" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="483" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">a plateau is normal</text>
+<text x="120" y="52" font-size="13" fill="#5B6B82">weeks 1–8: slow start</text>
+<text x="330" y="228" font-size="13" fill="#5B6B82">weeks 9–24: steady loss</text>
+<text x="600" y="160" font-size="13" fill="#5B6B82">month 6+: full effect</text>
+<text x="20" y="45" font-size="13" fill="#5B6B82" transform="rotate(-90 20 120)"></text>
+</svg><div class="cap">A typical response curve: a slow start, a steady middle, and flat stretches (plateaus) that break on their own. A plateau is a pause, not a failure.</div></div>
+  <h3>What to do</h3>
+  <ol class="steps">
+    <li>Give the program <b>at least 12 weeks</b> — and a full 4 weeks at each new dose — before deciding anything.</li>
+    <li>Track the <b>4-week average</b>, not single weigh-ins. Water, salt, and hormones swing daily weight by 2–4 lb either way.</li>
+    <li>A plateau of 2–4 weeks at a stable dose is normal. If it runs past 4 weeks, that's the signal to step up a dose (Reason #1) — not to quit.</li>
+    <li>Measure more than the scale: waist measurement, photos every 4 weeks, how clothes fit. Fat loss often shows there first.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2><span class="n">4</span> Eating Against the Medicine</h2>
+  <p class="lede">Tirzepatide turns down appetite and slows the stomach — it doesn't block calories. Three patterns reliably defeat it: <b>liquid calories</b> (they empty fast and barely trigger fullness), <b>too little protein</b> (you lose muscle, burn fewer calories, and hunger rebounds), and <b>grazing</b> — small snacks all day that add up past what two real meals would. Eating far too little backfires too: your body adapts by burning less.</p>
+  <div class="fig"><svg viewBox="0 0 780 230" style="width:100%;height:auto" role="img" aria-label="Protein-first plate diagram">
+<circle cx="180" cy="115" r="88" fill="#fff" stroke="#CBD5E1" stroke-width="3"/>
+<path d="M180,115 L180,27 A88,88 0 0 1 180,203 Z" fill="#22D3EE" opacity="0.75"/>
+<path d="M180,115 L92,115 A88,88 0 0 1 180,27 Z" fill="#F3E8FF"/>
+<path d="M180,115 L180,203 A88,88 0 0 1 92,115 Z" fill="#A7F3D0"/>
+<text x="216" y="120" font-size="13.5" font-weight="800" fill="#0C4A5E">PROTEIN ½</text>
+<text x="118" y="82" font-size="12.5" font-weight="700" fill="#6D28D9">veg + fiber</text>
+<text x="112" y="168" font-size="12.5" font-weight="700" fill="#065F46">smart carbs</text>
+<g font-size="13.5" fill="#14213D">
+<rect x="330" y="42" width="420" height="40" rx="10" fill="#FEF2F2"/><text x="346" y="67">🥤 Liquid calories slide past the fullness signal</text>
+<rect x="330" y="94" width="420" height="40" rx="10" fill="#FEF2F2"/><text x="346" y="119">🍺 Alcohol pauses fat burning and adds calories</text>
+<rect x="330" y="146" width="420" height="40" rx="10" fill="#FEF2F2"/><text x="346" y="171">🍪 Grazing all day keeps insulin up between meals</text>
+</g></svg><div class="cap">The plate that works with the medicine: protein first and largest, then vegetables and fiber, then smart carbs. The three habits on the right work against it.</div></div>
+  <h3>What to do</h3>
+  <ol class="steps">
+    <li><b>Protein first, every meal.</b> A palm-and-a-half sized portion of protein (meat, eggs, Greek yogurt, cottage cheese) before anything else on the plate. Aim for roughly 100+ grams a day.</li>
+    <li><b>Cut liquid calories for 2 weeks</b> — soda, juice, sweet coffee drinks, smoothies. Water, unsweetened tea, black coffee instead.</li>
+    <li><b>Pause alcohol.</b> It adds calories, pauses fat burning for hours, and loosens food discipline.</li>
+    <li><b>Eat defined meals</b> — 2 or 3 a day, then stop. No grazing between them.</li>
+    <li><b>Log honestly for 2 weeks.</b> Every bite and sip, weighed or measured. Most "mystery stalls" solve themselves on paper.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2><span class="n">5</span> Your Biology — and Your Other Medicines</h2>
+  <p class="lede">Sometimes the dose, the mix, the time, and the habits are all right — and biology is the headwind. This is real, it's documented, and it is not a character flaw. In trials, roughly 1 in 10 people were low-responders even at top doses — and people with type 2 diabetes lose less on average than people without it.</p>
+  <div class="tiles">
+    <div class="tile"><div class="ti">🩸</div><b>Insulin Resistance / T2D</b><span>Higher insulin levels fight fat loss; expect a slower curve, not zero.</span></div>
+    <div class="tile"><div class="ti">💊</div><b>Weight-Gain Meds</b><span>Some antidepressants, antipsychotics, insulin, sulfonylureas, and beta blockers push weight up.</span></div>
+    <div class="tile"><div class="ti">🦋</div><b>Thyroid</b><span>An under-treated thyroid slows metabolism enough to mask the medicine's effect.</span></div>
+    <div class="tile"><div class="ti">😴</div><b>Sleep Apnea</b><span>Untreated apnea raises hunger hormones and stalls loss. Snoring + daytime fatigue is the clue.</span></div>
+    <div class="tile"><div class="ti">🧬</div><b>Genetics</b><span>Appetite and metabolism vary by person. Some need the top dose; a few need a different approach.</span></div>
+  </div>
+  <h3>What to do</h3>
+  <ol class="steps">
+    <li><b>Do a medicine review.</b> List everything you take and ask your prescriber which ones promote weight gain and whether alternatives exist. Never stop a prescribed medicine on your own to lose weight.</li>
+    <li><b>Get basic labs</b> if you haven't in the past year — thyroid (TSH) and blood sugar (A1C) at minimum.</li>
+    <li><b>Ask about sleep apnea</b> if you snore heavily or wake unrefreshed. Treating it often restarts stalled loss.</li>
+    <li><b>Use the 6-month rule:</b> if, after 6 months including time at your maximum tolerated dose, total loss is under 5% of starting weight, talk with a clinician about alternatives or combination approaches. That's a medical decision point, not a failure.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>The 2-Week Reset — Do These in Order</h2>
+  <ul class="check">
+    <li>Recompute your reconstitution math and verify the units in your syringe (Reason #2).</li>
+    <li>Confirm your dose and how long you've been on it — step up if you're due (Reason #1).</li>
+    <li>Check the vial: mixed within 28 days? Refrigerated the whole time? Clear, not cloudy?</li>
+    <li>Protein first at every meal; zero liquid calories; alcohol paused (Reason #4).</li>
+    <li>Weigh weekly, same conditions; judge only the 4-week trend (Reason #3).</li>
+    <li>Still stalled after the reset? Work Reason #5 with your clinician.</li>
+  </ul>
+  <div class="warn"><b>Stop and seek medical care promptly</b> for severe or persistent vomiting or abdominal pain (especially pain radiating to the back), yellowing of the skin or eyes, or signs of dehydration. This guide is education, not medical advice — dosing decisions belong with your prescriber.</div>
+  <p class="small" style="margin-top:12px">Companion to the Tirzepatide Guide. Doses shown are the extended schedule used with this program (maximum 16 mg per week). Store reconstituted vials refrigerated at 36–46°F, protected from light, and discard 28 days after mixing.</p>
+</div>
+</div>
+</body>
+</html>
