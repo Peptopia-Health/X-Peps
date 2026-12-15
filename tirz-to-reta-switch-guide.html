@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirz to Reta Switch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FA;--card:#FFF;--ink:#14213D;--muted:#5B6B82;--purple:#9000F5;--cyan:#06B6D4;--cyan-d:#0891B2;--cyan-l:#22D3EE;--pink:#FF85E1;--line:#E2E8F2;--amber:#D97706;--red:#DC2626;--green:#1E9E62}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;padding:26px 14px 44px}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+.title-card{background:#fff;border:2px solid var(--purple);border-radius:18px;padding:24px 26px 20px}
+.title-card .kick{font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--cyan-d)}
+.title-card h1{font-size:30px;font-weight:800;line-height:1.22;margin:6px 0 8px;color:var(--ink)}
+.title-card h1 .accent{color:var(--purple)}
+.title-card p{font-size:15.5px;line-height:1.55;max-width:640px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:flex;align-items:center;gap:7px;background:#F8FAFF;border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 6px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13.5px}
+.chip i{font-style:normal;width:23px;height:23px;border-radius:50%;background:var(--purple);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:16px}
+.card h2{font-size:21px;font-weight:800;color:var(--purple);display:flex;align-items:center;gap:10px;line-height:1.25}
+.card h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.card h3{font-size:16px;font-weight:700;margin:14px 0 6px;color:var(--cyan-d)}
+.card p,.card li{font-size:15px;line-height:1.6}
+.card ul,.card ol{margin:6px 0 4px 20px}
+.card li{margin:3px 0}
+.lede{font-size:15.5px;line-height:1.6;color:var(--ink)}
+.fig{background:#F8FAFF;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.fig .cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.45}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th{font-family:'Outfit',sans-serif;text-align:left;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:7px 9px;border-bottom:2px solid var(--line)}
+td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr.hl td{background:#F3E8FF;font-weight:700}
+.steps{counter-reset:st;list-style:none;margin:8px 0 2px}
+.steps li{counter-increment:st;position:relative;padding:5px 0 5px 40px;margin:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:3px;width:27px;height:27px;border-radius:50%;background:var(--cyan);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.warn{background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.55;margin-top:12px}
+.warn b{color:var(--amber)}
+.err-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.err{background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 13px;font-size:13.5px;line-height:1.5}
+.err b{color:var(--red);display:block;font-size:13px;letter-spacing:.4px}
+.fix{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.55;margin-top:10px}
+.fix b{color:var(--green)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+.tile{background:#F8FAFF;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.tile .ti{font-size:26px}
+.tile b{display:block;font-family:'Outfit',sans-serif;font-size:14px;margin:5px 0 3px}
+.tile span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.check{list-style:none;margin:8px 0 2px}
+.check li{padding:5px 0 5px 32px;position:relative}
+.check li::before{content:"✓";position:absolute;left:2px;top:3px;width:21px;height:21px;border-radius:6px;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+@media(max-width:560px){.err-grid{grid-template-columns:1fr}.title-card h1{font-size:24px}.title-card{padding:18px 18px 15px}.card{padding:16px 15px}.card h2{font-size:18.5px}table{font-size:13.5px}th,td{padding:6px 6px}body{padding:16px 9px 34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="title-card">
+  <div class="kick">Follow-Up Guide</div>
+  <h1>Switching from Tirzepatide to <span class="accent">Retatrutide</span></h1>
+  <p>The clean handoff: last Tirzepatide shot one week, first Retatrutide shot the next — same day of the week, no overlap, no gap. Here is exactly how the switch works.</p>
+  <div class="chips">
+    <span class="chip"><i>1</i> Timing</span>
+    <span class="chip"><i>2</i> Starting Dose</span>
+    <span class="chip"><i>3</i> What Changes</span>
+    <span class="chip"><i>4</i> What to Watch</span>
+    <span class="chip"><i>5</i> Switch Day</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span> When to Switch — One Week Later, Same Day</h2>
+  <p class="lede">Both medicines are taken <b>once every 7 days</b>, and the switch simply hands the week over. Take your <b>last Tirzepatide dose</b> on your regular injection day. Then, on the <b>next scheduled injection day — one week later</b> — take your first Retatrutide dose instead. No overlap, no gap week, and <b>never take both in the same week</b>.</p>
+  <div class="fig"><svg viewBox="0 0 780 200" style="width:100%;height:auto" role="img" aria-label="Switch timeline: last Tirzepatide dose, one week, first Retatrutide dose">
+<line x1="60" y1="92" x2="720" y2="92" stroke="#CBD5E1" stroke-width="3"/>
+<circle cx="130" cy="92" r="34" fill="#9000F5"/>
+<text x="130" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Outfit">LAST</text>
+<text x="130" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Outfit">TIRZ</text>
+<text x="130" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14213D">Day 0</text>
+<text x="130" y="170" text-anchor="middle" font-size="12" fill="#5B6B82">your regular injection day</text>
+<rect x="262" y="66" width="256" height="52" rx="26" fill="#F3E8FF"/>
+<text x="390" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="#6D28D9" font-family="Outfit">ONE WEEK — 7 DAYS</text>
+<text x="390" y="110" text-anchor="middle" font-size="12.5" fill="#5B6B82">no injection in between</text>
+<circle cx="650" cy="92" r="34" fill="#06B6D4"/>
+<text x="650" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Outfit">FIRST</text>
+<text x="650" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Outfit">RETA</text>
+<text x="650" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14213D">Day 7</text>
+<text x="650" y="170" text-anchor="middle" font-size="12" fill="#5B6B82">same weekday, then weekly</text>
+</svg><div class="cap">The switch is a handoff, not a stack: one medicine hands the week to the other. Your injection day of the week never changes.</div></div>
+  <h3>How to do it</h3>
+  <ol class="steps">
+    <li><b>Finish on Tirzepatide.</b> Take your last Tirzepatide dose on your normal day, at your normal dose. Nothing changes about this shot.</li>
+    <li><b>Wait the week.</b> The following 7 days are simply the normal gap between weekly injections — no extra waiting period and no washout needed.</li>
+    <li><b>Start Retatrutide on the next scheduled day.</b> Same weekday, same routine — the vial changes, the rhythm doesn't.</li>
+    <li><b>Never double up.</b> If you accidentally take Tirzepatide on what was meant to be your first Retatrutide day, just start Retatrutide the following week instead. Do not take both in the same week to "catch up."</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span> Where You Start — Back to the Bottom of the Stairs</h2>
+  <p class="lede">This is the part people get wrong: <b>your Tirzepatide dose does not carry over to Retatrutide.</b> The two are different molecules with different dosing scales — there is no 1:1 conversion. Even if you were on 10 mg or more of Tirzepatide, <b>everyone starts Retatrutide at 2.0 mg</b> and climbs the Retatrutide schedule from the beginning. The early doses are acclimation doses: they exist to let your body adjust to the triple-receptor activation, and skipping ahead is how people get hit with severe nausea.</p>
+  <div class="fig"><svg viewBox="0 0 780 240" style="width:100%;height:auto" role="img" aria-label="Retatrutide titration staircase rising to 12 milligrams"><rect x="70" y="150" width="118" height="55" rx="6" fill="#9000F5"/><text x="129" y="142" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">2.0 mg</text><text x="129" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 1–4</text><rect x="206" y="128" width="118" height="77" rx="6" fill="#9000F5"/><text x="265" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">4.0 mg</text><text x="265" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 5–8</text><rect x="342" y="106" width="118" height="99" rx="6" fill="#9000F5"/><text x="401" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">6.0 mg</text><text x="401" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 9–12</text><rect x="478" y="73" width="118" height="132" rx="6" fill="#9000F5"/><text x="537" y="65" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">9.0 mg</text><text x="537" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 13–16</text><rect x="614" y="40" width="118" height="165" rx="6" fill="#FF85E1"/><text x="673" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#14213D" font-family="Outfit">12.0 mg</text><text x="673" y="223" text-anchor="middle" font-size="11.5" fill="#5B6B82">Wk 17+</text><line x1="55" y1="205" x2="755" y2="205" stroke="#CBD5E1" stroke-width="2"/></svg><div class="cap">The Retatrutide staircase. Each step lasts a full 4 weeks — slow escalation is mandatory, not optional.</div></div>
+  <table>
+    <tr><th>Weeks</th><th>Dose</th><th>Phase</th><th>Notes</th></tr>
+    <tr class="hl"><td>1–4</td><td><b>2.0 mg</b></td><td>Initiation</td><td>Acclimate the GI tract; strictly for building initial tolerance. This is your starting dose — whatever your Tirzepatide dose was.</td></tr>
+    <tr><td>5–8</td><td><b>4.0 mg</b></td><td>Escalation</td><td>Initial dose escalation. Mild therapeutic effects and fat oxidation begin.</td></tr>
+    <tr><td>9–12</td><td><b>6.0 mg</b></td><td>Escalation</td><td>Smoothed escalation step to prevent severe GI shock before higher doses.</td></tr>
+    <tr><td>13–16</td><td><b>9.0 mg</b></td><td>Therapeutic</td><td>Standard high-therapeutic dose. Significant metabolic changes expected.</td></tr>
+    <tr><td>17+</td><td><b>12.0 mg</b></td><td>Maintenance / Max</td><td>Maximum clinical dose. Maintained long-term.</td></tr>
+  </table>
+  <h3>Your dose in syringe units</h3>
+  <p>The mixing math is identical to Tirzepatide: a <b>10 mg vial + 1 mL of BAC water</b> gives <b>1 mg in every 10 units</b> (0.1 mL) on a U-100 insulin syringe.</p>
+  <table>
+    <tr><th>Dose</th><th>Draw to</th><th>Dose</th><th>Draw to</th></tr>
+    <tr><td><b>2.0 mg</b></td><td>20 units</td><td><b>6.0 mg</b></td><td>60 units</td></tr>
+    <tr><td><b>4.0 mg</b></td><td>40 units</td><td><b>9.0 mg</b></td><td>90 units</td></tr>
+    <tr><td></td><td></td><td><b>12.0 mg</b></td><td>120 units</td></tr>
+  </table>
+  <p class="small">Units are U-100 insulin-syringe units (100 units = 1 mL). The 12.0 mg dose is more than one standard 1 mL syringe holds — draw it with a larger syringe or split it into two injections at two sites.</p>
+  <div class="warn"><b>The one rule of the switch:</b> do not try to "match" your old Tirzepatide dose on the Retatrutide scale. A high Tirzepatide dose is not a reason to start Retatrutide higher — the starting dose is 2.0 mg for everyone, and the staircase does the rest.</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">3</span> What Changes — and What Stays the Same</h2>
+  <p class="lede">Tirzepatide works on <b>two</b> hormone receptors. Retatrutide works on <b>three</b> — it keeps both of Tirzepatide's pathways and adds a third, <b>glucagon</b>. That third pathway is the whole point of the switch: on top of appetite control, glucagon directly raises energy expenditure and fat burning.</p>
+  <div class="fig"><svg viewBox="0 0 780 215" style="width:100%;height:auto" role="img" aria-label="Tirzepatide two receptors compared with Retatrutide three receptors">
+<rect x="30" y="30" width="350" height="150" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+<text x="205" y="60" text-anchor="middle" font-size="15" font-weight="800" fill="#14213D" font-family="Outfit">TIRZEPATIDE — 2 PATHWAYS</text>
+<rect x="52" y="78" width="140" height="40" rx="20" fill="#F3E8FF"/><text x="122" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="#6D28D9">GLP-1</text>
+<rect x="208" y="78" width="140" height="40" rx="20" fill="#F3E8FF"/><text x="278" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="#6D28D9">GIP</text>
+<text x="205" y="150" text-anchor="middle" font-size="12.5" fill="#5B6B82">appetite + blood sugar</text>
+<text x="398" y="118" text-anchor="middle" font-size="30" font-weight="800" fill="#9000F5">→</text>
+<rect x="420" y="30" width="330" height="150" rx="12" fill="#F8FAFF" stroke="#9000F5" stroke-width="2.5"/>
+<text x="585" y="60" text-anchor="middle" font-size="15" font-weight="800" fill="#14213D" font-family="Outfit">RETATRUTIDE — 3 PATHWAYS</text>
+<rect x="438" y="78" width="92" height="40" rx="20" fill="#F3E8FF"/><text x="484" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6D28D9">GLP-1</text>
+<rect x="540" y="78" width="92" height="40" rx="20" fill="#F3E8FF"/><text x="586" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6D28D9">GIP</text>
+<rect x="642" y="78" width="96" height="40" rx="20" fill="#FF85E1"/><text x="690" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14213D">GLUCAGON ★</text>
+<text x="585" y="150" text-anchor="middle" font-size="12.5" fill="#5B6B82">the same two — plus fat burning</text>
+</svg><div class="cap">Nothing you had is taken away. Retatrutide keeps GLP-1 and GIP and adds glucagon — the ★ is what is new.</div></div>
+  <div class="tiles">
+    <div class="tile"><div class="ti">⏳</div><b>GLP-1 — Stays</b><span>Delays gastric emptying, signals satiety to the brain, lowers blood glucose. The appetite control you know carries over.</span></div>
+    <div class="tile"><div class="ti">📈</div><b>GIP — Stays</b><span>Enhances insulin sensitivity, regulates blood glucose, and buffers GLP-1 nausea.</span></div>
+    <div class="tile"><div class="ti">🔥</div><b>Glucagon — New</b><span>Spikes energy expenditure, drives direct fat burning (lipolysis), and helps clear liver fat.</span></div>
+  </div>
+  <h3>What people commonly notice in the first weeks</h3>
+  <ul>
+    <li><b>Appetite stays switched off</b> — the GLP-1 and GIP effects you are used to continue from the first Retatrutide dose.</li>
+    <li><b>Some nausea can come back at the start</b>, even if Tirzepatide no longer caused any. It is a new molecule on a new staircase — this is exactly why everyone restarts at 2.0 mg.</li>
+    <li><b>The fat-burning effect builds as you climb.</b> Mild therapeutic effects and fat oxidation begin at the 4.0 mg step; the significant metabolic changes come at the therapeutic doses (9.0–12.0 mg).</li>
+    <li><b>Energy expenditure rises</b> with the glucagon pathway — the effect Tirzepatide doesn't have.</li>
+  </ul>
+  <h3>What stays exactly the same</h3>
+  <ol class="steps">
+    <li><b>Weekly injection, same day.</b> Once every 7 days, same routine, same injection sites.</li>
+    <li><b>Same kit, same mixing.</b> Retatrutide reconstitutes exactly like Tirzepatide: swab both stoppers, draw the BAC water, drip it slowly down the glass wall, and <b>swirl gently — never shake</b> — until clear.</li>
+    <li><b>Same concentration.</b> 10 mg vial + 1 mL BAC water = 1 mg per 10 units, just like your Tirzepatide mix.</li>
+    <li><b>Same storage.</b> Refrigerate at 36–46°F before and after mixing, protect from light, do not freeze, and discard 28 days after mixing.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2><span class="n">4</span> What to Watch — Slow Is the Whole Game</h2>
+  <p class="lede">Retatrutide's own protocol is blunt about it: <b>slow escalation is mandatory</b> to allow the body to adjust to the powerful triple-receptor activation and avoid severe nausea. Most switch problems come from climbing too fast — not from the switch itself.</p>
+  <div class="err-grid">
+    <div class="err"><b>✗ CLIMBING EARLY</b>Stepping up before a full 4 weeks at a dose is the fastest route to severe nausea. The calendar, not how you feel on day 3, decides the step-up.</div>
+    <div class="err"><b>✗ MATCHING YOUR OLD DOSE</b>Starting Retatrutide at a "matching" Tirzepatide dose skips the acclimation the starting doses exist for.</div>
+    <div class="err"><b>✗ JUDGING IT AT 2.0 MG</b>The first step is a tolerance dose. Quitting there is judging the medicine before it has started working.</div>
+    <div class="err"><b>✗ STACKING A MISSED WEEK</b>Never take both medicines in the same week, and never double a dose to make up for a late one.</div>
+  </div>
+  <h3>What to do</h3>
+  <ol class="steps">
+    <li><b>Give every dose its full 4 weeks.</b> Judge each step only after the whole step — appetite, weight trend, and tolerance together.</li>
+    <li><b>If nausea hits at a new step, hold — don't push.</b> Stay at the current dose longer until it settles, then step up. If it stays severe, drop back to the last tolerated dose for 2–4 weeks before trying the step again.</li>
+    <li><b>Give the switch time.</b> The first month is your body adjusting to a new molecule; the full effect builds dose by dose over months, just as it did on Tirzepatide. Weigh weekly, same day, same time, and compare 4-week averages — not single weigh-ins.</li>
+    <li><b>Keep the basics that worked:</b> protein first at meals, defined meals instead of grazing, and no liquid calories — they support the medicine on either compound.</li>
+  </ol>
+  <div class="fix"><b>✓ The patience rule:</b> a slow first month on Retatrutide is the plan working, not the plan failing. The staircase reaches the strong doses on schedule — let it.</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">5</span> Switch Day — the Checklist</h2>
+  <ul class="check">
+    <li>Last Tirzepatide dose taken on my regular day — date written down.</li>
+    <li>First Retatrutide dose set for the same weekday, one week later.</li>
+    <li>Retatrutide vial mixed correctly: 10 mg vial + 1 mL BAC water, swirled gently (never shaken) until clear.</li>
+    <li>First dose drawn to <b>20 units = 2.0 mg</b> — the starting dose, no exceptions.</li>
+    <li>Mixing date labeled on the vial; vial refrigerated (36–46°F), discard 28 days after mixing.</li>
+    <li>Calendar marked: stay at 2.0 mg for 4 full weeks, then review tolerance before the 4.0 mg step.</li>
+  </ul>
+  <div class="warn"><b>Stop and seek medical care promptly</b> for severe or persistent vomiting or abdominal pain (especially pain radiating to the back), yellowing of the skin or eyes, or signs of dehydration. This guide is education, not medical advice — dosing decisions belong with your prescriber.</div>
+  <p class="small" style="margin-top:12px">Companion to the Tirzepatide and Retatrutide Guides. Doses shown are the standard Retatrutide schedule (maximum 12.0 mg per week). Store reconstituted vials refrigerated at 36–46°F, protected from light, and discard 28 days after mixing.</p>
+</div>
+</div>
+</body>
+</html>
