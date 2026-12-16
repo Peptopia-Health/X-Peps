@@ -29,7 +29,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.62;font-size:16.5px}
 h1,h2,h3,h4{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:-.01em}
-.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 a{color:var(--purp)}
 b,strong{font-weight:700}
 .hl{background:#E4DBFB;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 4px;border-radius:3px}
@@ -194,7 +194,7 @@ html.dark .nanda span{color:#C4B5FD}
   <div class="wc-toprow">
 <a href="https://x-peps.com/" title="Peptopia" aria-label="Peptopia" style="text-decoration:none;flex:none"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia" style="width:38px;height:38px;border-radius:50%;display:block"></a>
     <div class="kicker">Nursing Education · Mental Health</div>
-    <div class="wc-topbtns"><a href="https://x-peps.com/X-Peps/" title="Index" aria-label="Index" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></a><a href="https://x-peps.com/X-Peps/" title="Home" aria-label="Home" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-home-holo.png" alt="Home" style="width:38px;height:38px;border-radius:50%;display:block"></a>
+    <div class="wc-topbtns"><button type="button" onclick="document.getElementById('pgtIndex').click()" title="Index" aria-label="Index" style="text-decoration:none;flex:none;background:none;border:0;padding:0;cursor:pointer"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></button><a href="https://x-peps.com/X-Peps/" title="Home" aria-label="Home" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-home-holo.png" alt="Home" style="width:38px;height:38px;border-radius:50%;display:block"></a>
       <span class="wc-tbtn static">📅 October 2026</span>
       <button type="button" class="wc-tbtn" id="didThemeBtn" title="Switch light / dark theme">🌙 Theme</button>
       <button type="button" class="wc-tbtn" onclick="window.print()" title="Print or save as PDF">🖨 Print / PDF</button>
@@ -745,7 +745,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
