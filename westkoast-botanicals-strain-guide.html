@@ -460,11 +460,11 @@ html.dark .vtc-calm{fill:#00E065}
       <ol>
         <li><a href="#red">🔴 Red Strains — Deep Calm &amp; Evening Ease</a></li>
         <li><a href="#green">🟢 Green Strains — Balanced Energy &amp; Mood</a></li>
-        <li><a href="#white">⚪ White Strains — Clean Drive &amp; Focus</a></li>
+        <li><a href="#white">⚪ White — Clean Drive &amp; Focus</a></li>
         <li><a href="#gold">🟡 Golds, Yellows &amp; Blends</a></li>
       </ol>
     </li>
-    <li><a href="#matrix">Master Comparison Matrix</a></li>
+    <li><a href="#matrix">Master Comparison</a></li>
     <li><a href="#batches">Batch Index — Every Harvest, Strain by Strain</a></li>
     <li><a href="#coa">Alkaloid &amp; Lab Reference (COAs)</a></li>
     <li><a href="#sourcing">Sourcing: Batch Codes, Grinds &amp; Farmer Lines</a></li>
@@ -932,7 +932,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
 
 <!-- ================= WHITE ================= -->
 <div class="colorband band-white" id="white">
-  <h2>White Strains — Clean Drive &amp; Focus</h2>
+  <h2>White — Clean Drive &amp; Focus</h2>
   <p>The Morning Color · High, Jitter-Free Energy, Mental Clarity &amp; Alertness, Strong Productivity Boost</p>
   <button type="button" class="bigicon wc-tgl" style="--bb:#eef4e2;--bm:#b9d18a;--bd:#3c5f1d" aria-expanded="false" title="Open this section">⚡</button>
 </div>
@@ -1096,7 +1096,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
 
 <!-- ================= MASTER MATRIX ================= -->
 <div class="colorband band-neutral" id="matrix">
-  <h2>Master Comparison Matrix</h2>
+  <h2>Master Comparison</h2>
   <p>Every Characterized Strain, Side by Side · Community Consensus Scores out of 5.0</p>
   <button type="button" class="bigicon wc-tgl" style="--bb:#e6f2ea;--bm:#9cc7a8;--bd:#23402f" aria-expanded="false" title="Open this section">📊</button>
 </div>
@@ -1782,7 +1782,7 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <script>
-/* ---- Master Comparison Matrix: sortable columns (rows reorganize within their color group) ---- */
+/* ---- Master Comparison: sortable columns (rows reorganize within their color group) ---- */
 document.addEventListener('DOMContentLoaded',function(){
   var table=null;
   document.querySelectorAll('table').forEach(function(t){ if(t.querySelector('td[colspan="8"]')) table=t; });
