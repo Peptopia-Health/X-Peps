@@ -84,6 +84,12 @@ figcaption{font-size:.78rem;color:var(--muted);padding-top:6px;border-bottom:1px
 /* Leaf thumbnail (David, Dec 6, 2026): the lead leaf graphic is a small emblem, never a
    full-width banner — ~1/10 of the page width and no taller than a few lines of text,
    with the caption set beside it. Every future edition inherits this size. */
+.lead-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:start;margin-top:6px}
+.lead-grid .deck{max-width:none;margin-top:2px}
+.lead-photo{margin:0}
+.lead-photo img{width:100%;height:auto;display:block;border-radius:6px}
+.lead-photo figcaption{font-size:.82rem;color:var(--soft);line-height:1.45;margin-top:7px;border-bottom:none;padding-top:0}
+@media(max-width:760px){.lead-grid{grid-template-columns:1fr}}
 .leadfig{display:flex;gap:14px;align-items:flex-start;margin-top:13px}
 .leadfig .photo{flex:0 0 112px;width:112px;height:54px;margin-top:2px;aspect-ratio:auto}
 .leadfig figcaption{flex:1 1 auto;border-bottom:none;padding-top:2px}
@@ -377,29 +383,13 @@ footer .fine{font-size:.78rem;color:var(--muted);margin-top:5px}
         <h1 class="headline"><a href="https://www.judiciary.senate.gov/committee-activity/hearings/hiding-in-plain-sight-the-deadly-rise-of-kratom-and-its-spin-offs">Senate Holds First Kratom Hearing</a></h1>
       </div>
     </div>
-    <p class="deck">Six witnesses testified — Susan Eppard and Rebecca Strang, Dr. Chris Holstege, Dr. Andrew Kolodny, Dr. Peter Lurie, and Naperville Mayor Scott Wehrli — and all called for stronger federal action. Chairman Chuck Grassley and Ranking Member Dick Durbin both criticised the December 9 threshold order for leaving natural leaf on shelves. No industry or consumer witness testified; the American Kratom Association held a consumer press event before the hearing and, the same day, called on Grassley to correct the record…</p>
-    <figure class="leadfig">
-      <div class="photo"><svg viewBox="0 0 1100 530" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A kratom leaf">
-  <rect width="1100" height="530" fill="#DCEBDD"/>
-  <g stroke="#0E7A3D" stroke-width="1.5" opacity="0.25">
-    <line x1="0" y1="88" x2="1100" y2="88"/><line x1="0" y1="176" x2="1100" y2="176"/>
-    <line x1="0" y1="264" x2="1100" y2="264"/><line x1="0" y1="352" x2="1100" y2="352"/>
-    <line x1="0" y1="440" x2="1100" y2="440"/>
-  </g>
-  <g transform="translate(550 265)">
-    <path d="M0 -215 C 120 -120, 150 40, 0 215 C -150 40, -120 -120, 0 -215 Z" fill="#2E9E54" stroke="#0E7A3D" stroke-width="6"/>
-    <path d="M0 -195 L0 200" stroke="#0B5C2E" stroke-width="7" stroke-linecap="round"/>
-    <g stroke="#0B5C2E" stroke-width="4" stroke-linecap="round" opacity="0.75">
-      <path d="M0 -120 C 35 -105, 60 -85, 82 -55"/><path d="M0 -120 C -35 -105, -60 -85, -82 -55"/>
-      <path d="M0 -40 C 40 -25, 68 -5, 92 28"/><path d="M0 -40 C -40 -25, -68 -5, -92 28"/>
-      <path d="M0 45 C 35 58, 58 76, 78 104"/><path d="M0 45 C -35 58, -58 76, -78 104"/>
-      <path d="M0 120 C 28 132, 46 146, 62 168"/><path d="M0 120 C -28 132, -46 146, -62 168"/>
-    </g>
-  </g>
-  <text x="550" y="500" text-anchor="middle" font-family="Outfit, 'DM Sans', sans-serif" font-weight="700" font-size="25" letter-spacing="6" fill="#0B5C2E">MITRAGYNA SPECIOSA</text>
-</svg></div>
-      <figcaption>Mitragyna speciosa — the kratom tree. Its leaf is legal in most of the United States, regulated in many states, and banned in a few; the map changes month to month, and this edition tracks the changes.</figcaption>
-    </figure>
+    <div class="lead-grid">
+      <p class="deck">The Senate Judiciary Committee held the first congressional hearing on kratom on Tuesday, December 15, 2026. All six witnesses called for stronger federal action. No consumer, industry, or agency witness was heard — and the hearing decided nothing.</p>
+      <figure class="lead-photo">
+        <img src="journal-hearing-photo.jpg" alt="Chairman Chuck Grassley presiding at the Senate Judiciary Committee dais">
+        <figcaption>Chairman Chuck Grassley (center) presides from the Senate Judiciary Committee dais. The committee&rsquo;s December 15 hearing was the first Congress has ever held on kratom. (DHS photo by Tia Dufour, via Wikimedia Commons)</figcaption>
+      </figure>
+    </div>
 <p class="body" style="margin:0 0 16px">The Senate Judiciary Committee held the first congressional hearing on kratom on <b>Tuesday, December 15, 2026</b> &mdash; &ldquo;Hiding in Plain Sight: The Deadly Rise of Kratom and Its Spin-Offs&rdquo; &mdash; in Hart 216. Chairman <b>Chuck Grassley</b> opened with a flat verdict: <b><span style="background:#FEF08A;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;">&ldquo;Kratom &ndash; all of it &ndash; is dangerous,&rdquo;</span></b> and faulted the December 9 DEA order for leaving natural leaf legal while it scheduled concentrated 7-OH and MGPI above set thresholds.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px"><div style="flex:1;min-width:140px;background:#f8fafc;border:1px solid #e2e8f0;border-top:4px solid #b45309;border-radius:8px;padding:10px 12px;text-align:center"><div style="font-size:26px;font-weight:800;color:#0f172a">6</div><div style="font-size:12.5px;color:#475569">witnesses testified &mdash; all six for stronger federal action</div></div><div style="flex:1;min-width:140px;background:#f8fafc;border:1px solid #e2e8f0;border-top:4px solid #dc2626;border-radius:8px;padding:10px 12px;text-align:center"><div style="font-size:26px;font-weight:800;color:#0f172a">0</div><div style="font-size:12.5px;color:#475569">consumer, industry or agency seats at the table</div></div><div style="flex:1;min-width:140px;background:#f8fafc;border:1px solid #e2e8f0;border-top:4px solid #2563eb;border-radius:8px;padding:10px 12px;text-align:center"><div style="font-size:26px;font-weight:800;color:#0f172a">5,000+</div><div style="font-size:12.5px;color:#475569">supporter messages reached the committee that morning</div></div></div>
     <p class="body" style="margin:0 0 16px">Grassley&rsquo;s <a href="https://www.judiciary.senate.gov/press/rep/releases/grassley-opens-first-ever-congressional-hearing-on-kratom-slams-shady-lobbying-industry-for-deadly-consequences" target="_blank" rel="noopener">opening statement</a> cited federal data reporting more than <b>5,000 deaths</b> involving kratom and attacked what he called a shady lobbying industry. Ranking Member <b>Dick Durbin</b> joined the criticism of the threshold approach &mdash; and said he regretted that no industry, consumer, or agency witness was at the table.</p>
