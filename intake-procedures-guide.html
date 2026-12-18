@@ -194,6 +194,34 @@ html.dark .idxpop-card,[data-theme="dark"] .idxpop-card{background:#0d2f2b;color
 /* Nov 23, 2026: header line == body content width */
 body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
 </style>
+
+<style id="parta-dec18-style">
+.toplist{margin:2px 0 6px 22px;font-size:15.5px;color:var(--ink)}
+.toplist li{margin:5px 0}
+.stat.flipcard{cursor:pointer;transition:transform .45s ease;transform-style:preserve-3d}
+.stat.flipcard:hover{border-color:var(--orange)}
+.stat.flipcard:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.stat.flipcard.flipped{transform:rotateY(180deg)}
+.fliphint{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin-top:6px}
+.swatchlink{display:inline-block;line-height:0;border-radius:3px}
+.swatchlink:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.steptitle-hl{background:#FEF9C3;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 7px;border-radius:5px}
+html.dark .steptitle-hl,[data-theme="dark"] .steptitle-hl{color:#1c2430}
+.statoverlay{position:fixed;inset:0;background:rgba(20,16,10,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+.statoverlay.open{display:flex}
+.statpopup{background:#fff;color:#1c2430;border-radius:18px;max-width:660px;width:100%;max-height:88vh;padding:26px 24px;border:2px solid var(--orange-dark);box-shadow:0 12px 32px rgba(0,0,0,.35);display:flex;flex-direction:column;font-family:"DM Sans",sans-serif}
+html.dark .statpopup,[data-theme="dark"] .statpopup{background:#1d2735;color:#eef2f7}
+.statpopup h3{font-family:"Outfit",sans-serif;font-weight:800;font-size:21px;color:var(--orange);margin:0 0 10px}
+.statpopup p{font-size:15.5px;margin:6px 0;text-align:left}
+.statlist{list-style:none;margin:4px 0 0;padding:0;text-align:left}
+.statlist li{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:15.5px}
+.statscroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:6px}
+.roundnum{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #ffd9bd, var(--orange) 55%, #c2410c);border:2px solid var(--orange-dark);color:#fff;font-family:"Outfit",sans-serif;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.roundnum:hover{filter:brightness(1.08)}
+.statclose{margin-top:18px;align-self:center;font-family:"Outfit",sans-serif;font-weight:700;font-size:14.5px;cursor:pointer;color:#fff;background:var(--orange);border:2px solid var(--orange-dark);border-radius:999px;padding:9px 22px}
+@media(max-width:640px){.statpopup{max-height:92vh}.statscroll{max-height:62vh}}
+@media print{.statoverlay{display:none!important}}
+</style>
 </head>
 <body>
 <header class="peptopia-hdr">
@@ -247,24 +275,31 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
   <header>
     <span class="kicker">Mental Health Unit</span>
     <h1>Intake Procedures</h1>
-    <p class="sub">The complete guide to admitting a patient to the Mental Health Unit — what must be true <strong>before the patient arrives</strong>, what happens <strong>on arrival</strong>, and the full admission charting set in the sequence the notes actually run in the chart: the <strong>Intake Screen</strong> first, then the <strong>Admission Data Base</strong>, the <strong>Behavioral Agreement Note</strong>, <strong>Patient Education</strong>, and the <strong>Skin Inspection/Assessment</strong> — closing with the <strong>care plan</strong>. Built from the unit's posted <strong>Admission Check List</strong>, the typed <strong>Admission Checklist</strong>, the unit's handwritten admission notes, the <strong>Intake Screen</strong>, and a worked sample of the completed notes. A short version of this guide follows separately.</p>
+    <p class="sub">The complete guide to admitting a patient to the Mental Health Unit:</p>
+    <ul class="toplist">
+      <li>What must be true <strong>before the patient arrives</strong></li>
+      <li>What happens <strong>on arrival</strong></li>
+      <li>The full admission charting set in the sequence the notes actually run in the chart: the <strong>Intake Screen</strong> first, then the <strong>Admission Data Base</strong>, the <strong>Behavioral Agreement Note</strong>, <strong>Patient Education</strong>, and the <strong>Skin Inspection/Assessment</strong> — closing with the <strong>care plan</strong></li>
+      <li>Built from the unit's posted <strong>Admission Check List</strong>, the typed <strong>Admission Checklist</strong>, the unit's handwritten admission notes, the <strong>Intake Screen</strong>, and a worked sample of the completed notes</li>
+      <li>A short version of this guide follows separately</li>
+    </ul>
   </header>
 
   <div class="stats">
-    <div class="stat"><div class="big">5</div><div class="cap">Chart notes in the admission set</div></div>
-    <div class="stat"><div class="big">27</div><div class="cap">sections on the Intake Screen</div></div>
-    <div class="stat"><div class="big">10</div><div class="cap">sections on the Acute Care transfer pathway</div></div>
-    <div class="stat"><div class="big">≤299</div><div class="cap">BAL ceiling for ETOH admissions</div></div>
+    <div class="stat flipcard" role="button" tabindex="0" data-statpop="5" aria-label="Flip card: 5 chart notes in the admission set — tap for the list"><div class="big">5</div><div class="cap">Chart notes in the admission set</div><div class="fliphint">Flip for detail</div></div>
+    <div class="stat flipcard" role="button" tabindex="0" data-statpop="27" aria-label="Flip card: 27 sections on the Intake Screen — tap for the list"><div class="big">27</div><div class="cap">sections on the Intake Screen</div><div class="fliphint">Flip for detail</div></div>
+    <div class="stat flipcard" role="button" tabindex="0" data-statpop="10" aria-label="Flip card: 10 sections on the Acute Care transfer pathway — tap for the list"><div class="big">10</div><div class="cap">sections on the Acute Care transfer pathway</div><div class="fliphint">Flip for detail</div></div>
+    <div class="stat flipcard" role="button" tabindex="0" data-statpop="299" aria-label="Flip card: BAL ceiling 299 for ETOH admissions — tap for the BAL definition"><div class="big">≤299</div><div class="cap">BAL ceiling for ETOH admissions</div><div class="fliphint">Flip for detail</div></div>
   </div>
 
   <div class="alert">
     <div class="lbl">⚠ Two Changes — Read First</div>
-    <p><strong>You do NOT have to chart Sepsis anymore.</strong> (The Sepsis note is struck through on the unit's typed checklist, confirming this.)</p>
+    <p><strong>Sepsis: charting no longer required.</strong></p>
     <p>The Skin Assessment note has <strong>changed</strong> — it is now the <strong>Skin Inspection/Assessment</strong>.</p>
   </div>
 
-  <h2 class="sec">The Admission <span class="accent">at a Glance</span></h2>
-  <p class="sec-sub">The charting set — five chart notes in the sequence they run, then the care-plan closer and the two finish duties. Work the detailed cards in Part 3.</p>
+  <h2 class="sec" id="sec-glance">The Admission <span class="accent">at a Glance</span></h2>
+  <p class="sec-sub">The charting sequence — five notes in their order, the care-plan, and the two finish duties.</p>
   <div class="flowrow"><div class="flownode"><button type="button" class="flownum flowpop" data-circle="1" data-form="INTAKE SCREEN" aria-label="Step 1: Intake Screen — tap to see the chart note">1</button><div class="flowlbl">Intake Screen</div></div><div class="flowarrow">→</div><div class="flownode"><button type="button" class="flownum flowpop" data-circle="2" data-form="ADMISSION DATA BASE" aria-label="Step 2: Admission Data Base — tap to see the chart note">2</button><div class="flowlbl">Admission Data Base</div></div><div class="flowarrow">→</div><div class="flownode"><button type="button" class="flownum flowpop" data-circle="3" data-form="BEHAVIORAL AGREEMENT NOTE" aria-label="Step 3: Behavioral Agreement Note — tap to see the chart note">3</button><div class="flowlbl">Behavioral Agreement Note</div></div><div class="flowarrow">→</div><div class="flownode"><button type="button" class="flownum flowpop" data-circle="4" data-form="PATIENT EDUCATION" aria-label="Step 4: Patient Education — tap to see the chart note">4</button><div class="flowlbl">Patient Education</div></div></div><div class="flowrow"><div class="flownode"><button type="button" class="flownum flowpop" data-circle="5" data-form="SKIN INSPECTION/ASSESSMENT" aria-label="Step 5: Skin Inspection/ Assessment — tap to see the chart note">5</button><div class="flowlbl">Skin Inspection/ Assessment</div></div><div class="flowarrow">→</div><div class="flownode"><button type="button" class="flownum flowpop" data-circle="6" data-form="CARE PLAN" aria-label="Step 6: Care Plan — tap to see the chart note">6</button><div class="flowlbl">Care Plan</div></div><div class="flowarrow">→</div><div class="flownode"><button type="button" class="flownum flowpop" data-circle="7" data-form="BLURB FOR NEXT OF KIN" aria-label="Step 7: Blurb for Next of Kin — tap to see the chart note">7</button><div class="flowlbl">Blurb for Next of Kin</div></div><div class="flowarrow">→</div><div class="flownode"><button type="button" class="flownum flowpop" data-circle="8" data-form="PRESCRIPTIONS VERIFIED + KARDEX" aria-label="Step 8: Prescriptions Verified + Kardex — tap to see the chart note">8</button><div class="flowlbl">Prescriptions Verified + Kardex</div></div></div>
 
   <div class="glance">
@@ -274,13 +309,13 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
       <text x="90" y="108" text-anchor="middle" style="font-family:'DM Sans',sans-serif; font-size:12.5px; fill:#5b6675;">charting steps</text>
     </svg>
     <div class="legend">
-      <div><span class="swatch" style="background:#ea580c;"></span><span class="n">5</span> Chart notes — Intake Screen · Data Base · Behavioral Agreement · Education · Skin Inspection</div>
-      <div><span class="swatch" style="background:#7c3aed;"></span><span class="n">1</span> Care plan — the care-plan closer</div>
-      <div><span class="swatch" style="background:#16a34a;"></span><span class="n">2</span> Finish duties — Next of Kin blurb · prescriptions verified + Kardex</div>
+      <div><a class="swatchlink" href="#sec-part3" aria-label="Jump to the five chart notes in Part 3"><span class="swatch" style="background:#ea580c;"></span></a><span class="n">5</span> Chart notes — Intake Screen · Data Base · Behavioral Agreement · Education · Skin Inspection</div>
+      <div><a class="swatchlink" href="#note-careplan" aria-label="Jump to the Care Plan in Part 3"><span class="swatch" style="background:#7c3aed;"></span></a><span class="n">1</span> Care plan — the care-plan closer</div>
+      <div><a class="swatchlink" href="#finish-duties" aria-label="Jump to the finish duties in Part 2"><span class="swatch" style="background:#16a34a;"></span></a><span class="n">2</span> Finish duties — Next of Kin blurb · prescriptions verified + Kardex</div>
     </div>
   </div>
 
-  <h2 class="sec">Part 1 — <span class="accent">Before the Patient Arrives</span></h2>
+  <h2 class="sec" id="sec-part1">Part 1 — <span class="accent">Before the Patient Arrives</span></h2>
   <p class="sec-sub">Pre-arrival to the unit. Providers put in sequences once they accept — <strong>always check prescriptions</strong>.</p>
   <div class="checkgrid">
     <div class="check"><span class="box"></span>Consent is signed</div>
@@ -321,12 +356,12 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     </ul>
   </div>
 
-  <h2 class="sec">Part 2 — <span class="accent">On Arrival to the Unit</span></h2>
+  <h2 class="sec" id="sec-part2">Part 2 — <span class="accent">On Arrival to the Unit</span></h2>
   <p class="sec-sub">From the ED call to a settled, charted admission.</p>
   <div class="steps">
     <div class="step">
       <div class="num">1</div>
-      <div class="stepbody"><h3>ED calls — go get the patient</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">ED calls — go get the patient</h3><ul class="blist">
           <li>The ED will call when they are ready.</li>
           <li>Go down, <strong>get report from the ED nurse</strong>, and evaluate the patient.</li>
           <li>The <strong>IV needs to be out</strong>.</li>
@@ -335,14 +370,14 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     </div>
     <div class="step">
       <div class="num">2</div>
-      <div class="stepbody"><h3>Vitals — and issue their BP cuff</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Vitals — and issue their BP cuff</h3><ul class="blist">
           <li>Obtain <strong>vital signs with height and weight</strong>.</li>
           <li><strong>Issue a BP cuff</strong> — and <strong>write their name + room number</strong> on it when taking initial vitals.</li>
         </ul></div>
     </div>
     <div class="step">
       <div class="num">3</div>
-      <div class="stepbody"><h3>Hygiene bag, unit folder, and the Behavioral Agreement</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Hygiene bag, unit folder, and the Behavioral Agreement</h3><ul class="blist">
           <li>As the patient acclimates, <strong>issue them a hygiene bag and explain its purpose</strong> — a good time to mention <strong>Oral Care, a required intake education item</strong>.</li>
           <li>Also give them a <strong>unit folder</strong>.</li>
           <li>Cover the <strong>Rules of Behavior</strong>.</li>
@@ -352,7 +387,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     </div>
     <div class="step">
       <div class="num">4</div>
-      <div class="stepbody"><h3>Skin assessment and hazardous-items search</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Skin assessment and hazardous-items search</h3><ul class="blist">
           <li><strong>2 unit staff (at least one an RN)</strong> do the skin assessment and search for <strong>hazardous items</strong> — make sure there are none.</li>
           <li><strong>Look under underwear and socks.</strong></li>
           <li><strong>Change clothes — their clothes have to be washed.</strong></li>
@@ -360,41 +395,41 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     </div>
     <div class="step">
       <div class="num">5</div>
-      <div class="stepbody"><h3>Their belongings come up with them</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Their belongings come up with them</h3><ul class="blist">
           <li>When a patient is changed out of their street clothes at the ER, make sure that <strong>what they wore in (the white plastic bag)</strong> and their <strong>manila envelope of valuables</strong> come up to the unit.</li>
           <li>Any other extra items, like <strong>suitcases or other belongings, end up going to baggage</strong>.</li>
         </ul></div>
     </div>
     <div class="step">
       <div class="num">6</div>
-      <div class="stepbody"><h3>Not on the unit roster? Call the administrator on duty</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Not on the unit roster? Call the administrator on duty</h3><ul class="blist">
           <li>If the patient is not on the unit roster, <strong>call the administrator on duty</strong>.</li>
         </ul></div>
     </div>
     <div class="step">
       <div class="num">7</div>
-      <div class="stepbody"><h3>Chart the admission set</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Chart the admission set</h3><ul class="blist">
           <li><strong>Bring up the patient in the chart</strong> and begin your paperwork on the <strong>Notes tab</strong> — the notes themselves are Part 3, in sequence: <strong>Screen first</strong>, then the Data Base, Behavioral Agreement Note, Patient Education, and Skin Inspection.</li>
           <li>The Plan of Care closes the set.</li>
         </ul></div>
     </div>
-    <div class="step">
+    <div class="step" id="finish-duties">
       <div class="num">8</div>
-      <div class="stepbody"><h3>The blurb — Word, print, tape</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">The blurb — Word, print, tape</h3><ul class="blist">
           <li>Complete the short synopsis of the admission presentation and precipitants <strong>in Word, print it out, and tape it on NOK</strong>.</li>
           <li>The Admission Database carries the same text — the chief complaint as the blurb.</li>
         </ul></div>
     </div>
     <div class="step">
       <div class="num">9</div>
-      <div class="stepbody"><h3>Verify prescriptions — and the Kardex</h3><ul class="blist">
+      <div class="stepbody"><h3 class="steptitle-hl">Verify prescriptions — and the Kardex</h3><ul class="blist">
           <li><strong>Verify prescriptions</strong> (sometimes the charge nurse does this).</li>
           <li>Then <strong>the Kardex — open it for editing</strong>: Admitting DX · Allergies · Diet · Advance Directive · <strong>*** and Flags, CIWA's, COWS, finger sticks, anything unusual, 1:1</strong>.</li>
         </ul></div>
     </div>
   </div>
 
-  <h2 class="sec">Part 3 — <span class="accent">The Admission Checklist, In Sequence</span></h2>
+  <h2 class="sec" id="sec-part3">Part 3 — <span class="accent">The Admission Checklist, In Sequence</span></h2>
   <p class="sec-sub">The five chart notes in the sequence they run, then the care-plan closer. Tap the ring on any card for its detail popup — the ring fills as the set progresses, step by step.</p>
   <div class="note blue">
     <div class="lbl">🖥 In the Chart — Finding the Notes</div>
@@ -409,7 +444,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <div class="step">
       <div class="num">1</div>
       <div class="stepbody">
-        <h3>Intake Screen</h3>
+        <h3 id="note-intake">Intake Screen</h3>
         <ul class="blist">
           <li><strong>Open this note first.</strong></li>
           <li>The standard intake screen — “the RN database.”</li>
@@ -422,7 +457,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <div class="step">
       <div class="num">2</div>
       <div class="stepbody">
-        <h3>Admission Data Base</h3>
+        <h3 id="note-database">Admission Data Base</h3>
         <ul class="blist">
           <li>The examination note of the admission.</li>
           <li>In the chart: <strong>New Note → search “Admission Data Base” → open the admission data base note</strong>.</li>
@@ -435,7 +470,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <div class="step">
       <div class="num">3</div>
       <div class="stepbody">
-        <h3>Behavioral Agreement Note</h3>
+        <h3 id="note-behavioral">Behavioral Agreement Note</h3>
         <ul class="blist">
           <li>One chart entry under <strong>“Signed Agreement:”</strong> — the patient reviewed the behavioral agreement, denied questions or concerns, verbalized understanding, and signed the agreement.</li>
           <li>The paper side happens on arrival (Part 2): <strong>cover the Rules of Behavior</strong>, have the patient <strong>sign the Behavioral Agreement form</strong>, and <strong>turn that in to the unit clerk</strong>.</li>
@@ -446,7 +481,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <div class="step">
       <div class="num">4</div>
       <div class="stepbody">
-        <h3>Patient Education</h3>
+        <h3 id="note-education">Patient Education</h3>
         <ul class="blist">
           <li>Chart the education with the note's standard text: the patient was given a <strong>tour of the unit</strong>, received the <strong>Welcome packet and Recovery handout</strong>, the packet/handout information was <strong>discussed</strong>, the patient was told to <strong>notify staff of any changes, concerns, or questions</strong>, <strong>universal fall precaution education</strong> was done, and the patient <strong>verbalized good understanding</strong>.</li>
           <li><strong>Oral Care</strong> — a required intake education item — is covered on arrival when the hygiene bag is issued (Part 2).</li>
@@ -457,7 +492,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <div class="step">
       <div class="num">5</div>
       <div class="stepbody">
-        <h3>Skin Inspection/Assessment</h3>
+        <h3 id="note-skin">Skin Inspection/Assessment</h3>
         <ul class="blist">
           <li>The skin note under its <strong>NEW name</strong>, charted from the two-staff inspection done on arrival (Part 2).</li>
           <li>Chart the inspection fields — <strong>skin color, temperature, moisture, turgor</strong> — the <strong>Braden Skin Assessment</strong> with its six subscales and total, <strong>interventions</strong> (needed or not needed), and <strong>skin integrity</strong>, and close with the line on <strong>hazardous items found / none found</strong> during the skin assessment completed with another RN.</li>
@@ -470,7 +505,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <div class="step">
       <div class="num">6</div>
       <div class="stepbody">
-        <h3>Care Plan</h3>
+        <h3 id="note-careplan">Care Plan</h3>
         <ul class="blist">
           <li>The closer.</li>
           <li>Complete the Plan of Care: select <strong>New Plan</strong>, go to each section and select what is appropriate.</li>
@@ -486,7 +521,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <p>The unit's sticky note scopes the charting set as “everything but the reminders” — but two duties still run through them at admission: <strong>make sure the COVID reminder is completed</strong>, and the <strong>PHQ-9 / Columbia is done if it is due</strong> in the reminder list (see Part 1).</p>
   </div>
 
-  <h2 class="sec">Part 4 — <span class="accent">Two Ways Into the Unit</span></h2>
+  <h2 class="sec" id="sec-part4">Part 4 — <span class="accent">Two Ways Into the Unit</span></h2>
   <p class="sec-sub">How the patient arrives decides how much of the intake screen you complete.</p>
   <div class="routes">
     <div class="route b">
@@ -500,7 +535,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     </div>
   </div>
 
-  <h2 class="sec">Part 5 — <span class="accent">Inside the Notes, Section by Section</span></h2>
+  <h2 class="sec" id="sec-part5">Part 5 — <span class="accent">Inside the Notes, Section by Section</span></h2>
   <p class="sec-sub">Every note in the set, walked in its own sequence — what gets entered, field by field. The intake screen, in full. Charting follows the standard intake procedure for mental health nursing.</p>
 
   <div class="note info">
@@ -511,47 +546,47 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
 
   <p class="sec-sub" style="margin-top:22px; margin-bottom:4px;"><strong>Note 1 — the Intake Screen: the ten sections for an Acute Care transfer</strong> (check “Patient Transferred From Acute Care Unit” — these only):</p>
   <div class="checkgrid">
-    <div class="check"><span class="box"></span>General Information</div>
-    <div class="check"><span class="box"></span>Activities of Daily Living</div>
-    <div class="check"><span class="box"></span>Functional and Sleep</div>
-    <div class="check"><span class="box"></span>Legal Issues</div>
-    <div class="check"><span class="box"></span>Risk and Protective Factors</div>
-    <div class="check"><span class="box"></span>Violence Risk Screen</div>
-    <div class="check"><span class="box"></span>Stressors and Support</div>
-    <div class="check"><span class="box"></span>Strengths and Abilities</div>
-    <div class="check"><span class="box"></span>Restraint/Seclusion Safety &amp; Prevention</div>
-    <div class="check"><span class="box"></span>Traumatic Brain Injury</div>
+    <div class="check" id="sec10-1"><span class="box"></span>General Information</div>
+    <div class="check" id="sec10-2"><span class="box"></span>Activities of Daily Living</div>
+    <div class="check" id="sec10-3"><span class="box"></span>Functional and Sleep</div>
+    <div class="check" id="sec10-4"><span class="box"></span>Legal Issues</div>
+    <div class="check" id="sec10-5"><span class="box"></span>Risk and Protective Factors</div>
+    <div class="check" id="sec10-6"><span class="box"></span>Violence Risk Screen</div>
+    <div class="check" id="sec10-7"><span class="box"></span>Stressors and Support</div>
+    <div class="check" id="sec10-8"><span class="box"></span>Strengths and Abilities</div>
+    <div class="check" id="sec10-9"><span class="box"></span>Restraint/Seclusion Safety &amp; Prevention</div>
+    <div class="check" id="sec10-10"><span class="box"></span>Traumatic Brain Injury</div>
   </div>
 
   <p class="sec-sub" style="margin-top:22px; margin-bottom:4px;"><strong>Note 1 — the full screen: all 27 sections, in the screen's own sequence:</strong></p>
   <div class="screenlist">
-    <div class="screenitem"><strong><span class="snum">1</span>Allergy/Adverse Drug Reaction Review</strong> <span>— remote allergy data (noted if none available) · facility allergy/ADR list · review conducted by: Nurse · confirm the result line: “Allergy/Adverse Drug Reaction list confirmed.”</span></div>
-    <div class="screenitem"><strong><span class="snum">2</span>Medication Review</strong> <span>— did the patient bring medication(s) from home? · medication review to be conducted by Provider.</span></div>
-    <div class="screenitem"><strong><span class="snum">3</span>General Information</strong> <span>— chief complaint (patient's own words) · admission information given by · legal guardian/conservator? · preferred language · preferred mode of communication · care-provider sex preference.</span></div>
-    <div class="screenitem"><strong><span class="snum">4</span>Admission/Commitment Status</strong> <span>— voluntary / involuntary · status documentation/forms reviewed by RN · copy placed in paper chart · scanned into EHR · patient expressing a desire or plan to leave? · wandering history · Patient Observation Status (e.g., 15-minute checks).</span></div>
-    <div class="screenitem"><strong><span class="snum">5</span>Visitor Information</strong> <span>— the patient's visitor restriction preferences.</span></div>
-    <div class="screenitem"><strong><span class="snum">6</span>Environmental Safety Management</strong> <span>— hazardous items check completed · patient oriented to unit · patient educated on ability to lock their bedroom door.</span></div>
-    <div class="screenitem"><strong><span class="snum">7</span>Items at Bedside</strong> <span>— items remaining with the patient (e.g., visual aids).</span></div>
-    <div class="screenitem"><strong><span class="snum">8</span>Activities of Daily Living</strong> <span>— hygiene ADLs: level of independence.</span></div>
-    <div class="screenitem"><strong><span class="snum">9</span>Functional and Sleep</strong> <span>— decline in function/independence in the last 6 months (+ describe) · sleeping behaviors, past 2 weeks · sleep practices, items, routines · usual hours of sleep · difficult to awaken from sleeping? · preference for how best to awaken (minimize startle).</span></div>
-    <div class="screenitem"><strong><span class="snum">10</span>Pain Assessment</strong> <span>— currently in pain? · pain scale used · location · pain descriptor + pain score · patient's acceptable pain goal · progress toward goal? · primary pain: type · describe pain (quality) · pain interventions.</span></div>
-    <div class="screenitem"><strong><span class="snum">11</span>Morse Fall Scale &amp; TIPS Program</strong> <span>— history of falling (immediate or within 3 months) · secondary diagnosis · ambulatory aid · IV therapy/heparin lock · gait/transferring · mental status · total score + risk statement.</span></div>
-    <div class="screenitem"><strong><span class="snum">12</span>Advance Directive</strong> <span>— notification of rights: written notification provided · patient reports having a Mental Health Advance Directive · wishes information/assistance with Advance Care Planning/Advance Directive?</span></div>
-    <div class="screenitem"><strong><span class="snum">13</span>Legal Issues</strong> <span>— current legal issues.</span></div>
-    <div class="screenitem"><strong><span class="snum">14</span>Infectious Disease Risk Screen</strong> <span>— travel within US, last 21 days · travel outside US, last 21 days · exposure, last 14 days · other exposure to infectious disease · symptoms reported · history of MDRO.</span></div>
-    <div class="screenitem"><strong><span class="snum">15</span>Nutrition Screening</strong> <span>— malnutrition screening: weight, previous 6 months (auto-pulled measurement) · lost weight recently without trying (points) · eating poorly due to decreased appetite (points) · total score · teeth concerns · overeating to feeling sick/vomiting · gained 10 lbs+ in past 3 months without trying · food allergies/intolerance/special dietary needs/cultural-religious preferences · Food Insecurity Screening (2 questions, past 12 months).</span></div>
-    <div class="screenitem"><strong><span class="snum">16</span>Spirituality</strong> <span>— religious practices / spiritual concerns for the chaplain, provider, or team?</span></div>
-    <div class="screenitem"><strong><span class="snum">17</span>Risk Screenings</strong> <span>— Alcohol Screen (to be completed by Provider): consumes alcohol? · history of alcohol withdrawal? · Tobacco Use: status · alternative nicotine products? · Substance Use Assessment: recreational drugs or narcotics — prescription or non-prescription?</span></div>
-    <div class="screenitem"><strong><span class="snum">18</span>Suicide Screen</strong> <span>— the C-SSRS was completed within 24 hours prior to admission (confirm and document).</span></div>
-    <div class="screenitem"><strong><span class="snum">19</span>Risk and Protective Factors</strong> <span>— risk factors (e.g., history of mental health hospitalization + describe) · protective factors and reasons for living (checklist + comment field).</span></div>
-    <div class="screenitem"><strong><span class="snum">20</span>Violence Risk Screen</strong> <span>— violence to others (past 6 months / prior) · to property/objects (past 6 months / prior) · ever violent in an inpatient hospital setting · current thoughts of violence · current thoughts of homicide · actions taken.</span></div>
-    <div class="screenitem"><strong><span class="snum">21</span>Exposure to Violence and Abuse Pre-Screen</strong> <span>— worried for your safety / will be hurt or harmed? · anyone tried to force you to sign papers or use your money against your will?</span></div>
-    <div class="screenitem"><strong><span class="snum">22</span>Stressors and Support</strong> <span>— stressors · emotional support available? · screened for traumatic life experiences (acknowledges/denies).</span></div>
-    <div class="screenitem"><strong><span class="snum">23</span>Strengths and Abilities</strong> <span>— housing/residential stability · cultural/spiritual/religious beliefs and practices · employed or has income/benefits · expressed desire/motivation for change · interpersonal relationships and supports.</span></div>
-    <div class="screenitem"><strong><span class="snum">24</span>Restraint/Seclusion Safety &amp; Prevention</strong> <span>— previously required restraint/seclusion? · ever placed in restraints (denies/confirms) + coping skills to maintain control · pre-existing medical conditions/disabilities raising restraint risk · history of sexual/physical abuse raising psychological risk · patient informed restraint/seclusion may be needed · patient given restraint/seclusion information · permission for family/significant other notification if restrained · Standard Release of Information form obtained?</span></div>
-    <div class="screenitem"><strong><span class="snum">25</span>Traumatic Brain Injury History</strong> <span>— history of TBI?</span></div>
-    <div class="screenitem"><strong><span class="snum">26</span>Educational Needs/Learning Style</strong> <span>— barriers to learning · learning style preferences: 1:1 · Demonstration · Group · Printed materials · Verbal explanation · Video/education TV.</span></div>
-    <div class="screenitem"><strong><span class="snum">27</span>Anticipated Discharge Needs</strong> <span>— patient's goal for discharge · where do you live (housing status) · method of transportation upon discharge · anticipated barriers to discharge.</span></div>
+    <div class="screenitem" id="sec27-1"><strong><span class="snum">1</span>Allergy/Adverse Drug Reaction Review</strong> <span>— remote allergy data (noted if none available) · facility allergy/ADR list · review conducted by: Nurse · confirm the result line: “Allergy/Adverse Drug Reaction list confirmed.”</span></div>
+    <div class="screenitem" id="sec27-2"><strong><span class="snum">2</span>Medication Review</strong> <span>— did the patient bring medication(s) from home? · medication review to be conducted by Provider.</span></div>
+    <div class="screenitem" id="sec27-3"><strong><span class="snum">3</span>General Information</strong> <span>— chief complaint (patient's own words) · admission information given by · legal guardian/conservator? · preferred language · preferred mode of communication · care-provider sex preference.</span></div>
+    <div class="screenitem" id="sec27-4"><strong><span class="snum">4</span>Admission/Commitment Status</strong> <span>— voluntary / involuntary · status documentation/forms reviewed by RN · copy placed in paper chart · scanned into EHR · patient expressing a desire or plan to leave? · wandering history · Patient Observation Status (e.g., 15-minute checks).</span></div>
+    <div class="screenitem" id="sec27-5"><strong><span class="snum">5</span>Visitor Information</strong> <span>— the patient's visitor restriction preferences.</span></div>
+    <div class="screenitem" id="sec27-6"><strong><span class="snum">6</span>Environmental Safety Management</strong> <span>— hazardous items check completed · patient oriented to unit · patient educated on ability to lock their bedroom door.</span></div>
+    <div class="screenitem" id="sec27-7"><strong><span class="snum">7</span>Items at Bedside</strong> <span>— items remaining with the patient (e.g., visual aids).</span></div>
+    <div class="screenitem" id="sec27-8"><strong><span class="snum">8</span>Activities of Daily Living</strong> <span>— hygiene ADLs: level of independence.</span></div>
+    <div class="screenitem" id="sec27-9"><strong><span class="snum">9</span>Functional and Sleep</strong> <span>— decline in function/independence in the last 6 months (+ describe) · sleeping behaviors, past 2 weeks · sleep practices, items, routines · usual hours of sleep · difficult to awaken from sleeping? · preference for how best to awaken (minimize startle).</span></div>
+    <div class="screenitem" id="sec27-10"><strong><span class="snum">10</span>Pain Assessment</strong> <span>— currently in pain? · pain scale used · location · pain descriptor + pain score · patient's acceptable pain goal · progress toward goal? · primary pain: type · describe pain (quality) · pain interventions.</span></div>
+    <div class="screenitem" id="sec27-11"><strong><span class="snum">11</span>Morse Fall Scale &amp; TIPS Program</strong> <span>— history of falling (immediate or within 3 months) · secondary diagnosis · ambulatory aid · IV therapy/heparin lock · gait/transferring · mental status · total score + risk statement.</span></div>
+    <div class="screenitem" id="sec27-12"><strong><span class="snum">12</span>Advance Directive</strong> <span>— notification of rights: written notification provided · patient reports having a Mental Health Advance Directive · wishes information/assistance with Advance Care Planning/Advance Directive?</span></div>
+    <div class="screenitem" id="sec27-13"><strong><span class="snum">13</span>Legal Issues</strong> <span>— current legal issues.</span></div>
+    <div class="screenitem" id="sec27-14"><strong><span class="snum">14</span>Infectious Disease Risk Screen</strong> <span>— travel within US, last 21 days · travel outside US, last 21 days · exposure, last 14 days · other exposure to infectious disease · symptoms reported · history of MDRO.</span></div>
+    <div class="screenitem" id="sec27-15"><strong><span class="snum">15</span>Nutrition Screening</strong> <span>— malnutrition screening: weight, previous 6 months (auto-pulled measurement) · lost weight recently without trying (points) · eating poorly due to decreased appetite (points) · total score · teeth concerns · overeating to feeling sick/vomiting · gained 10 lbs+ in past 3 months without trying · food allergies/intolerance/special dietary needs/cultural-religious preferences · Food Insecurity Screening (2 questions, past 12 months).</span></div>
+    <div class="screenitem" id="sec27-16"><strong><span class="snum">16</span>Spirituality</strong> <span>— religious practices / spiritual concerns for the chaplain, provider, or team?</span></div>
+    <div class="screenitem" id="sec27-17"><strong><span class="snum">17</span>Risk Screenings</strong> <span>— Alcohol Screen (to be completed by Provider): consumes alcohol? · history of alcohol withdrawal? · Tobacco Use: status · alternative nicotine products? · Substance Use Assessment: recreational drugs or narcotics — prescription or non-prescription?</span></div>
+    <div class="screenitem" id="sec27-18"><strong><span class="snum">18</span>Suicide Screen</strong> <span>— the C-SSRS was completed within 24 hours prior to admission (confirm and document).</span></div>
+    <div class="screenitem" id="sec27-19"><strong><span class="snum">19</span>Risk and Protective Factors</strong> <span>— risk factors (e.g., history of mental health hospitalization + describe) · protective factors and reasons for living (checklist + comment field).</span></div>
+    <div class="screenitem" id="sec27-20"><strong><span class="snum">20</span>Violence Risk Screen</strong> <span>— violence to others (past 6 months / prior) · to property/objects (past 6 months / prior) · ever violent in an inpatient hospital setting · current thoughts of violence · current thoughts of homicide · actions taken.</span></div>
+    <div class="screenitem" id="sec27-21"><strong><span class="snum">21</span>Exposure to Violence and Abuse Pre-Screen</strong> <span>— worried for your safety / will be hurt or harmed? · anyone tried to force you to sign papers or use your money against your will?</span></div>
+    <div class="screenitem" id="sec27-22"><strong><span class="snum">22</span>Stressors and Support</strong> <span>— stressors · emotional support available? · screened for traumatic life experiences (acknowledges/denies).</span></div>
+    <div class="screenitem" id="sec27-23"><strong><span class="snum">23</span>Strengths and Abilities</strong> <span>— housing/residential stability · cultural/spiritual/religious beliefs and practices · employed or has income/benefits · expressed desire/motivation for change · interpersonal relationships and supports.</span></div>
+    <div class="screenitem" id="sec27-24"><strong><span class="snum">24</span>Restraint/Seclusion Safety &amp; Prevention</strong> <span>— previously required restraint/seclusion? · ever placed in restraints (denies/confirms) + coping skills to maintain control · pre-existing medical conditions/disabilities raising restraint risk · history of sexual/physical abuse raising psychological risk · patient informed restraint/seclusion may be needed · patient given restraint/seclusion information · permission for family/significant other notification if restrained · Standard Release of Information form obtained?</span></div>
+    <div class="screenitem" id="sec27-25"><strong><span class="snum">25</span>Traumatic Brain Injury History</strong> <span>— history of TBI?</span></div>
+    <div class="screenitem" id="sec27-26"><strong><span class="snum">26</span>Educational Needs/Learning Style</strong> <span>— barriers to learning · learning style preferences: 1:1 · Demonstration · Group · Printed materials · Verbal explanation · Video/education TV.</span></div>
+    <div class="screenitem" id="sec27-27"><strong><span class="snum">27</span>Anticipated Discharge Needs</strong> <span>— patient's goal for discharge · where do you live (housing status) · method of transportation upon discharge · anticipated barriers to discharge.</span></div>
   </div>
 
   <p class="sec-sub" style="margin-top:20px; margin-bottom:4px;"><strong>Also on the screen:</strong></p>
@@ -625,7 +660,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
     <p style="margin-top:6px;">Chart the note with the hazardous-items result — <strong>cosign</strong>.</p>
   </div>
 
-  <h2 class="sec">Part 6 — <span class="accent">Tick-Off Sheet</span></h2>
+  <h2 class="sec" id="sec-part6">Part 6 — <span class="accent">Tick-Off Sheet</span></h2>
   <p class="sec-sub">Print this page and check items off as the admission is charted — the five notes in sequence, the care plan, then the finish duties.</p>
   <div class="tickoff">
     <div class="lbl">✓ Admission Complete When All Are Done</div>
@@ -641,7 +676,7 @@ body .peptopia-hdr{background:var(--hdr);border-radius:14px;width:100%}
   </div>
 
   <footer>
-    Intake Procedures · Built from the unit's posted Admission Check List, the typed Admission Checklist, the unit's handwritten admission notes, the Intake Screen, and a worked sample of the completed admission notes · October 2026
+    Intake Procedures · October 2026
   </footer>
 
 </div>
@@ -777,7 +812,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
   <div class="pgt-card">
     <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
-    <ol id="pgtList"></ol>
+    <ol id="pgtList"><li><a href="#sec-glance">The Admission at a Glance</a></li><li><a href="#sec-part1">Part 1 — Before the Patient Arrives</a></li><li><a href="#sec-part2">Part 2 — On Arrival to the Unit</a></li><li><a href="#sec-part3">Part 3 — The Admission Checklist, In Sequence</a></li><li><a href="#sec-part4">Part 4 — Two Ways Into the Unit</a></li><li><a href="#sec-part5">Part 5 — Inside the Notes, Section by Section</a></li><li><a href="#sec-part6">Part 6 — Tick-Off Sheet</a></li></ol>
   </div>
 </div>
 <script>
@@ -794,14 +829,14 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
   function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   function build(){
-    if(built) return; built=true;
+    if(built) return; built=true; if(list.children.length) return;
     var seen={}, items=[];
     var links=document.querySelectorAll('.index ol a[href^="#"]');
     for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
     if(!items.length){
       var hs=document.querySelectorAll('h2');
       for(var j=0;j<hs.length;j++){
-        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id); if(!id){ id='sec-auto-'+j; hd.id=id; }
         if(!id) continue;
         var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
         if(!txt||txt.length<3) continue;
@@ -836,5 +871,71 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
+
+<div class="statoverlay" id="statpop" role="dialog" aria-modal="true" aria-label="Card detail">
+  <div class="statpopup">
+    <div class="statpane" id="statpane-5" hidden>
+      <h3>5 — Chart Notes in the Admission Set</h3>
+      <ul class="statlist"><li><a class="roundnum" href="#note-intake" aria-label="Jump to Intake Screen in Part 3">1</a> Intake Screen</li><li><a class="roundnum" href="#note-database" aria-label="Jump to Admission Data Base in Part 3">2</a> Admission Data Base</li><li><a class="roundnum" href="#note-behavioral" aria-label="Jump to Behavioral Agreement Note in Part 3">3</a> Behavioral Agreement Note</li><li><a class="roundnum" href="#note-education" aria-label="Jump to Patient Education in Part 3">4</a> Patient Education</li><li><a class="roundnum" href="#note-skin" aria-label="Jump to Skin Inspection/Assessment in Part 3">5</a> Skin Inspection/Assessment</li></ul>
+    </div>
+    <div class="statpane" id="statpane-27" hidden>
+      <h3>27 — Sections on the Intake Screen</h3>
+      <div class="statscroll"><ul class="statlist"><li><a class="roundnum" href="#sec27-1" aria-label="Jump to section 1: Allergy/Adverse Drug Reaction Review">1</a> Allergy/Adverse Drug Reaction Review</li><li><a class="roundnum" href="#sec27-2" aria-label="Jump to section 2: Medication Review">2</a> Medication Review</li><li><a class="roundnum" href="#sec27-3" aria-label="Jump to section 3: General Information">3</a> General Information</li><li><a class="roundnum" href="#sec27-4" aria-label="Jump to section 4: Admission/Commitment Status">4</a> Admission/Commitment Status</li><li><a class="roundnum" href="#sec27-5" aria-label="Jump to section 5: Visitor Information">5</a> Visitor Information</li><li><a class="roundnum" href="#sec27-6" aria-label="Jump to section 6: Environmental Safety Management">6</a> Environmental Safety Management</li><li><a class="roundnum" href="#sec27-7" aria-label="Jump to section 7: Items at Bedside">7</a> Items at Bedside</li><li><a class="roundnum" href="#sec27-8" aria-label="Jump to section 8: Activities of Daily Living">8</a> Activities of Daily Living</li><li><a class="roundnum" href="#sec27-9" aria-label="Jump to section 9: Functional and Sleep">9</a> Functional and Sleep</li><li><a class="roundnum" href="#sec27-10" aria-label="Jump to section 10: Pain Assessment">10</a> Pain Assessment</li><li><a class="roundnum" href="#sec27-11" aria-label="Jump to section 11: Morse Fall Scale &amp; TIPS Program">11</a> Morse Fall Scale &amp; TIPS Program</li><li><a class="roundnum" href="#sec27-12" aria-label="Jump to section 12: Advance Directive">12</a> Advance Directive</li><li><a class="roundnum" href="#sec27-13" aria-label="Jump to section 13: Legal Issues">13</a> Legal Issues</li><li><a class="roundnum" href="#sec27-14" aria-label="Jump to section 14: Infectious Disease Risk Screen">14</a> Infectious Disease Risk Screen</li><li><a class="roundnum" href="#sec27-15" aria-label="Jump to section 15: Nutrition Screening">15</a> Nutrition Screening</li><li><a class="roundnum" href="#sec27-16" aria-label="Jump to section 16: Spirituality">16</a> Spirituality</li><li><a class="roundnum" href="#sec27-17" aria-label="Jump to section 17: Risk Screenings">17</a> Risk Screenings</li><li><a class="roundnum" href="#sec27-18" aria-label="Jump to section 18: Suicide Screen">18</a> Suicide Screen</li><li><a class="roundnum" href="#sec27-19" aria-label="Jump to section 19: Risk and Protective Factors">19</a> Risk and Protective Factors</li><li><a class="roundnum" href="#sec27-20" aria-label="Jump to section 20: Violence Risk Screen">20</a> Violence Risk Screen</li><li><a class="roundnum" href="#sec27-21" aria-label="Jump to section 21: Exposure to Violence and Abuse Pre-Screen">21</a> Exposure to Violence and Abuse Pre-Screen</li><li><a class="roundnum" href="#sec27-22" aria-label="Jump to section 22: Stressors and Support">22</a> Stressors and Support</li><li><a class="roundnum" href="#sec27-23" aria-label="Jump to section 23: Strengths and Abilities">23</a> Strengths and Abilities</li><li><a class="roundnum" href="#sec27-24" aria-label="Jump to section 24: Restraint/Seclusion Safety &amp; Prevention">24</a> Restraint/Seclusion Safety &amp; Prevention</li><li><a class="roundnum" href="#sec27-25" aria-label="Jump to section 25: Traumatic Brain Injury History">25</a> Traumatic Brain Injury History</li><li><a class="roundnum" href="#sec27-26" aria-label="Jump to section 26: Educational Needs/Learning Style">26</a> Educational Needs/Learning Style</li><li><a class="roundnum" href="#sec27-27" aria-label="Jump to section 27: Anticipated Discharge Needs">27</a> Anticipated Discharge Needs</li></ul></div>
+    </div>
+    <div class="statpane" id="statpane-10" hidden>
+      <h3>10 — Sections on the Acute Care Transfer Pathway</h3>
+      <div class="statscroll"><ul class="statlist"><li><a class="roundnum" href="#sec10-1" aria-label="Jump to transfer section 1: General Information">1</a> General Information</li><li><a class="roundnum" href="#sec10-2" aria-label="Jump to transfer section 2: Activities of Daily Living">2</a> Activities of Daily Living</li><li><a class="roundnum" href="#sec10-3" aria-label="Jump to transfer section 3: Functional and Sleep">3</a> Functional and Sleep</li><li><a class="roundnum" href="#sec10-4" aria-label="Jump to transfer section 4: Legal Issues">4</a> Legal Issues</li><li><a class="roundnum" href="#sec10-5" aria-label="Jump to transfer section 5: Risk and Protective Factors">5</a> Risk and Protective Factors</li><li><a class="roundnum" href="#sec10-6" aria-label="Jump to transfer section 6: Violence Risk Screen">6</a> Violence Risk Screen</li><li><a class="roundnum" href="#sec10-7" aria-label="Jump to transfer section 7: Stressors and Support">7</a> Stressors and Support</li><li><a class="roundnum" href="#sec10-8" aria-label="Jump to transfer section 8: Strengths and Abilities">8</a> Strengths and Abilities</li><li><a class="roundnum" href="#sec10-9" aria-label="Jump to transfer section 9: Restraint/Seclusion Safety &amp; Prevention">9</a> Restraint/Seclusion Safety &amp; Prevention</li><li><a class="roundnum" href="#sec10-10" aria-label="Jump to transfer section 10: Traumatic Brain Injury">10</a> Traumatic Brain Injury</li></ul></div>
+    </div>
+    <div class="statpane" id="statpane-299" hidden>
+      <h3>≤299 — BAL Ceiling for ETOH Admissions</h3>
+      <p><strong>BAL</strong> is the <strong>blood alcohol level</strong> — the measured level of alcohol in the patient&rsquo;s blood, checked for <strong>ETOH</strong> (alcohol) admissions.</p>
+      <p>At the VA, the BAL is the gate for admitting an ETOH patient to the Mental Health Unit: the blood alcohol level has to be <strong>299 or below</strong>.</p>
+      <p>If the BAL is above 299, the patient goes to <strong>medical</strong>, or gets <strong>fluids and a redraw</strong> to show &le; 299 before coming to the unit.</p>
+    </div>
+    <button class="statclose" id="statclose" type="button" aria-label="Close">&#10005; Close</button>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('statpop'); if(!pop) return;
+  var panes={'5':'statpane-5','27':'statpane-27','10':'statpane-10','299':'statpane-299'};
+  var lastCard=null;
+  function openPane(key,card){
+    for(var k in panes){ var p=document.getElementById(panes[k]); if(p) p.hidden=(k!==key); }
+    lastCard=card||null;
+    if(lastCard) lastCard.classList.add('flipped');
+    setTimeout(function(){ pop.classList.add('open'); }, lastCard?220:0);
+  }
+  function closePane(){ pop.classList.remove('open'); if(lastCard) lastCard.classList.remove('flipped'); lastCard=null; }
+  document.querySelectorAll('.stat.flipcard').forEach(function(c){
+    c.addEventListener('click',function(){ openPane(c.getAttribute('data-statpop'),c); });
+    c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPane(c.getAttribute('data-statpop'),c); } });
+  });
+  document.getElementById('statclose').addEventListener('click',closePane);
+  pop.addEventListener('click',function(e){ if(e.target===pop) closePane(); });
+  pop.querySelectorAll('a.roundnum').forEach(function(a){ a.addEventListener('click',closePane); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePane(); });
+})();
+</script>
+
+
+<style id="intake-responsive-print-standard">
+/* ===== RESPONSIVE + PRINT STANDARD (guide build script \u00a724/\u00a725 \u2014 keep last) ===== */
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media(max-width:640px){
+  body{overflow-x:clip}
+  .wrap{padding-left:12px;padding-right:12px}
+  .stats,.checkgrid{grid-template-columns:1fr}
+  .flowrow{flex-wrap:wrap}
+}
+@media print{
+  @page{margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .stat,.step,.check,.screenitem{break-inside:avoid;box-shadow:none}
+  p,li{break-inside:avoid}
+}
+</style>
 </body>
 </html>
