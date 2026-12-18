@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Assessment</title>
+<link rel="icon" type="image/png" href="https://x-peps.com/X-Peps/btn-guides-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/X-Peps/btn-guides-holo.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+<style>
+/* === NURSING ORIENTATION v2 — RECREATED BUILD (Dec 4, 2026) ===
+   Clinical Guide build standard: Outfit headings / DM Sans body, light+dark,
+   powder-blue pastel family, slim rounded header bar, no banned filters. */
+:root{
+  --bg:#e9edfb;
+  --hdr:#c9d4f6;
+  --surface:#ffffff;
+  --surface-alt:#f8fafc;
+  --border:#cbd5e1;
+  --text:#0f172a;
+  --text-muted:#475569;
+  --accent:#2563eb;
+  --accent-light:#eff6ff;
+  --correct:#10b981;
+  --incorrect:#ef4444;
+  --header-bg:#1e3a8a;
+}
+.dark{
+  --bg:#0a0a1a;
+  --hdr:#16213d;
+  --surface:#0f172a;
+  --surface-alt:#1e293b;
+  --border:#334155;
+  --text:#e2e8f0;
+  --text-muted:#94a3b8;
+  --accent:#3b82f6;
+  --accent-light:rgba(59,130,246,0.1);
+  --header-bg:#0c2461;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.75;
+  font-size:1.05rem;
+  transition:background 0.3s,color 0.3s;
+}
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(37,99,235,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 90%, rgba(99,102,241,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+h1,h2,h3,.section-hdr,.callout-title,.scenario-title,.q-text,.qc-title{font-family:'Outfit',sans-serif}
+.guide-container{max-width:1200px;margin:0 auto;padding:1rem 1.4rem 5rem}
+.hidden{display:none !important}
+
+/* === STANDARD HEADER BAR (slim, rounded, pastel family) === */
+.peptopia-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;
+}
+.hdr-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.hdr-logo{width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.hdr-wordmark{line-height:1.15}
+.hdr-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:#1e1b4b;white-space:nowrap}
+.hdr-tag{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82;text-transform:uppercase}
+.dark .hdr-name{color:#f1f5f9}
+.dark .hdr-tag{color:#94a3b8}
+.hdr-actions{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.hdr-quiz-btn{
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--header-bg);color:#fff;border:2px solid var(--accent);border-radius:2rem;
+  padding:0 .95rem;height:38px;cursor:pointer;transition:all .2s;
+}
+.hdr-quiz-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.peptopia-iconbtn{
+  width:38px;height:38px;border-radius:50%;border:none;background:none;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block;
+  box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.hdr-theme-btn .icon-sun{display:none}
+.dark .hdr-theme-btn .icon-sun{display:block}
+.dark .hdr-theme-btn .icon-moon{display:none}
+@media (max-width:640px){
+  .hdr-name{font-size:.64rem;letter-spacing:.07em}
+  .hdr-tag{font-size:.42rem;letter-spacing:.2em}
+  .hdr-brand{gap:.45rem}
+  .hdr-logo{width:38px;height:38px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:34px;height:34px}
+  .hdr-quiz-btn{height:34px}
+  .hdr-actions{gap:5px}
+}
+@media (max-width:400px){
+  .hdr-logo{width:34px;height:34px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:32px;height:32px}
+  .hdr-quiz-btn{height:32px;font-size:.72rem;padding:0 .7rem}
+}
+
+/* === TITLE BLOCK (flush under the header bar) === */
+.title-block{
+  background:var(--surface);border:1px solid var(--border);border-radius:1.25rem;
+  padding:1.6rem 2rem;margin-top:.6rem;box-shadow:0 8px 24px rgba(15,23,42,.07);
+}
+.title-block h1{font-size:2.1rem;font-weight:800;letter-spacing:-0.01em;line-height:1.15;color:var(--text)}
+.title-block .subtitle{font-size:1.12rem;color:var(--text-muted);line-height:1.4;font-weight:500;margin-top:.3rem}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.35rem .85rem;border-radius:2rem;font-size:.8rem;font-weight:800;
+  text-transform:uppercase;cursor:pointer;transition:all .2s;text-decoration:none;letter-spacing:.5px;
+}
+.bdg-1{background:#cffafe;color:#155e75;border:1px solid #06b6d4}
+.bdg-2{background:#ffedd5;color:#7c2d12;border:1px solid #f97316}
+.bdg-3{background:#ede9fe;color:#4c1d95;border:1px solid #8b5cf6}
+.bdg-4{background:#fee2e2;color:#7f1d1d;border:1px solid #ef4444}
+.bdg-5{background:#ccfbf1;color:#134e4a;border:1px solid #14b8a6}
+.dark .bdg-1{background:rgba(34,211,238,.18);color:#67e8f9}
+.dark .bdg-2{background:rgba(251,146,60,.18);color:#fdba74}
+.dark .bdg-3{background:rgba(167,139,250,.18);color:#c4b5fd}
+.dark .bdg-4{background:rgba(248,113,113,.18);color:#fca5a5}
+.dark .bdg-5{background:rgba(20,184,166,.18);color:#5eead4}
+.badge:hover{transform:translateY(-1px)}
+
+/* === SECTIONS === */
+.section-hdr{position:relative;margin:2rem 0 0;padding:1.25rem 1.75rem;border-radius:1rem 1rem 0 0;font-size:1.6rem;font-weight:800;display:flex;align-items:center;overflow:hidden;border:2px solid;letter-spacing:-0.01em}
+.sec-num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;font-size:1.1rem;font-weight:800;margin-right:1rem;box-shadow:0 4px 12px rgba(0,0,0,0.25);flex-shrink:0}
+.top-btn{
+  display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
+  background:#10b981;border:2.5px solid #064e3b;color:white;font-size:1.4rem;
+  margin-left:auto;text-decoration:none;cursor:pointer;transition:transform .2s;box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.top-btn:hover{transform:scale(1.1) rotate(-10deg)}
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;margin:0 0 .5rem;font-size:1.05rem;border:2.5px solid;border-top:none;border-radius:0 0 1rem 1rem;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);background:var(--surface)}
+.sh-cyan{border-color:#06b6d4;background:linear-gradient(135deg,#083344,#0e7490);color:#a5f3fc}
+.sh-cyan + .compare-table{border-color:#06b6d4}
+.sh-cyan + .compare-table td{background:rgba(6,182,212,0.05)}
+.sh-cyan .sec-num{background:#06b6d4;color:#083344}
+.sh-orange{border-color:#f97316;background:linear-gradient(135deg,#431407,#9a3412);color:#fed7aa}
+.sh-orange + .compare-table{border-color:#f97316}
+.sh-orange + .compare-table td{background:rgba(249,115,22,0.05)}
+.sh-orange .sec-num{background:#f97316;color:#431407}
+.sh-purple{border-color:#8b5cf6;background:linear-gradient(135deg,#2e1065,#5b21b6);color:#ddd6fe}
+.sh-purple + .compare-table{border-color:#8b5cf6}
+.sh-purple + .compare-table td{background:rgba(139,92,246,0.05)}
+.sh-purple .sec-num{background:#8b5cf6;color:#2e1065}
+.sh-red{border-color:#ef4444;background:linear-gradient(135deg,#450a0a,#991b1b);color:#fecaca}
+.sh-red + .compare-table{border-color:#ef4444}
+.sh-red + .compare-table td{background:rgba(239,68,68,0.05)}
+.sh-red .sec-num{background:#ef4444;color:#450a0a}
+.sh-teal{border-color:#14b8a6;background:linear-gradient(135deg,#042f2e,#0d9488);color:#ccfbf1}
+.sh-teal + .compare-table{border-color:#14b8a6}
+.sh-teal + .compare-table td{background:rgba(20,184,166,0.05)}
+.sh-teal .sec-num{background:#14b8a6;color:#042f2e}
+.sh-indigo{border-color:#6366f1;background:linear-gradient(135deg,#1e1b4b,#3730a3);color:#e0e7ff}
+.sh-indigo + .compare-table{border-color:#6366f1}
+.sh-indigo + .compare-table td{background:rgba(99,102,241,0.05)}
+.sh-indigo .sec-num{background:#6366f1;color:#1e1b4b}
+.sh-rose{border-color:#f43f5e;background:linear-gradient(135deg,#4c0519,#9f1239);color:#ffe4e6}
+.sh-rose + .compare-table{border-color:#f43f5e}
+.sh-rose + .compare-table td{background:rgba(244,63,94,0.05)}
+.sh-rose .sec-num{background:#f43f5e;color:#4c0519}
+.compare-table th{background:rgba(0,0,0,0.05);color:var(--text);font-weight:800;padding:1.25rem;text-align:left;border-bottom:2px solid rgba(0,0,0,0.1);font-size:.95rem;text-transform:uppercase;letter-spacing:.5px}
+html.dark .compare-table th{background:rgba(0,0,0,0.2);border-bottom:2px solid rgba(255,255,255,0.05)}
+.compare-table td{color:var(--text);padding:1.25rem;border-bottom:1px solid rgba(0,0,0,0.05);vertical-align:top;line-height:1.6}
+html.dark .compare-table td{border-bottom:1px solid rgba(255,255,255,0.05)}
+.cat-label{font-weight:800;color:var(--accent);min-width:200px;border-right:2px solid rgba(0,0,0,0.05);font-size:1.1rem}
+html.dark .cat-label{border-right:2px solid rgba(255,255,255,0.05)}
+
+/* === LEARNING AIDS === */
+.scenario-box{background:linear-gradient(135deg,var(--surface-alt),var(--surface));border-left:8px solid var(--accent);padding:1.75rem;border-radius:.75rem;margin:1.5rem 0;box-shadow:0 4px 15px rgba(0,0,0,0.05);border:1px solid var(--border)}
+.scenario-title{font-weight:800;color:var(--accent);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;font-size:1.15rem;text-transform:uppercase;letter-spacing:.5px}
+.scenario-content{font-weight:500;color:var(--text);line-height:1.6}
+.callout-box{padding:1.5rem;border-radius:1rem;margin:1.5rem 0;border:2px solid;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 8px 25px rgba(0,0,0,0.08);background:var(--surface)}
+.co-critical{border-left:12px solid #ef4444;border-color:#ef4444}
+.co-critical .callout-title{color:#ef4444}
+.callout-title{font-weight:800;text-transform:uppercase;font-size:.95rem;letter-spacing:1px;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.callout-content{color:var(--text);font-weight:500;line-height:1.6;font-size:1.05rem}
+
+/* === QUIZ OVERLAY === */
+.quiz-overlay{position:fixed;inset:0;background:var(--bg);z-index:2000;overflow-y:auto;display:flex;flex-direction:column;cursor:pointer}
+.quiz-header{
+  max-width:1200px;width:100%;margin:0 auto;
+  padding:.75rem 1.5rem;background:var(--header-bg);color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:2001;border:2.5px solid var(--accent);border-radius:0 0 1.25rem 1.25rem;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.quiz-body{max-width:1200px;margin:1.5rem auto;width:100%;padding:0 1.5rem;flex-grow:1;cursor:default}
+.quiz-badge-btn{background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);padding:.4rem 1rem;border-radius:2rem;font-size:.8rem;font-weight:800;color:white;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.quiz-badge-btn:hover{background:white;color:var(--header-bg);transform:translateY(-2px)}
+.theme-toggle-btn{background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);border-radius:.75rem;padding:.35rem .6rem;cursor:pointer;font-size:1.2rem;transition:all .2s}
+.theme-toggle-btn:hover{background:white;color:var(--header-bg)}
+.q-card{background:var(--surface);border:2px solid var(--border);border-radius:1.5rem;padding:2.5rem;box-shadow:0 15px 40px rgba(0,0,0,0.15);transition:border-color .3s}
+.q-text{font-size:1.45rem;font-weight:800;margin-bottom:2rem;color:var(--text);line-height:1.4}
+.choice-row{display:flex;align-items:center;gap:1rem;padding:.85rem 1.25rem;border:2px solid var(--border);border-radius:1rem;cursor:pointer;transition:all .2s;margin-bottom:.75rem;background:var(--surface-alt);color:var(--text);font-weight:600}
+.choice-row:hover:not(.disabled){border-color:var(--accent);transform:translateX(5px);background:var(--accent-light)}
+.choice-row.correct{background:rgba(16,185,129,0.15) !important;border-color:#10b981 !important;color:#10b981 !important;font-weight:800;opacity:1 !important;transform:scale(1.02)}
+.choice-row.incorrect{background:rgba(239,68,68,0.15) !important;border-color:#ef4444 !important;color:#ef4444 !important;font-weight:800;opacity:1 !important}
+.choice-row.disabled{pointer-events:none;opacity:.6}
+.q-ans-icon{margin-left:auto;font-weight:900;font-size:1.4rem}
+.q-rationale{display:none;margin-top:2rem;border-radius:1rem;overflow:hidden;border:2px solid var(--accent);background:var(--surface-alt);animation:fadeIn .4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+.q-rationale.visible{display:block}
+.q-rat-hdr{padding:1rem 1.25rem;font-weight:900;font-size:1.1rem;color:white;display:flex;align-items:center;gap:.5rem}
+.q-rat-hdr.correct{background:linear-gradient(135deg,#10b981,#059669)}
+.q-rat-hdr.incorrect{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.q-rat-body{padding:1.25rem;color:var(--text);line-height:1.6}
+.q-rat-label{font-weight:900;color:var(--accent);margin-bottom:.5rem;text-transform:uppercase;font-size:.85rem;letter-spacing:1px}
+.choice-row.sata-mode{justify-content:flex-start}
+.choice-row.selected{border-color:var(--accent);background:var(--accent-light);transform:translateX(5px)}
+.checkbox-mock{width:22px;height:22px;border:2px solid var(--text-muted);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;margin-right:.5rem;transition:all .2s;flex-shrink:0}
+.choice-row.selected .checkbox-mock{background:var(--accent);border-color:var(--accent)}
+.choice-row.selected .checkbox-mock::after{content:'✓';color:white;font-size:14px;font-weight:900}
+.sata-submit-btn{margin-top:1.5rem;width:100%;padding:1.1rem;background:var(--accent);color:white;border:none;border-radius:1rem;font-weight:900;font-size:1.1rem;cursor:pointer;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 15px rgba(37,99,235,0.3);transition:all .2s}
+.sata-submit-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,0.4)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.exit-btn{background:#ef4444;color:white;border-radius:2rem;padding:.5rem 1.25rem;border:2px solid #991b1b;font-weight:900;font-size:.8rem;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:1px}
+.exit-btn:hover{background:#dc2626;transform:scale(1.05)}
+.score-indicator-circle{display:inline-flex;align-items:center;justify-content:center}
+
+/* === RESULTS OVERLAY === */
+.quiz-completion{background:linear-gradient(135deg,var(--surface-alt),var(--surface));border-radius:1.5rem;border:2px solid var(--accent);padding:2.5rem 2rem;box-shadow:0 20px 50px rgba(0,0,0,0.15)}
+.qc-title{font-size:2.2rem;font-weight:800;color:var(--header-bg);text-align:center;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:.75rem}
+html.dark .qc-title{color:#bfdbfe}
+.qc-unanswered{background:#fffbeb;border:2px solid #fbbf24;border-radius:1rem;padding:1rem 1.25rem;margin-bottom:2rem;text-align:center;color:#b45309;font-weight:800;font-size:1rem;box-shadow:0 4px 12px rgba(251,191,36,0.15)}
+html.dark .qc-unanswered{background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.4);color:#fde68a}
+.qc-perf{background:var(--surface);border-radius:1.25rem;padding:1.5rem;margin-bottom:2rem;border:1px solid var(--border);box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+.qc-perf-hdr,.qc-weak-hdr,.qc-retest-hdr{font-size:1.2rem;font-weight:900;color:var(--accent);margin-bottom:1rem;text-align:center;text-transform:uppercase;letter-spacing:1px}
+.qc-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media (max-width:600px){.qc-stats-grid{grid-template-columns:repeat(2,1fr)}}
+.qc-stat{background:var(--surface-alt);border:2px solid var(--border);border-radius:1rem;padding:1.25rem .5rem;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
+.qc-stat:hover{transform:translateY(-4px)}
+.qc-stat-total{border-color:rgba(99,102,241,0.4)}
+.qc-stat-correct{border-color:rgba(16,185,129,0.4)}
+.qc-stat-wrong{border-color:rgba(239,68,68,0.4)}
+.qc-stat-score{border-color:rgba(245,158,11,0.4)}
+.qc-stat-icon{font-size:2rem;margin-bottom:.5rem;line-height:1}
+.qc-stat-val{font-size:2.2rem;font-weight:900;color:var(--text);line-height:1}
+.qc-stat-correct .qc-stat-val{color:#10b981}
+.qc-stat-wrong .qc-stat-val{color:#ef4444}
+.qc-stat-score .qc-stat-val{color:#f59e0b}
+.qc-stat-lbl{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:.5rem;font-weight:800}
+.qc-weak{background:var(--surface);border-radius:1.25rem;padding:1.5rem;margin-bottom:2rem;border:1px solid var(--border)}
+.qc-weak-item{background:rgba(239,68,68,0.08);border-left:6px solid #ef4444;border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:.75rem}
+.qc-weak-q{font-weight:800;color:#b91c1c;font-size:1rem;line-height:1.4}
+html.dark .qc-weak-q{color:#fca5a5}
+.qc-weak-a{font-size:.9rem;color:var(--text-muted);margin-top:.4rem;font-weight:600}
+.qc-no-weak{text-align:center;color:#10b981;font-size:1.2rem;padding:1.5rem;font-weight:900;background:rgba(16,185,129,0.1);border-radius:1rem;border:2px dashed #10b981}
+.qc-divider{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:2rem 0;opacity:.5}
+.qc-retest-desc{color:var(--text-muted);font-size:1rem;text-align:center;margin-bottom:1.5rem;line-height:1.5;font-weight:500}
+.qc-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--border)}
+.qc-btn{padding:.85rem 1.75rem;border:none;border-radius:2rem;font-size:1rem;font-weight:800;cursor:pointer;transition:all .2s;color:white;display:inline-flex;align-items:center;gap:.5rem;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.qc-btn:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+.qc-btn-retest{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+.qc-btn-reset{background:linear-gradient(135deg,#B8739E,#A5648C)}
+.qc-btn-home{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+#nav-container{padding:1.5rem;text-align:center;animation:fadeIn .5s ease;margin-top:1rem}
+.click-continue-pulse{display:inline-block;font-weight:800;font-size:1.1rem;color:white;background:var(--accent);padding:.75rem 2rem;border-radius:2rem;box-shadow:0 0 15px var(--accent);animation:pulseBtn 2s infinite;cursor:pointer}
+@keyframes pulseBtn{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,99,235,0.7)}70%{transform:scale(1.05);box-shadow:0 0 0 15px rgba(37,99,235,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+
+/* === SMALL SCREENS === */
+@media (max-width:640px){
+  .guide-container{padding:.75rem .8rem 4rem}
+  .title-block{padding:1.25rem 1.1rem}
+  .title-block h1{font-size:1.55rem}
+  .section-hdr{font-size:1.22rem;padding:1rem 1.1rem}
+  .sec-num{width:34px;height:34px;font-size:.95rem;margin-right:.7rem}
+  .top-btn{width:34px;height:34px;font-size:1.1rem}
+  .compare-table{font-size:.95rem}
+  .compare-table th,.compare-table td{padding:.85rem}
+  .cat-label{min-width:118px;font-size:1rem}
+  .q-card{padding:1.5rem 1.1rem}
+  .q-text{font-size:1.2rem}
+  .quiz-body{padding:0 .8rem}
+  .qc-title{font-size:1.6rem}
+  .quiz-completion{padding:1.75rem 1.1rem}
+}
+@media screen and (max-width:640px){
+  .compare-table{display:block;overflow-x:auto}
+}
+
+/* === PRINT === */
+@media print{
+  .peptopia-hdr,.badge-row,.top-btn{display:none !important}
+  body{background:#fff}
+  .guide-container{max-width:100%;padding:0}
+  .quiz-overlay{display:none !important}
+}
+</style>
+<style id="medsurg-content">
+/* === CMSRN STUDY CONTENT — components carried from the guide, on the standard tokens === */
+:root{
+  --c-accent2:#0e9a8b; --c-red:#c0272d; --c-amber:#b97a0c; --c-green:#1d7a3a; --c-violet:#5b4bb0;
+  --c-chip:#dceef7; --c-warn-bg:#fdecec; --c-ok-bg:#e6f5ea; --c-note-bg:#fdf3e0; --c-code:#0b3d55;
+}
+.dark{
+  --c-accent2:#3ecbb8; --c-red:#ff7a80; --c-amber:#f2b84b; --c-green:#5ed07f; --c-violet:#a99af0;
+  --c-chip:#1d3a4a; --c-warn-bg:#3d1e20; --c-ok-bg:#17301f; --c-note-bg:#38300f; --c-code:#9fd8f5;
+}
+.title-block .ecg{display:block;margin:12px 0 2px;max-width:520px;width:100%}
+.study nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:16px 0 6px}
+.study nav.toc h2{font-size:16px;color:var(--accent);margin-bottom:8px}
+.study nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.study nav.toc li{margin:3px 0;break-inside:avoid}
+.study nav.toc a{color:var(--text);text-decoration:none;font-weight:500}
+.study nav.toc a:hover{color:var(--accent);text-decoration:underline}
+.study section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 18px 14px;margin:16px 0}
+.study section>h2{font-size:clamp(20px,3.6vw,27px);font-weight:800;color:var(--accent);border-bottom:2px solid var(--border);padding-bottom:7px;margin-bottom:10px}
+.study section>h2 .n{display:inline-block;background:var(--accent);color:#fff;border-radius:9px;padding:0 10px;margin-right:8px;font-size:.82em;vertical-align:2px}
+.study h3{font-size:18px;font-weight:700;color:var(--text);margin:14px 0 6px}
+.study h4{font-size:15.5px;font-weight:700;color:var(--accent);margin:10px 0 4px}
+.study p{margin:6px 0}
+.study ul,.study ol{margin:6px 0 8px;padding-left:22px}
+.study li{margin:3px 0}
+.study .small{font-size:13.5px;color:var(--text-muted)}
+.study table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.study th{background:var(--accent);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;text-align:left;padding:7px 9px}
+.study td{border:1px solid var(--border);padding:6px 9px;vertical-align:top;overflow-wrap:break-word}
+.study td a{overflow-wrap:anywhere}
+.study tr:nth-child(even) td{background:var(--surface-alt)}
+.study .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.study .stat{background:var(--surface-alt);border:1px solid var(--border);border-top:4px solid var(--c-accent2);border-radius:12px;padding:10px 12px;text-align:center}
+.study .stat .big{font-family:'Outfit',sans-serif;font-size:27px;font-weight:800;color:var(--accent)}
+.study .stat .lab{font-size:13px;color:var(--text-muted);font-weight:500}
+.study .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.study .grid2{grid-template-columns:1fr}.study nav.toc ol{columns:1}}
+.study .box{border-radius:12px;padding:10px 14px;margin:10px 0;border:1px solid var(--border)}
+.study .box.warn{background:var(--c-warn-bg);border-color:var(--c-red)}
+.study .box.ok{background:var(--c-ok-bg);border-color:var(--c-green)}
+.study .box.note{background:var(--c-note-bg);border-color:var(--c-amber)}
+.study .box .bt{font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:3px}
+.study .box.warn .bt{color:var(--c-red)}.study .box.ok .bt{color:var(--c-green)}.study .box.note .bt{color:var(--c-amber)}
+.study .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:10px 0}
+.study .step{flex:1 1 130px;background:var(--c-chip);border:1.5px solid var(--accent);border-radius:11px;padding:8px 10px;text-align:center;font-size:14px;font-weight:500}
+.study .step b{display:block;font-family:'Outfit',sans-serif;color:var(--accent);font-size:14.5px}
+.study .arrow{align-self:center;font-size:19px;color:var(--accent);padding:0 3px;font-weight:800}
+.study .bars{margin:10px 0}
+.study .bar-row{display:grid;grid-template-columns:215px 1fr 86px;gap:9px;align-items:center;margin:6px 0;font-size:14px}
+.study .bar-track{background:var(--surface-alt);border:1px solid var(--border);border-radius:7px;height:21px;overflow:hidden}
+.study .bar-fill{height:100%;background:linear-gradient(90deg,var(--c-accent2),var(--accent));border-radius:6px}
+.study .bar-val{font-family:'Outfit',sans-serif;font-weight:700;color:var(--accent)}
+@media(max-width:560px){.study .bar-row{grid-template-columns:130px 1fr 70px;font-size:12.5px}}
+@media(max-width:640px){.study table{table-layout:fixed}.study th,.study td{overflow-wrap:anywhere}}
+.study .chip{display:inline-block;background:var(--c-chip);border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin:2px 2px}
+.study .pill{display:inline-block;border-radius:6px;padding:0 7px;font-weight:700;font-size:13px;color:#fff}
+.study .pill.r{background:var(--c-red)}.study .pill.g{background:var(--c-green)}.study .pill.a{background:var(--c-amber)}.study .pill.v{background:var(--c-violet)}
+.study details{border:1.5px solid var(--border);border-radius:11px;margin:8px 0;background:var(--surface)}
+.study details summary{cursor:pointer;font-weight:700;font-family:'Outfit',sans-serif;padding:9px 13px;color:var(--accent);font-size:15.5px}
+.study details .ans{padding:2px 15px 11px;border-top:1px solid var(--border)}
+.study details .ans p{margin:5px 0}
+.study .correct{color:var(--c-green);font-weight:700}
+.study footer{text-align:center;color:var(--text-muted);font-size:13.5px;padding:14px}
+.study .mono{font-family:'DM Sans',monospace;font-weight:700;color:var(--c-code)}
+@media print{
+  html{font-size:10pt}
+  body{background:#fff;color:#000}
+  h2,h3,h4{break-after:avoid}
+  .study nav.toc{display:none}
+  .study section{border:1px solid #999;margin:10px 0}
+  .study table,.study tr,.study .box,.study .stat,.study .step{break-inside:avoid}
+  .study th{background:#ddd !important;color:#000}
+  .study details{break-inside:avoid}
+  .study details .ans{display:block}
+}
+</style>
+<style id="autofit-std">
+/* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
+img,svg{max-width:100%}
+</style>
+<style>
+@media screen{html.fit-clip *{max-width:100%!important}}
+</style>
+<style>
+.print-answers{display:none}
+@media print{.print-answers{display:block;border:1px solid #999;border-radius:12px;padding:12px 16px;margin:14px 0}.print-answers h3{margin-bottom:6px}}
+</style>
+</head>
+<body>
+
+<div class="guide-container" id="view-study">
+<header class="peptopia-hdr">
+    <a class="hdr-brand" href="https://x-peps.com/admin-portal/nursing-education.html">
+      <img class="hdr-logo" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Daily Assessment study guide">
+      <span class="hdr-wordmark">
+        <span class="hdr-name">DAILY ASSESSMENT</span><br>
+        <span class="hdr-tag">Study Guide</span>
+      </span>
+    </a>
+    <div class="hdr-actions">
+      <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+      <button class="peptopia-iconbtn hdr-theme-btn" onclick="toggleTheme(event)" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+    </div>
+  </header>
+
+  <div class="title-block">
+    <h1>Daily Assessment</h1>
+    <p class="subtitle">The Q8hr mental-health assessment — what to check, in the order the form runs.</p>
+    <svg class="ecg" viewBox="0 0 520 46" width="100%" height="46" aria-hidden="true"><polyline points="0,26 60,26 78,26 88,10 100,40 112,26 168,26 186,26 196,4 210,44 222,26 286,26 304,26 314,14 326,36 338,26 404,26 420,26 430,8 444,42 456,26 520,26" fill="none" stroke="#0e9a8b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="badge-row">
+      <a href="#s1" class="badge bdg-1">Rhythm</a>
+      <a href="#s2" class="badge bdg-2">Sequence</a>
+      <a href="#s3" class="badge bdg-3">Mental Status</a>
+      <a href="#s4" class="badge bdg-4">Safety</a>
+      <a href="#s5" class="badge bdg-5">Vitals</a>
+      <a href="#s6" class="badge bdg-1">Systems</a>
+      <a href="#s7" class="badge bdg-2">Red Flags</a>
+      <a href="#s8" class="badge bdg-3">Charting</a>
+      <a href="#s9" class="badge bdg-4">Practice</a>
+    </div>
+  </div>
+
+<div class="study">
+<nav class="toc index">
+  <h2>Contents — tap a section to jump</h2>
+  <ol>
+    <li><a href="#s1">The Q8hr Rhythm</a></li>
+    <li><a href="#s2">The Sequence</a></li>
+    <li><a href="#s3">Mental Status</a></li>
+    <li><a href="#s4">Safety &amp; Symptom Check</a></li>
+    <li><a href="#s5">Vitals &amp; Labs</a></li>
+    <li><a href="#s6">Body Systems</a></li>
+    <li><a href="#s7">Red Flags — Escalate</a></li>
+    <li><a href="#s8">Plan, Questions &amp; Notes</a></li>
+    <li><a href="#s9">Practice Questions (10)</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="n">1</span>The Q8hr Rhythm</h2>
+<p>The daily assessment on a mental-health unit runs on an <b>every-8-hours</b> cycle. Each round is one complete pass through the form — mental status, safety, vitals, body systems, plan — and each round is compared against the last one. The trend is the assessment: a score, a mood, or a behavior that is <b>changing</b> matters more than any single reading.</p>
+<div class="cards">
+  <div class="stat"><div class="big">Q8hr</div><div class="lab">The full assessment repeats every 8 hours</div></div>
+  <div class="stat"><div class="big">3</div><div class="lab">Scored check-ins each round — anxiety, depression, pain, each rated /10</div></div>
+  <div class="stat"><div class="big">2</div><div class="lab">Standing questions — any concerns today? and the discharge plan</div></div>
+  <div class="stat"><div class="big">6</div><div class="lab">Sections per round — header, mental status, safety, vitals, systems, plan</div></div>
+</div>
+<table>
+<tr><th>Round moment</th><th>What happens</th></tr>
+<tr><td><b>Start of shift</b></td><td>Review the last round's note — scores, sleep, appetite, behavior — so changes stand out.</td></tr>
+<tr><td><b>Bedside round</b></td><td>Mental-status check and the safety &amp; symptom check, face to face with the patient.</td></tr>
+<tr><td><b>Med pass</b></td><td>Vitals are checked at med pass; sugars, CIWA and COWS are scored where they apply; MedPass is marked complete.</td></tr>
+<tr><td><b>All shift long</b></td><td>Participation and behavior are observed continuously — groups, activities, interaction with others, time isolating in the room.</td></tr>
+<tr><td><b>End of round</b></td><td>Ask the two standing questions, settle the plan, and chart the round while it is fresh.</td></tr>
+</table>
+<div class="box note"><div class="bt">Teach it back</div>Every 8 hours I run the same complete pass: mental status, safety, vitals, systems, plan. I compare this round to the last — a change in score, sleep, appetite, or behavior is the finding that matters.</div>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span>The Sequence</h2>
+<p>Work the form top to bottom, in its own order. The order is the logic: <b>who the patient is, how their mind is working, whether they are safe, what the body shows, and what happens next.</b></p>
+<div class="flow">
+<div class="step"><b>1 · Header</b>Patient · Last 4 · Date · Room #</div><div class="arrow">➜</div>
+<div class="step"><b>2 · Mental Status</b>LOC, mood, thought, perception, insight</div><div class="arrow">➜</div>
+<div class="step"><b>3 · Safety Check</b>SI · HI · plan · scores · safe on unit?</div><div class="arrow">➜</div>
+<div class="step"><b>4 · Vitals &amp; Labs</b>Vital set · sugars · CIWA · COWS</div><div class="arrow">➜</div>
+<div class="step"><b>5 · Body Systems</b>Sleep, appetite, GI, GU, skin, motor</div><div class="arrow">➜</div>
+<div class="step"><b>6 · Plan &amp; Notes</b>Questions · discharge plan · notes</div>
+</div>
+<table>
+<tr><th>Section</th><th>What it captures</th><th>Where it comes from</th></tr>
+<tr><td><b>Header</b></td><td>Patient, last 4, date, room number — the right patient, the right round.</td><td>Assignment sheet and wristband check.</td></tr>
+<tr><td><b>Mental Status</b></td><td>How the patient presents and thinks right now (Section 3).</td><td>Bedside interview and observation.</td></tr>
+<tr><td><b>Safety &amp; Symptom Check</b></td><td>Risk items and the three /10 scores (Section 4).</td><td>Direct questions, asked every round.</td></tr>
+<tr><td><b>Vitals &amp; Labs</b></td><td>The vital set, sugars, withdrawal scores (Section 5).</td><td>Med pass and the chart.</td></tr>
+<tr><td><b>Body Systems</b></td><td>Sleep, appetite, and each body system (Section 6).</td><td>Patient report, meal and sleep records, observation.</td></tr>
+<tr><td><b>Plan, Questions &amp; Notes</b></td><td>The patient's own concerns, the discharge plan, and anything the next nurse needs (Section 8).</td><td>The closing conversation of the round.</td></tr>
+</table>
+<div class="box note"><div class="bt">Teach it back</div>The form runs in a fixed order — header, mental status, safety, vitals, systems, plan. I never skip ahead: safety is checked before body systems because what the patient tells me can change everything that follows.</div>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span>Mental Status</h2>
+<p>The mental-status section is the heart of the round — twelve domains, checked the same way every time so rounds can be compared. <b>Mood is what the patient reports; affect is what you observe.</b> Thought <b>process</b> is how thoughts connect; thought <b>content</b> is what the thoughts are about.</p>
+<table>
+<tr><th>Domain</th><th>What to check</th><th>The form's choices</th></tr>
+<tr><td><b>LOC</b></td><td>Level of consciousness and orientation.</td><td>Alert · Oriented to person / place / time · Disoriented · Lethargic</td></tr>
+<tr><td><b>Mood</b></td><td>The feeling the patient reports.</td><td>Normal · Anxious · Depressed · Elevated · Euphoric · Agitated · Labile</td></tr>
+<tr><td><b>Affect</b></td><td>The feeling you see expressed — does it match the mood?</td><td>Appropriate · Inappropriate · Constricted · Flat · Labile</td></tr>
+<tr><td><b>Speech</b></td><td>Rate, volume, amount, and clarity.</td><td>Normal · Slurred · Reduced · Mute · Pressured · Excessive · Garbled · Stuttering · Loud · Soft</td></tr>
+<tr><td><b>Participation</b></td><td>Engagement with the unit's day.</td><td>In groups · Interacting with others · Isolative · Not participating</td></tr>
+<tr><td><b>Appearance</b></td><td>Hygiene and dress.</td><td>Hygiene good / fair / poor · Dress appropriate / inappropriate</td></tr>
+<tr><td><b>Thought process</b></td><td>How the thoughts connect — the flow of thought.</td><td>Organized · Loose · Tangential · Flight of ideas · Circumstantial · Perseveration · Blocking</td></tr>
+<tr><td><b>Thought content</b></td><td>What the thoughts are about — the risk lives here.</td><td>Rational · SI (plan?) · HI (plan?) · Passive SI · Paranoid · Delusional · Suspicious · Phobic · Obsessive · Ideas of reference · Depressive · Somatic · Religious ideations</td></tr>
+<tr><td><b>Perception</b></td><td>Hallucinations, by sense.</td><td>None · Auditory · Visual · Tactile · Olfactory</td></tr>
+<tr><td><b>Impulse control</b></td><td>Can the patient hold back urges — and contract for safety?</td><td>Good · Fair · Poor · Unable to contract for safety</td></tr>
+<tr><td><b>Behavior</b></td><td>Conduct on the unit this round.</td><td>Cooperative · Uncooperative · Polite · Irritable · Withdrawn · Angry · Evasive · Dependent · Anxious · Combative · Negative</td></tr>
+<tr><td><b>Insight</b></td><td>Does the patient see their own part in the picture?</td><td>Aware, cooperating with the plan · Limited · None · Cognitively impaired · Sees own and others' contribution · Requesting alcohol/drug treatment</td></tr>
+</table>
+<div class="grid2">
+<div class="box warn"><div class="bt">The two standing prompts</div><b>Suicidal ideation — if so, ask if there is a plan.</b><br><b>Homicidal ideation — if so, ask if there is a plan.</b><br>Ideation with a plan is a different level of risk than ideation alone — the plan question is never skipped.</div>
+<div class="box note"><div class="bt">Process vs content</div>A patient who jumps from topic to topic and never lands has a <b>process</b> problem (tangential, flight of ideas). A patient whose connected thoughts are all about being watched has a <b>content</b> problem (paranoid). Chart them separately — they point to different care.</div>
+</div>
+<div class="box note"><div class="bt">Teach it back</div>Mental status is twelve domains in a fixed order. Mood is reported, affect is observed. Process is how thoughts connect, content is what they are about — and whenever SI or HI is present, I ask about a plan.</div>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span>Safety &amp; Symptom Check</h2>
+<p>Right after mental status comes the safety pass: eight direct questions and three scored ratings. These are <b>asked, not assumed</b> — every patient, every round, in plain words.</p>
+<p>
+<span class="chip">SI</span><span class="chip">HI</span><span class="chip">Plan</span><span class="chip">Passive SI</span><span class="chip">AVH</span><span class="chip">Paranoia</span><span class="chip">Racing / intrusive thoughts</span><span class="chip">Nightmares</span>
+</p>
+<div class="bars">
+<div class="bar-row"><span>Anxiety — patient's rating</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">0–10</span></div>
+<div class="bar-row"><span>Depression — patient's rating</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">0–10</span></div>
+<div class="bar-row"><span>Pain — rating + location</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">0–10</span></div>
+</div>
+<ul>
+<li><b>Passive SI</b> is its own line — thoughts of being dead or not caring, without active intent. It is recorded, not folded into SI.</li>
+<li><b>AVH</b> covers auditory and visual hallucinations together here; the detail lives in Perception (Section 3). Ask what the voices say — <b>command</b> content escalates (Section 7).</li>
+<li><b>Pain always carries a location.</b> A number without a place is half a finding.</li>
+<li>Compare all three scores to last round. A jump of several points is a finding even when the number itself looks ordinary.</li>
+</ul>
+<div class="box warn"><div class="bt">Safe on unit?</div>The round's safety pass ends with one yes/no judgment: <b>is this patient safe on the unit right now?</b> If the answer is no — or you are not sure — that is an escalation, not a note for later (Section 7).</div>
+<div class="box note"><div class="bt">Teach it back</div>Safety is eight asked questions — SI, HI, plan, passive SI, AVH, paranoia, racing or intrusive thoughts, nightmares — plus anxiety, depression, and pain scored 0–10, and a final yes/no: safe on the unit?</div>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span>Vitals &amp; Labs</h2>
+<p>The physical numbers ride along with the psychiatric round. On this unit <b>vitals are checked at med pass</b>, so the med-pass moment is when the vital set, the scores, and the MedPass check all come together.</p>
+<div class="cards">
+  <div class="stat"><div class="big">BP · HR · RR · T · SpO<sub>2</sub></div><div class="lab">The vital set — taken at med pass, every round</div></div>
+  <div class="stat"><div class="big">CIWA</div><div class="lab">Alcohol-withdrawal severity score</div></div>
+  <div class="stat"><div class="big">COWS</div><div class="lab">Opioid-withdrawal severity score</div></div>
+  <div class="stat"><div class="big">Sugars</div><div class="lab">Blood glucose where ordered — recorded with the round</div></div>
+</div>
+<table>
+<tr><th>Measure</th><th>Why it is on the form</th></tr>
+<tr><td><b>Vital set</b></td><td>Baseline and trend for every patient; abnormal vitals change the meaning of behavior changes (a new agitation with a fever is a medical workup, not just a behavior).</td></tr>
+<tr><td><b>Blood sugars</b></td><td>Hypoglycemia can mimic anxiety, confusion, and agitation — check the sugar before reading the behavior.</td></tr>
+<tr><td><b>CIWA</b></td><td>Scores alcohol-withdrawal severity so treatment follows the number. A CIWA climbing between rounds is an escalation (Section 7).</td></tr>
+<tr><td><b>COWS</b></td><td>Scores opioid-withdrawal severity the same way — trend it round to round.</td></tr>
+<tr><td><b>MedPass completed?</b></td><td>A yes/no on the form: the round is not complete until meds are given and marked, or a refusal is charted.</td></tr>
+</table>
+<div class="box note"><div class="bt">Teach it back</div>Vitals happen at med pass. Sugars explain behavior before I label it, and CIWA and COWS turn withdrawal into a number I can trend — rising scores get escalated, not just recorded.</div>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span>Body Systems</h2>
+<p>The last assessment pass walks the body system by system. Two of its lines do quiet diagnostic work: <b>sleep</b> and <b>appetite</b> are often the first objective signs that a patient's course is turning — better or worse.</p>
+<table>
+<tr><th>System</th><th>Check</th><th>The form's entries</th></tr>
+<tr><td><b>Sleep</b></td><td>Hours slept and quality — from the night record and the patient.</td><td>Hours · Quality · "Did not wake up" is itself a finding</td></tr>
+<tr><td><b>Appetite</b></td><td>Share of meals eaten, from the meal record.</td><td>&gt;75% · &gt;50% · &lt;50%</td></tr>
+<tr><td><b>Oral</b></td><td>Oral care done? Dentures in place and cared for?</td><td>Care done Y/N · Dentures Y/N</td></tr>
+<tr><td><b>GI – Metabolic</b></td><td>The four GI symptoms, asked directly.</td><td>Nausea · Vomiting · Diarrhea · Constipation</td></tr>
+<tr><td><b>GU</b></td><td>Voiding pattern and symptoms.</td><td>WNL · Dysuria · Frequency · Incontinence · Nocturia · Hematuria · Dribbling</td></tr>
+<tr><td><b>Cardiovascular</b></td><td>Stability and chest pain.</td><td>Vitals stable · Chest pain</td></tr>
+<tr><td><b>Respiratory</b></td><td>Breathing support in use.</td><td>O<sub>2</sub> · CPAP</td></tr>
+<tr><td><b>Integumentary</b></td><td>Skin integrity.</td><td>Skin intact</td></tr>
+<tr><td><b>Musculoskeletal</b></td><td>Movement and tremor.</td><td>Tremors · Motor normal</td></tr>
+<tr><td><b>Med side effects</b></td><td>Ask and observe — a line of its own on the form.</td><td>New tremor, stiffness, restlessness, or sedation gets reported and charted</td></tr>
+</table>
+<div class="grid2">
+<div class="box note"><div class="bt">Sleep &amp; appetite are trend lines</div>One bad night is a note; three shrinking nights plus falling appetite is a course change. These two lines are how the form catches it early — fill them in from the record, not from a guess at the bedside.</div>
+<div class="box warn"><div class="bt">Hygiene kit check</div>Appearance (Section 3) starts here in practice: if the hygiene kit has not been used, that is the appearance finding — offer it, then chart what you actually saw.</div>
+</div>
+<div class="box note"><div class="bt">Teach it back</div>Systems run sleep, appetite, oral, GI, GU, cardiovascular, respiratory, skin, musculoskeletal — plus med side effects. Sleep and appetite are trend lines: I take them from the record, every round, the same way.</div>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span>Red Flags — Escalate</h2>
+<p>Most rounds are routine. These findings are not — each one moves the patient up the chain <b>now</b>: charge nurse and provider notified, observation increased, and the finding charted in the patient's own words where words are the evidence.</p>
+<table>
+<tr><th>Red flag</th><th>Why it escalates</th></tr>
+<tr><td><b>SI or HI with a plan</b></td><td>Ideation plus a plan is the highest-risk combination on the form — the standing prompts exist to catch exactly this.</td></tr>
+<tr><td><b>Unable to contract for safety</b></td><td>The patient cannot promise to stay safe — the safety judgment behind "safe on unit?" has failed.</td></tr>
+<tr><td><b>Command hallucinations</b></td><td>Voices instructing the patient to act — especially to harm — turn a perception finding into a safety emergency.</td></tr>
+<tr><td><b>Combative or rapidly escalating behavior</b></td><td>Behavior moving the wrong way between rounds predicts incidents; early help beats late restraint.</td></tr>
+<tr><td><b>Chest pain</b></td><td>A medical emergency wherever it appears — it is never "just anxiety" until it is ruled out.</td></tr>
+<tr><td><b>New confusion or a drop in LOC</b></td><td>Delirium until proven otherwise — think sugar, infection, withdrawal, and med effects, and get the patient seen.</td></tr>
+<tr><td><b>CIWA or COWS climbing</b></td><td>Withdrawal is progressing faster than the current plan — untreated, it becomes a medical emergency.</td></tr>
+<tr><td><b>Scores jumping several points</b></td><td>Anxiety, depression, or pain up sharply since last round means something changed — find out what, and hand it up.</td></tr>
+</table>
+<div class="box warn"><div class="bt">How to escalate</div>Stay with the patient · notify the charge nurse and provider now · increase observation per protocol · chart what you saw and heard, quoting the patient where it counts. Escalating early is never the wrong call — a red flag handed up and stood down costs nothing; one charted and sat on can cost everything.</div>
+<div class="box note"><div class="bt">Teach it back</div>Plans behind ideation, no contract for safety, command voices, chest pain, new confusion, climbing withdrawal scores — those leave the routine round and go straight up the chain, the same round I find them.</div>
+</section>
+
+<section id="s8">
+<h2><span class="n">8</span>Plan, Questions &amp; Notes</h2>
+<p>The form closes with the patient, not the nurse: two standing questions and a notes space. This is also where documentation quality is decided — the next nurse, and the whole team, runs on what this section says.</p>
+<div class="flow">
+<div class="step"><b>Ask</b>"Any questions or concerns for me today?"</div><div class="arrow">➜</div>
+<div class="step"><b>Look ahead</b>"Discharge plan?" — where does it stand?</div><div class="arrow">➜</div>
+<div class="step"><b>Write it</b>Notes: what changed, what was done, what to watch</div>
+</div>
+<table>
+<tr><th>Chart it right</th><th>How</th></tr>
+<tr><td><b>Observe, don't label</b></td><td>Write what you saw and heard — "paced the hall for 20 minutes, declined group" — not a judgment word.</td></tr>
+<tr><td><b>Quote the patient</b></td><td>Thought content and perception go in the patient's own words; a quote is evidence, a summary is an opinion.</td></tr>
+<tr><td><b>Scores as numbers</b></td><td>Anxiety 7/10, depression 4/10, pain 3/10 with location — numbers trend, adjectives don't.</td></tr>
+<tr><td><b>Complete every section</b></td><td>A blank line reads as "not assessed." If something could not be checked, say so and say why.</td></tr>
+<tr><td><b>Answer the standing questions</b></td><td>Concerns and discharge plan are asked every round — a "none today" is still an answer worth charting.</td></tr>
+<tr><td><b>Close the loop</b></td><td>Med side effects and MedPass completion are part of the note, not an afterthought.</td></tr>
+</table>
+<div class="box note"><div class="bt">Teach it back</div>I close every round with the patient's own questions and the discharge plan. My note records observations and quotes, scores as numbers, and every section completed — because the next round is only as good as this note.</div>
+</section>
+
+<section id="s9">
+<h2><span class="n">9</span>Practice Questions</h2>
+<p>Ten mixed questions from the whole round. Answers stay hidden until you open each one — on paper, the key prints at the end of the guide.</p>
+<table>
+<tr><th>Question</th><th>Reviews</th></tr>
+<tr><td>Q1 · Q2</td><td>Safety prompts · thought process vs content</td></tr>
+<tr><td>Q3 · Q4</td><td>Mood vs affect · participation</td></tr>
+<tr><td>Q5 · Q6</td><td>CIWA · COWS</td></tr>
+<tr><td>Q7 · Q8</td><td>Appetite · escalation</td></tr>
+<tr><td>Q9 · Q10</td><td>Command hallucinations · vitals at med pass</td></tr>
+</table>
+
+<details><summary>Q1 · During the mental-status check, a patient endorses suicidal ideation. What is the nurse's next question?</summary><div class="ans"><p>A. "How is your appetite today?" &nbsp; B. "Do you have a plan?" &nbsp; C. "How did you sleep last night?" &nbsp; D. "Would you like to go to group?"</p><p class="correct">Answer: B</p><p>The form's standing prompt is: suicidal ideation — if so, ask if there is a plan. A plan changes the risk level and the response. Appetite (A) and sleep (C) are body-system lines that come later in the sequence; group (D) is a participation item. None of them outranks establishing whether a plan exists.</p></div></details>
+
+<details><summary>Q2 · A patient jumps from topic to topic, speaks rapidly, and never reaches the point of any sentence. Which domain is abnormal, and with what finding?</summary><div class="ans"><p>A. Thought content — paranoid &nbsp; B. Perception — auditory &nbsp; C. Thought process — tangential / flight of ideas &nbsp; D. Insight — limited</p><p class="correct">Answer: C</p><p>How thoughts connect is thought process; drifting off the point is tangential, and rapid topic-jumping is flight of ideas. Content (A) is what the thoughts are about, perception (B) is hallucination, and insight (D) is self-understanding — none of those describes the flow of speech.</p></div></details>
+
+<details><summary>Q3 · A patient says "I feel hopeless," while smiling and joking with peers. How is this charted?</summary><div class="ans"><p>A. Mood flat, affect depressed &nbsp; B. Mood depressed, affect inappropriate to the stated mood &nbsp; C. Mood euphoric, affect labile &nbsp; D. Both mood and affect normal</p><p class="correct">Answer: B</p><p>Mood is what the patient reports — hopeless, so depressed. Affect is what you observe — smiling and joking — which does not match the report, so it is charted as inappropriate. The mismatch itself is the finding; averaging the two into "normal" (D) erases it.</p></div></details>
+
+<details><summary>Q4 · All shift, a patient stays in his room, declines groups, and does not interact with peers. Participation is charted as:</summary><div class="ans"><p>A. In groups &nbsp; B. Interacting with others &nbsp; C. Isolative / not participating &nbsp; D. Cooperative</p><p class="correct">Answer: C</p><p>Participation records engagement with the unit's day. Staying in the room and declining groups is isolative, not participating. Cooperative (D) belongs to the Behavior domain — a patient can be politely cooperative and still isolative, which is why the form keeps the domains separate.</p></div></details>
+
+<details><summary>Q5 · CIWA is scored on this form in order to:</summary><div class="ans"><p>A. Grade opioid withdrawal severity &nbsp; B. Grade alcohol withdrawal severity so treatment follows the score &nbsp; C. Screen for depression &nbsp; D. Measure pain intensity</p><p class="correct">Answer: B</p><p>CIWA is the alcohol-withdrawal scale; the score drives withdrawal treatment and is trended round to round. Opioid withdrawal is COWS (A). Depression is one of the /10 patient ratings, and pain is the third — neither is a CIWA item.</p></div></details>
+
+<details><summary>Q6 · A patient in opioid withdrawal is restless, sweating, and reporting body aches. Which score captures the severity?</summary><div class="ans"><p>A. CIWA &nbsp; B. Anxiety /10 &nbsp; C. COWS &nbsp; D. Pain /10 alone</p><p class="correct">Answer: C</p><p>COWS is the opioid-withdrawal severity scale — it bundles the restlessness, sweating, aches, and the rest of the withdrawal picture into one trendable number. CIWA (A) is the alcohol scale. The /10 ratings (B, D) are the patient's own single-symptom scores, not withdrawal assessments.</p></div></details>
+
+<details><summary>Q7 · Meal records show a patient ate about a quarter of each meal today. Appetite is charted as:</summary><div class="ans"><p>A. &gt;75% &nbsp; B. &gt;50% &nbsp; C. &lt;50% &nbsp; D. WNL</p><p class="correct">Answer: C</p><p>The form's appetite scale is three bands: &gt;75%, &gt;50%, &lt;50%. A quarter of meals eaten falls in the &lt;50% band. WNL (D) is a GU entry on this form, not an appetite value — every line uses its own scale.</p></div></details>
+
+<details><summary>Q8 · At the end of the safety check, a patient who endorsed SI with a plan says he cannot promise to stay safe on the unit. The nurse's action:</summary><div class="ans"><p>A. Chart it and recheck next round &nbsp; B. Mark "safe on unit: no," stay with the patient, and notify the charge nurse and provider now &nbsp; C. Offer a hygiene kit and reassess after dinner &nbsp; D. Note "unable to contract" and finish the body-systems pass first</p><p class="correct">Answer: B</p><p>Ideation with a plan plus inability to contract for safety is the form's highest-risk combination: the answer to "safe on unit?" is no, and that escalates immediately — stay with the patient and notify up the chain. Charting and waiting (A), routine comforts (C), and finishing the sequence first (D) all leave a known risk unattended.</p></div></details>
+
+<details><summary>Q9 · A patient reports: "The voices are telling me to hurt the man in the next room." This is charted and handled as:</summary><div class="ans"><p>A. Perception: auditory hallucinations — routine note &nbsp; B. Command hallucinations — a red flag; escalate now and quote the patient in the note &nbsp; C. Thought content: obsessive &nbsp; D. A dream report — chart under nightmares</p><p class="correct">Answer: B</p><p>Voices that instruct the patient to act are command hallucinations. The content — an instruction to harm an identified person — makes this a safety emergency, not a routine perception entry (A). It is perception, not thought content (C), and it was reported awake, not as a dream (D). The quote itself is the evidence, so it goes in the note verbatim.</p></div></details>
+
+<details><summary>Q10 · On this unit, the vital set for the round is taken:</summary><div class="ans"><p>A. Only when a patient complains of symptoms &nbsp; B. At med pass &nbsp; C. Once a day, at midnight &nbsp; D. By the incoming shift, from the chart</p><p class="correct">Answer: B</p><p>Vitals are checked at med pass — that is the unit's standing practice noted on the assessment sheet, and it is why the vital set, sugars, withdrawal scores, and the MedPass check all land in the same section of the form. Symptom-only checks (A) miss silent changes; the round is Q8hr, not daily (C); and values are measured, not copied forward (D).</p></div></details>
+</section>
+
+<details><summary>Sources</summary>
+<p class="small">Built from the unit's Q8hr assessment worksheet — the detailed daily-assessment sheet — with the rounds shorthand sheets (per-patient mood, pain, anxiety, depression, SI/HI/AVH, sleep, appetite, and plan prompts). Clinical framing follows standard nursing practice for the mental-status examination, the CIWA alcohol-withdrawal scale, and the COWS opioid-withdrawal scale.</p>
+</details>
+
+<div class="print-answers">
+<h3>Answer Key — Practice Questions</h3>
+<ol>
+<li><b>B</b> — SI endorsed: ask if there is a plan (standing prompt).</li>
+<li><b>C</b> — Thought process: tangential / flight of ideas.</li>
+<li><b>B</b> — Mood depressed (reported); affect inappropriate (observed mismatch).</li>
+<li><b>C</b> — Participation: isolative / not participating.</li>
+<li><b>B</b> — CIWA grades alcohol-withdrawal severity.</li>
+<li><b>C</b> — COWS grades opioid-withdrawal severity.</li>
+<li><b>C</b> — Appetite: a quarter of meals = &lt;50% band.</li>
+<li><b>B</b> — Safe on unit: no — stay with the patient, notify charge nurse and provider now.</li>
+<li><b>B</b> — Command hallucinations: escalate now; quote the patient in the note.</li>
+<li><b>B</b> — Vitals are checked at med pass.</li>
+</ol>
+</div>
+
+<footer>
+<p><b>Source:</b> the unit Q8hr assessment worksheet and daily rounds sheets; standard mental-status, CIWA, and COWS practice.</p>
+<p>Version 2026.12.18 · Created December 18, 2026</p>
+</footer>
+</div>
+</div>
+
+<script>
+function toggleTheme(e) { 
+    if(e) e.stopPropagation(); 
+    document.documentElement.classList.toggle('dark'); 
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.innerHTML = document.documentElement.classList.contains('dark') ? '☀️' : '🌙');
+}
+</script>
+
+<style id="pgt-trio-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+.pgt-pop{position:fixed;inset:0;background:rgba(10,20,14,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card{background:#16241b;color:#e8f2ea}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+@media print{.pgt-stack,.pgt-pop{display:none !important}}
+</style>
+
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ret=document.getElementById('pgtReturn'), up=document.getElementById('pgtUp'),
+      pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), pos=null, built=false;
+  if(!ret||!up||!pop) return;
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; }
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null) window.scrollTo({top:pos,behavior:'smooth'}); });
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  function build(){
+    if(built) return; built=true;
+    var seen={}, items=[];
+    var links=document.querySelectorAll('.index ol a[href^="#"]');
+    for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
+    if(!items.length){
+      var hs=document.querySelectorAll('h2');
+      for(var j=0;j<hs.length;j++){
+        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        if(!id) continue;
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
+        if(items.length>=40) break;
+      }
+    }
+    for(var k=0;k<items.length;k++){
+      if(!items[k].text) continue;
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.setAttribute('href',items[k].href); a.textContent=items[k].text;
+      a.addEventListener('click',function(){ pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    }
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(ev){ if(ev.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
+})();
+</script>
+
+<style id="medsurg-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in the document */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
+</body>
+</html>
