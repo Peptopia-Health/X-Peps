@@ -1404,11 +1404,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var chev=document.createElement('span');chev.className='wk-chev';chev.textContent='\u276F';head.appendChild(chev);
     head.addEventListener('click',function(e){if(e.target.closest('a,button'))return;body.hidden=!body.hidden;if(foot)foot.hidden=body.hidden;chev.classList.toggle('open',!body.hidden);});
   });
-  /* batch chips: pill buttons reading Batch #<id>, all bold */
+  /* batch chips: code-only pills read as the bare code (David, Dec 19, 2026); pills carrying more than the code keep Batch #<id> */
   document.querySelectorAll('a.batch').forEach(function(a){
     var t=a.textContent.trim(); if(!t||t.indexOf('Batch')===0||t.indexOf('Sample')===0)return;
     var parts=t.split(' \u00B7 ');
-    a.innerHTML='<b>Batch</b> <b>#'+parts[0]+'</b>'+(parts.length>1?' \u00B7 '+parts.slice(1).join(' \u00B7 '):'');
+    a.innerHTML=(parts.length>1)?'<b>Batch</b> <b>#'+parts[0]+'</b> \u00B7 '+parts.slice(1).join(' \u00B7 '):'<b>'+parts[0]+'</b>';
   });
 });
 /* ---- uniform width: the widest title band sets --uw for every body container ---- */
