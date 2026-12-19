@@ -440,7 +440,7 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
 <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM GUIDES</span></span>
 </a>
 <nav class="peptopia-nav" aria-label="Site">
-<a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a><span class="gd-date" title="Guide built November 30, 2026">📅 11/30</span>
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button><span class="gd-date" title="Guide built November 30, 2026">📅 11/30</span>
 <button type="button" class="peptopia-iconbtn" title="Print this page" aria-label="Print this page" onclick="window.print()"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
 </nav>
 </header>
@@ -453,7 +453,7 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
       <button type="button" class="wc-tbtn" id="wcSearchBtn" title="Search strains"><img src="https://x-peps.com/btn-search-holo.png" alt="Search" width="38" height="38"></button>
       <button type="button" class="wc-tbtn gd-date" title="Built November 30, 2026" aria-label="Guide built November 30, 2026">📅 11/30</button>
       <button type="button" class="wc-tbtn" id="wcThemeBtn" title="Switch light / dark theme">🌙</button>
-      <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
+      
     </div>
   </div>
   <div class="wc-search" id="wcSearch" hidden><input id="wcSearchInput" type="text" placeholder="Search strains..." autocomplete="off" aria-label="Search strains"><div class="wc-sresults" id="wcSearchResults"></div></div>
@@ -2315,7 +2315,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
@@ -2405,5 +2405,6 @@ img,svg{max-width:100%}
   .panel .pbody{padding:10px;gap:10px}
 }
 </style>
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
 </body>
 </html>
