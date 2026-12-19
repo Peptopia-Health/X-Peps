@@ -16,8 +16,8 @@
 <style>
 :root{--fs-body:1rem;--fs-small:0.8125rem;
  --fx-energy:#FF6700;--fx-energy-dk:#C25200;--fx-energy-lt:#FFD8AD;
- --fx-focus:#0090FF;--fx-focus-dk:#0057B8;--fx-focus-lt:#C0E5FF;
- --fx-mood:#FFE500;--fx-mood-dk:#8A6D00;--fx-mood-lt:#FFF6A5;
+ --fx-focus:#FFE500;--fx-focus-dk:#8A6D00;--fx-focus-lt:#FFF6A5;
+ --fx-mood:#0090FF;--fx-mood-dk:#0057B8;--fx-mood-lt:#C0E5FF;
  --fx-calm:#00E065;--fx-calm-dk:#007A3D;--fx-calm-lt:#B5FFD9;
  --fx-analgesia:#FF073A;--fx-analgesia-dk:#8F0218;--fx-analgesia-lt:#FFC3CC;
  --fx-sleep:#9040FF;--fx-sleep-dk:#3D1FA8;--fx-sleep-lt:#DFD3FF;
@@ -202,7 +202,7 @@ details.jsonbox pre{background:var(--card);border:1px solid var(--line);border-r
  <div class="wc-toprow">
 <a href="https://x-peps.com/" title="Peptopia" aria-label="Peptopia" style="text-decoration:none;flex:none"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia" style="width:38px;height:38px;border-radius:50%;display:block"></a>
   <div class="kicker">Independent Customer Research</div>
-  <div class="wc-topbtns"><a href="https://x-peps.com/X-Peps/" title="Index" aria-label="Index" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></a><a href="https://x-peps.com/X-Peps/kratom-portal.html" title="Home" aria-label="Home" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-home-holo.png" alt="Home" style="width:38px;height:38px;border-radius:50%;display:block"></a>
+  <div class="wc-topbtns"><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></button><a href="https://x-peps.com/X-Peps/kratom-portal.html" title="Home" aria-label="Home" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-home-holo.png" alt="Home" style="width:38px;height:38px;border-radius:50%;display:block"></a>
    <button type="button" class="wc-tbtn" title="November 2026">📅 11/26</button>
    <button type="button" class="wc-tbtn" id="mktThemeBtn" title="Switch light / dark theme" aria-label="Switch light or dark theme">🌙</button>
    <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
@@ -654,7 +654,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
@@ -744,5 +744,6 @@ img,svg{max-width:100%}
 .mkt-idx-item:hover,.mkt-idx-item:focus-visible{background:var(--wash)}
 @media print{.mkt-fab,.mkt-idx-wrap{display:none!important}}
 </style>
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
 </body>
 </html>
