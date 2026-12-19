@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
+    --hdr:#c9d4f6;
     --ink:#1c2430; --muted:#5b6675; --orange:#ea580c; --orange-dark:#9a3412;
     --orange-soft:#fff3e8; --card:#ffffff; --line:#e6e2da; --bg:#e9edfb;
     --violet:#7c3aed; --violet-soft:#fdf4ff; --violet-line:#e9d5ff;
@@ -214,7 +215,7 @@ img,svg{max-width:100%}
 <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">RESEARCH GUIDES</span></span>
 </a>
 <nav class="peptopia-nav" aria-label="Site">
-<a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
 <a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
 </nav>
 </header>
@@ -656,5 +657,6 @@ img,svg,table{max-width:100%}
   .printbar,.pgt-stack,.pgt-pop{display:none !important}
 }
 </style>
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
 </body>
 </html>

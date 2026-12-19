@@ -23,9 +23,9 @@
   --blend:#6a4c93; --blend-dk:#4a3369; --blend-soft:#efe9f7;
   --accent:#08672B; --line:#ddd3bd;
   /* Effect palette (David, Nov 1 round 2): defined ONCE here; every effect use routes through these. */
-  --fx-energy:#FF6700; --fx-focus:#0090FF; --fx-mood:#FFE500; --fx-sleep:#9040FF;
+  --fx-energy:#FF6700; --fx-focus:#FFE500; --fx-mood:#0090FF; --fx-sleep:#9040FF;
   --fx-calm:#00E065; --fx-pain:#FF073A; --fx-default:#0090FF;
-  --fx-energy-dk:#C25200; --fx-energy-lt:#FFD8AD; --fx-focus-dk:#0057B8; --fx-focus-lt:#C0E5FF; --fx-mood-dk:#8A6D00; --fx-mood-lt:#FFF6A5; --fx-sleep-dk:#3D1FA8; --fx-sleep-lt:#DFD3FF;
+  --fx-energy-dk:#C25200; --fx-energy-lt:#FFD8AD; --fx-focus-dk:#8A6D00; --fx-focus-lt:#FFF6A5; --fx-mood-dk:#0057B8; --fx-mood-lt:#C0E5FF; --fx-sleep-dk:#3D1FA8; --fx-sleep-lt:#DFD3FF;
   --fx-calm-dk:#007A3D; --fx-calm-lt:#B5FFD9; --fx-pain-dk:#8F0218; --fx-pain-lt:#FFC3CC; --fx-default-dk:#0057B8;
 }
 *{box-sizing:border-box}
@@ -391,7 +391,7 @@ html.dark body .popbox.deep::before{color:#141414}</style>
 <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">RESEARCH<br>GUIDES</span></span>
 </a>
 <nav class="peptopia-nav" aria-label="Site">
-<a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
 
 
 <button type="button" class="peptopia-iconbtn" title="Print this page" aria-label="Print this page" onclick="window.print()"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
@@ -1484,7 +1484,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
@@ -1538,6 +1538,12 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+
+
+<style>/* Dec 7, 2026 (§67.6): standalone Venn size cap — White Hulk template proportion */
+.wc-venn.wc-venn2{width:min(340px,88vw);margin-left:auto;margin-right:auto}
+</style>
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
 <style id="wc-responsive-print-standard">
 /* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
 html,body{overflow-x:clip}
@@ -1575,10 +1581,6 @@ img,svg{max-width:100%}
 }
 /* §44.22 — no-score blurb in place of an all-zero chip row */
 .wc-noscore-blurb{margin:0 0 10px;padding:9px 12px;background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;font-size:.94em}
-</style>
-
-<style>/* Dec 7, 2026 (§67.6): standalone Venn size cap — White Hulk template proportion */
-.wc-venn.wc-venn2{width:min(340px,88vw);margin-left:auto;margin-right:auto}
 </style>
 </body>
 </html>
