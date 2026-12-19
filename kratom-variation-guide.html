@@ -11,7 +11,7 @@
 <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM<br>LEGALITY</span></span>
 </a>
 <nav class="peptopia-nav" aria-label="Site">
-<a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
 <button type="button" class="peptopia-iconbtn gd-ico" id="kvSearchBtn" title="Search this guide" aria-label="Search this guide"><img src="https://x-peps.com/btn-search-holo.png" alt="Search" width="38" height="38"></button>
 <button type="button" class="peptopia-iconbtn gd-date" title="Built October 2026" aria-label="Guide built October 2026">📅 10/26</button>
 <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
@@ -478,7 +478,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
@@ -556,4 +556,5 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
 </body></html>
