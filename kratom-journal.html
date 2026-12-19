@@ -303,6 +303,12 @@ html.dark .hz-src{background:#3A2E14;color:#F4E3B2;border-color:#9A6B14}
 .jn-refs{margin:6px 0 0;padding-left:20px}
 .jn-refs a{color:var(--topic)}
 @media print{.jn-modal{display:none!important}}
+.pdf-box{width:min(920px,96vw);height:88vh}
+.pdf-frame{flex:1;width:100%;border:0;background:#fff}
+.aka-doc{display:block;border:1.5px solid var(--rule);border-left:5px solid #2E9E54;border-radius:10px;padding:12px 16px;text-decoration:none;background:var(--vizbg)}
+.aka-doc .aka-t{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;color:var(--ink)}
+.aka-doc .aka-s{display:block;margin-top:3px;font-size:.88rem;color:var(--soft);line-height:1.45}
+.aka-doc:hover .aka-t{color:#2E9E54}
 .hz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:3px}
 .hz-when{font-size:.84rem;font-weight:600;color:var(--muted)}
 .hz-text{font-size:.9rem;line-height:1.5;color:var(--soft);margin-top:4px}
@@ -414,6 +420,7 @@ footer .fine{font-size:.78rem;color:var(--muted);margin-top:5px}
     </ul>
     <svg viewBox="0 0 640 120" style="display:block;width:100%;max-width:640px;margin:2px auto 18px" role="img" aria-label="Six filled witness seats and one empty consumer seat"><rect x="20" y="18" width="600" height="10" rx="5" fill="#334155"/><g><rect x="40" y="40" width="52" height="34" rx="7" fill="#b45309"/><rect x="40" y="78" width="52" height="8" rx="4" fill="#92400e"/></g><g><rect x="122" y="40" width="52" height="34" rx="7" fill="#b45309"/><rect x="122" y="78" width="52" height="8" rx="4" fill="#92400e"/></g><g><rect x="204" y="40" width="52" height="34" rx="7" fill="#b45309"/><rect x="204" y="78" width="52" height="8" rx="4" fill="#92400e"/></g><g><rect x="286" y="40" width="52" height="34" rx="7" fill="#b45309"/><rect x="286" y="78" width="52" height="8" rx="4" fill="#92400e"/></g><g><rect x="368" y="40" width="52" height="34" rx="7" fill="#b45309"/><rect x="368" y="78" width="52" height="8" rx="4" fill="#92400e"/></g><g><rect x="450" y="40" width="52" height="34" rx="7" fill="#b45309"/><rect x="450" y="78" width="52" height="8" rx="4" fill="#92400e"/></g><g><rect x="532" y="40" width="52" height="34" rx="7" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="532" y="78" width="52" height="8" rx="4" fill="#dc2626" opacity=".35"/></g><text x="320" y="108" text-anchor="middle" font-size="13" fill="#475569">The witness table &mdash; six seats filled, the consumer seat empty</text></svg>
     <p class="body" style="margin:0 0 16px"><b style="color:#dc2626">Who wasn&rsquo;t in the room.</b> No witness spoke for consumers, industry, the DEA, or the FDA. The <a href="https://www.americankratom.org" target="_blank" rel="noopener">American Kratom Association</a> says the committee rejected its request for a consumer witness seat, that some 5,000 supporter messages reached the committee by the morning of the hearing, and it answered with a consumer press event and an 11-page rebuttal &mdash; arguing for regulation of the leaf, not a ban.</p>
+    <a class="aka-doc" style="margin:0 0 16px" href="aka-response-grassley-fact-sheet.pdf" onclick="openPdfDoc(event)"><span class="aka-t">AKA Rebuttal to Grassley Fact Sheet &rarr;</span><span class="aka-s">The American Kratom Association&rsquo;s scientific response to the Senate Judiciary fact sheet &middot; Dec 15, 2026 &middot; PDF</span></a>
     <p class="body" style="margin:0 0 16px"><b style="color:#16a34a">What the hearing did not do.</b> It took no vote, advanced no bill, and changed no law. Natural kratom leaf remains outside the federal scheduling orders; the December 9 temporary orders on concentrated 7-OH and MGPI run to <b>December 2028</b>.</p>
     <p class="body" style="margin:0 0 16px"><b style="color:#2563eb">What happens next.</b> Senators&rsquo; written questions for the record are due <b>December 22, 2026</b>. The agencies&rsquo; answers, expected in 2027, are the next signal of whether the hearing&rsquo;s pressure turns into a scheduling push against the leaf itself.</p>
     <div class="byline"><span>Held Tue Dec 15, 2026 — no vote, no bill, no law change; written questions due Dec 22 &middot; Source: Senate Judiciary Committee — hearing page and Chairman Grassley opening statement, Dec 15, 2026; AKA release, Dec 15, 2026</span><a class="readlink" href="https://www.judiciary.senate.gov/committee-activity/hearings/hiding-in-plain-sight-the-deadly-rise-of-kratom-and-its-spin-offs">Read the source &rarr;</a></div>
@@ -687,6 +694,19 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') jnClos
 document.querySelectorAll('[data-state]').forEach(function(el){
   el.addEventListener('click', function(){ openState(el.getAttribute('data-state')); });
 });
+</script>
+<div id="pdfModal" class="jn-modal" hidden>
+ <div class="jn-box pdf-box" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="jn-bar" style="background:#2E9E54"><span id="pdfTitle">AKA Rebuttal to Grassley Fact Sheet</span><button type="button" id="pdfClose" aria-label="Close">&#10005;</button></div>
+  <iframe class="pdf-frame" id="pdfFrame" title="AKA Rebuttal to Grassley Fact Sheet - PDF"></iframe>
+ </div>
+</div>
+<script>
+function openPdfDoc(e){ if(e) e.preventDefault(); var f=document.getElementById('pdfFrame'); if(!f.getAttribute('src')) f.setAttribute('src','aka-response-grassley-fact-sheet.pdf'); document.getElementById('pdfModal').hidden=false; }
+function pdfCloseFn(){ document.getElementById('pdfModal').hidden = true; }
+document.getElementById('pdfClose').addEventListener('click', pdfCloseFn);
+document.getElementById('pdfModal').addEventListener('click', function(e){ if (e.target === this) pdfCloseFn(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') pdfCloseFn(); });
 </script>
 </body>
 </html>
