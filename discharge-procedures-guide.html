@@ -174,11 +174,7 @@
   .sub ul.intro-list li{ margin:3px 0; }
   .sub .companion-line{ margin-top:10px; }
   /* V2.0 12-22-26: hover icon row inside the title container */
-  .pagehead{ position:relative; padding-right:150px !important; }
-  .hovicons{ position:absolute; top:10px; right:14px; display:flex; gap:8px; z-index:5; }
-  .hovbtn{ width:38px; height:38px; padding:0; background:none; border:none; cursor:pointer; display:inline-flex; flex:none; }
-  .hovbtn img{ width:38px; height:38px; border-radius:50%; display:block; }
-  @media (max-width:620px){ .pagehead{padding-right:16px !important;} .hovicons{ position:static; justify-content:flex-end; margin-bottom:4px; } }
+  .pagehead{ position:relative; padding:5px 16px; }
   /* V2.0 12-22-26: flip cards for the four stat cards */
   .stat{ position:relative; }
   .stat .flipinner{ position:relative; transform-style:preserve-3d; transition:transform .55s ease; height:100%; }
@@ -197,7 +193,7 @@
   .flipback a{ color:var(--blue); font-weight:600; }
   .fliphint{ font-size:11px; color:var(--muted); margin-top:6px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; }
   @media (max-width:620px){ .flipback{ width:150%; min-height:150%; } }
-  @media print{ .hovicons{ display:none !important; } .flipback{ display:none !important; } .stat .flipinner{ transform:none !important; } }
+  @media print{ .flipback{ display:none !important; } .stat .flipinner{ transform:none !important; } }
   /* V2.0 12-22-26: acronym dictionary — acronym columns only as wide as the widest acronym */
   .dtable.acro{ table-layout:auto; }
   .dtable.acro td.ac{ white-space:nowrap; width:1%; font-weight:700; }
@@ -231,7 +227,7 @@ img,svg{max-width:100%}
 @media screen{html.fit-clip *{max-width:100%!important}}
 </style>
 <style id="research-hdr-css">
-.peptopia-hdr{background:var(--hdr,#dcebfb);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
+.peptopia-hdr{background:var(--hdr,#dcebfb);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:5px 24px;position:relative;z-index:50}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none}
 .peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 'Outfit',sans-serif;letter-spacing:.14em;color:#1e1b4b}
@@ -239,27 +235,33 @@ img,svg{max-width:100%}
 .peptopia-nav{display:flex;align-items:center;gap:1.25rem}
 .peptopia-iconbtn{width:38px;height:38px;flex:none;display:inline-flex;background:none;border:none;cursor:pointer;padding:0}
 .peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+@media (max-width:620px){
+  .peptopia-hdr{padding:5px 12px;gap:8px}
+  .peptopia-brand{gap:8px}
+  .peptopia-logo{width:38px;height:38px}
+  .peptopia-tagline{display:none}
+  .peptopia-nav{gap:.5rem}
+  .peptopia-iconbtn{width:32px;height:32px}
+  .peptopia-iconbtn img{width:32px;height:32px}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header class="peptopia-hdr">
 <a class="peptopia-brand" href="https://x-peps.com/">
 <img class="peptopia-logo" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia">
 <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">RESEARCH GUIDES</span></span>
 </a>
 <nav class="peptopia-nav" aria-label="Site">
-<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+<button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print or save as PDF"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button type="button" class="peptopia-iconbtn" id="gd-themebtn" title="Switch light / dark theme" aria-label="Switch light / dark theme"><img id="gd-themeimg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
+<button type="button" class="peptopia-iconbtn" id="hovIndex" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
 <a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
 </nav>
 </header>
-<div class="wrap">
 
   <header class="pagehead">
-    <div class="hovicons">
-      <button type="button" class="hovbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print or save as PDF"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-      <button type="button" class="hovbtn" id="gd-themebtn" title="Switch light / dark theme" aria-label="Switch light / dark theme"><img id="gd-themeimg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
-      <button type="button" class="hovbtn" id="hovIndex" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
-    </div>
     <span class="kicker">VA · Mental Health Unit · 6A</span>
     <h1>Discharge Procedures</h1>
     <div class="sub">
@@ -613,8 +615,8 @@ img,svg{max-width:100%}
 
 
 <style id="hdr397">
-html:not(.dark) header{background:#c9d4f6}
-header{border-radius:14px;padding:5px 16px}
+html:not(.dark) .peptopia-hdr{background:#c9d4f6}
+.peptopia-hdr{border-radius:14px}
 </style>
 
 <!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
@@ -723,6 +725,6 @@ img,svg,table{max-width:100%}
   .printbar,.pgt-stack,.pgt-pop{display:none !important}
 }
 </style>
-<script>(function(){function wire(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}}wire('idxPopBtn');wire('hovIndex');})();</script>
+<script>(function(){function wire(id){var b=document.getElementById(id);if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}}wire('hovIndex');})();</script>
 </body>
 </html>
