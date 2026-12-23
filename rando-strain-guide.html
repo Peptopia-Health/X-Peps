@@ -155,7 +155,7 @@ footer.site{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 4
 /* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
 .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
 .peptopia-wordmark{display:flex;flex-direction:column;font:800 1.02rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
 html.dark .peptopia-wordmark{color:#f1f5f9}
 .peptopia-tagline{font-size:.6rem;font-weight:600;letter-spacing:.3em;color:#64748b}
@@ -173,7 +173,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 /* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
 .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
 /* Dark logo (dark circle) shows on LIGHT theme; light logo (light circle) shows on DARK theme */
 .peptopia-logo.logo-light,.ftr-logo .logo-light{display:none}
 html.dark .peptopia-logo.logo-light,html.dark .ftr-logo .logo-light{display:block}
@@ -303,7 +303,7 @@ a.batch:active{transform:translateY(1px)}
 .qp-node{position:absolute;transform:translate(-50%,-50%);width:106px;height:106px;border-radius:50%;background:var(--nl,var(--nc));border:3px solid var(--nb,var(--nc));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;z-index:3;padding:0;font-family:Outfit,sans-serif;box-shadow:inset 0 3px 4px rgba(255,255,255,.6),inset 0 -4px 7px rgba(0,0,0,.15),0 5px 9px rgba(0,0,0,.22);transition:transform .07s ease,box-shadow .07s ease,background .15s ease}
 .qp-node .qp-emo{font-size:29px;line-height:1}
 .qp-node small{font-size:24px;font-weight:700;letter-spacing:.03em}
-.qp-node.on{background:var(--nc);color:#fff;box-shadow:0 0 0 3px #EE55FD,0 0 16px 5px rgba(238,85,253,.80),0 0 30px 10px rgba(238,85,253,.40),0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.qp-node.on{background:var(--nc);color:#fff;box-shadow:0 0 0 2px #EE55FD,0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
 .qp-node:active{transform:translate(-50%,-50%) translateY(3px) scale(.96);box-shadow:inset 0 2px 5px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.25)}
 .qp-name{font-family:Outfit,sans-serif;font-weight:800;font-size:24px;color:#EA580C;line-height:1.15}
 .qp-meta{color:var(--mut);font-size:14px;margin:2px 0 6px}
@@ -531,7 +531,7 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
    the img means the PNG itself can never distort even if a box is off. */
 .wcqp.gx .gx-node{border:3px solid transparent !important;background:transparent !important;box-shadow:none !important;padding:0 !important;width:29.5% !important;height:29.5% !important;width:29.5cqw !important;height:29.5cqw !important;aspect-ratio:1/1 !important;-webkit-appearance:none;appearance:none}
 .wcqp.gx .gx-node img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;aspect-ratio:1/1}
-.wcqp.gx .gx-node.on{box-shadow:0 0 0 3px #EE55FD,0 0 16px 5px rgba(238,85,253,.80),0 0 30px 10px rgba(238,85,253,.40),0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25) !important}
+.wcqp.gx .gx-node.on{box-shadow:0 0 0 2px #EE55FD,0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25) !important}
 .wcqp.gx .gx-wheel.has-on .gx-node:not(.on) img{opacity:.5;filter:saturate(.55)}
 </style>
 <div class="wcqp gx">
@@ -2046,7 +2046,7 @@ document.addEventListener('DOMContentLoaded',function(){
 /* ===== STANDARD HEADER / BANNER (GUIDE_BUILD_SCRIPT S53 + HEADER_STANDARD.md; approved by David Nov 20, 2026) ===== */
 .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50;max-width:960px;margin:0 auto;padding:5px 24px}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
 .peptopia-wordmark{display:flex;flex-direction:column;font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.14em;color:#1e1b4b}
 html.dark .peptopia-wordmark,html[data-theme="dark"] .peptopia-wordmark{color:#f1f5f9}
 .peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82}
