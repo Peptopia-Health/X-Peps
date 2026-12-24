@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kratom Vendor Prices — Price per Gram for Every Tracked Vendor</title>
+<meta name="description" content="Price per gram for every tracked kratom vendor — chart and table on one printable page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="https://x-peps.com/X-Peps/btn-kp-market-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/X-Peps/btn-kp-market-holo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-peps.com/X-Peps/kratom-vendor-price-comparison.html">
+<meta property="og:title" content="Vendor Prices">
+<meta property="og:description" content="Price per gram for every tracked kratom vendor — chart and table on one printable page.">
+<meta property="og:image" content="https://x-peps.com/X-Peps/og-vendor-prices.jpg">
+<meta property="og:image:width" content="719">
+<meta property="og:image:height" content="153">
+<style>
+:root{
+  --bg:#FAF8F4; --ink:#1F2937; --mut:#5B6472; --card:#FFFFFF; --line:#E4E1D8;
+  --org:#F06000; --green:#08672B;
+}
+html.dark{
+  --bg:#101418; --ink:#E8EAED; --mut:#9AA3AF; --card:#171C22; --line:#2A3138;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img,svg{max-width:100%}
+a{color:var(--green)}
+html.dark a{color:#4ADE80}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+.peptopia-hdr{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.peptopia-logo{width:44px;height:44px;border-radius:50%}
+.peptopia-wordmark{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:2.5px;line-height:1.1;display:flex;flex-direction:column}
+.peptopia-tagline{font-size:.6rem;letter-spacing:2px;color:var(--org);font-weight:700}
+.peptopia-nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.peptopia-iconbtn{background:none;border:0;padding:0;cursor:pointer;width:38px;height:38px}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+.pp-sun{display:none}
+html.dark .pp-sun{display:block}
+html.dark .pp-moon{display:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 44px}
+.titlepage{text-align:center;padding:22px 0 4px}
+.kicker{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:3px;font-size:.8rem;color:var(--org);text-transform:uppercase}
+.titlepage h1{font-weight:800;font-size:clamp(1.9rem,5vw,3rem);margin:.25em 0 .15em}
+.statement{font-size:clamp(.8rem,3.9vw,1.12rem);font-weight:500;white-space:nowrap;margin:0}
+.intro{max-width:860px;margin:14px auto 0;color:var(--mut);text-align:center}
+.colorband{border-radius:14px;padding:13px 18px;margin:28px 0 12px;color:#fff;background:var(--green)}
+.colorband h2{margin:0;font-weight:800;font-size:1.3rem}
+.colorband p{margin:2px 0 0;font-size:.92rem;opacity:.92}
+svg.chart{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px 0;font-size:.86rem}
+.lchip{display:inline-flex;align-items:center;gap:6px}
+.lchip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+table.wc-table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card)}
+table.wc-table th{background:var(--green);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;text-align:left;padding:8px}
+table.wc-table td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.wc-table tr:nth-child(even) td{background:rgba(127,127,127,.05)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+td.vn{font-weight:700;white-space:nowrap}
+td.vn a{color:var(--ink);text-decoration:none}
+td.basis{font-size:.8rem;color:var(--mut);min-width:180px}
+.tg{color:var(--mut);font-size:.78rem}
+.vdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.vcards{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.vcards{grid-template-columns:1fr 1fr}}
+.vcard{border:1px solid var(--line);border-left:6px solid var(--vc,#999);background:var(--card);border-radius:12px;padding:13px 16px;break-inside:avoid}
+.vcard h3{margin:0 0 4px;font-weight:800;font-size:1.08rem}
+.vcard p{margin:4px 0}
+.vcard .verdict{font-weight:500}
+.vcard .ladder{font-weight:700}
+.vcard .basis{font-size:.84rem;color:var(--mut)}
+.score-note{margin:26px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px}
+.score-note h3{margin:0 0 4px;font-size:1rem}
+.score-note p{margin:0;color:var(--mut);font-size:.92rem}
+details.sources{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 16px}
+details.sources summary{font-family:'Outfit',sans-serif;font-weight:700;cursor:pointer}
+details.sources li{margin:3px 0}
+footer.site{max-width:1200px;margin:0 auto;padding:14px 16px 26px;text-align:center;color:var(--mut);font-size:.86rem}
+.pgt-stack{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.pgt-stack button{background:none;border:0;padding:0;cursor:pointer;width:44px;height:44px}
+.pgt-stack img{width:44px;height:44px;border-radius:50%;display:block}
+#pgtReturn,#pgtUp{display:none}
+#pgtPop .index{display:none}
+#pgtPop.open .index{display:block}
+.vbead{width:26px;height:26px;border-radius:50%;vertical-align:-7px;margin-right:8px}
+#pgtPop{position:fixed;inset:0;background:rgba(10,12,14,.55);display:none;z-index:80}
+#pgtPop.open{display:block}
+#pgtPop .index{position:absolute;right:12px;top:12px;bottom:12px;width:min(340px,88vw);background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px;overflow:auto}
+#pgtPop .index h2{margin:0 0 8px;font-size:1.05rem}
+#pgtPop .index ol{margin:0;padding-left:20px}
+#pgtPop .index li{margin:5px 0}
+#pgtPop .index a{color:var(--ink)}
+@media print{
+  @page{size:letter landscape;margin:.2in}
+  .peptopia-nav,.pgt-stack,#pgtPop{display:none!important}
+  .peptopia-hdr{padding:2px 0}
+  .peptopia-logo{width:26px;height:26px}
+  .peptopia-wordmark{font-size:.6rem}
+  body{background:#fff;font-size:10pt}
+  .wrap{max-width:100%;padding:0}
+  .titlepage{padding:2px 0 0}
+  .titlepage h1{font-size:13.5pt;margin:1px 0}
+  .kicker{font-size:7.5pt}
+  .statement{font-size:9.5pt}
+  .intro{display:none}
+  .colorband{padding:4px 9px;margin:6px 0 4px}
+  .colorband h2{font-size:10.5pt}
+  .colorband p{display:none}
+  svg.chart{border:0;height:0.74in}
+  .legend{font-size:6.2pt;margin-top:2px;gap:2px 8px}
+  table.wc-table{font-size:6.6pt;line-height:1.2}
+  table.wc-table th,table.wc-table td{padding:1.2px 4px}
+  td.basis{font-size:6pt;min-width:150px}
+  .vcards{grid-template-columns:repeat(4,1fr);gap:4px}
+  .vcard{padding:3px 6px;border-radius:8px}
+  .vcard h3{font-size:8pt}
+  .vcard .vbead{width:16px;height:16px;vertical-align:-4px;margin-right:5px}
+  .vcard p{margin:1px 0;font-size:6.1pt;line-height:1.18}
+  .vcard .basis{display:none}
+  .vcard .basis{font-size:7pt}
+  details.sources{display:none}
+  .score-note{display:none}
+  footer.site{padding:2px 0 0;font-size:7.5pt;margin:0}
+  .vcard,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/X-Peps/kratom-portal.html">
+<img class="peptopia-logo" src="https://x-peps.com/btn-leaf-holo.png" alt="Peptopia">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM<br>GUIDES</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+<button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button type="button" id="themeBtn" class="peptopia-iconbtn peptopia-theme-toggle" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+</nav>
+</header>
+<div class="wrap">
+<div class="titlepage">
+<div class="kicker">Independent Customer Research</div>
+<h1>Kratom Vendor Prices</h1>
+<p class="statement">Every tracked vendor&rsquo;s ladder, priced per gram.</p>
+<p class="intro">One page for the whole vendor family: every vendor we track with a published guide, its review verdict, and its own published prices worked out per gram — from the smallest bag to a full kilo. A blank cell means that vendor does not sell that tier; nothing here is interpolated or invented. Tree Leaf&rsquo;s figures are the freshest in the series, from its December 24, 2026 pre-release menu. Print this page landscape and it fits a single sheet.</p>
+</div>
+
+<section id="chart">
+<div class="colorband"><h2>The Chart — Price per Gram</h2><p>Each line connects only the tiers that vendor actually sells. Small bags cost more per gram; the kilo end is where the vendors separate.</p></div>
+<svg class="chart" viewBox="0 0 1160 424" role="img" aria-label="Line graph of price per gram by quantity for each vendor">
+<line x1="70" y1="368.0" x2="985" y2="368.0" stroke="var(--line)" stroke-width="1"/>
+<text x="62" y="372.0" text-anchor="end" font-size="12.5" fill="var(--mut)">$0.00</text>
+<line x1="70" y1="292.9" x2="985" y2="292.9" stroke="var(--line)" stroke-width="1"/>
+<text x="62" y="296.9" text-anchor="end" font-size="12.5" fill="var(--mut)">$0.10</text>
+<line x1="70" y1="217.8" x2="985" y2="217.8" stroke="var(--line)" stroke-width="1"/>
+<text x="62" y="221.8" text-anchor="end" font-size="12.5" fill="var(--mut)">$0.20</text>
+<line x1="70" y1="142.7" x2="985" y2="142.7" stroke="var(--line)" stroke-width="1"/>
+<text x="62" y="146.7" text-anchor="end" font-size="12.5" fill="var(--mut)">$0.30</text>
+<line x1="70" y1="67.6" x2="985" y2="67.6" stroke="var(--line)" stroke-width="1"/>
+<text x="62" y="71.6" text-anchor="end" font-size="12.5" fill="var(--mut)">$0.40</text>
+<line x1="121.0" y1="30" x2="121.0" y2="368" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="121.0" y="388" text-anchor="middle" font-size="12.5" fill="var(--mut)">25 g</text>
+<line x1="279.2" y1="30" x2="279.2" y2="368" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="279.2" y="388" text-anchor="middle" font-size="12.5" fill="var(--mut)">50 g</text>
+<line x1="437.5" y1="30" x2="437.5" y2="368" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="437.5" y="388" text-anchor="middle" font-size="12.5" fill="var(--mut)">100 g</text>
+<line x1="646.7" y1="30" x2="646.7" y2="368" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="646.7" y="388" text-anchor="middle" font-size="12.5" fill="var(--mut)">250 g</text>
+<line x1="805.0" y1="30" x2="805.0" y2="368" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="805.0" y="388" text-anchor="middle" font-size="12.5" fill="var(--mut)">500 g</text>
+<line x1="963.2" y1="30" x2="963.2" y2="368" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="963.2" y="388" text-anchor="middle" font-size="12.5" fill="var(--mut)">1000 g</text>
+<line x1="70" y1="368" x2="985" y2="368" stroke="var(--mut)" stroke-width="1.4"/>
+<text x="528" y="410" text-anchor="middle" font-size="13" fill="var(--mut)">Quantity (grams, log scale)</text>
+<text x="18" y="199" text-anchor="middle" font-size="13" fill="var(--mut)" transform="rotate(-90 18 199)">Price per gram</text>
+<polyline points="437.5,210.3 646.7,259.8 805.0,283.9 963.2,301.2" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="437.5" cy="210.3" r="4.4" fill="#B45309" stroke="#fff" stroke-width="1.4"/>
+<circle cx="646.7" cy="259.8" r="4.4" fill="#B45309" stroke="#fff" stroke-width="1.4"/>
+<circle cx="805.0" cy="283.9" r="4.4" fill="#B45309" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="301.2" r="4.4" fill="#B45309" stroke="#fff" stroke-width="1.4"/>
+<text x="1054" y="314.9" font-size="13" font-weight="700" fill="#B45309">Tree</text>
+<polyline points="149.7,235.5 963.2,293.6" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="149.7" cy="235.5" r="4.4" fill="#0284C7" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="293.6" r="4.4" fill="#0284C7" stroke="#fff" stroke-width="1.4"/>
+<text x="1054" y="293.9" font-size="13" font-weight="700" fill="#0284C7">WestKoast</text>
+<polyline points="121.0,97.6 963.2,277.9" fill="none" stroke="#08672B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="121.0" cy="97.6" r="4.4" fill="#08672B" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="277.9" r="4.4" fill="#08672B" stroke="#fff" stroke-width="1.4"/>
+<text x="974" y="281.9" font-size="13" font-weight="700" fill="#08672B">WildCraft</text>
+<polyline points="121.0,217.8 279.2,217.8 488.4,289.9 646.7,295.9 805.0,301.9 963.2,316.2" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="121.0" cy="217.8" r="4.4" fill="#7C3AED" stroke="#fff" stroke-width="1.4"/>
+<circle cx="279.2" cy="217.8" r="4.4" fill="#7C3AED" stroke="#fff" stroke-width="1.4"/>
+<circle cx="488.4" cy="289.9" r="4.4" fill="#7C3AED" stroke="#fff" stroke-width="1.4"/>
+<circle cx="646.7" cy="295.9" r="4.4" fill="#7C3AED" stroke="#fff" stroke-width="1.4"/>
+<circle cx="805.0" cy="301.9" r="4.4" fill="#7C3AED" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="316.2" r="4.4" fill="#7C3AED" stroke="#fff" stroke-width="1.4"/>
+<text x="974" y="320.2" font-size="13" font-weight="700" fill="#7C3AED">Bewitched</text>
+<polyline points="488.4,235.8 646.7,253.8" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="488.4" cy="235.8" r="4.4" fill="#059669" stroke="#fff" stroke-width="1.4"/>
+<circle cx="646.7" cy="253.8" r="4.4" fill="#059669" stroke="#fff" stroke-width="1.4"/>
+<text x="478.4" y="226.8" text-anchor="end" font-size="13" font-weight="700" fill="#059669">DTE</text>
+<polyline points="646.7,298.9 805.0,300.4 963.2,319.2" fill="none" stroke="#475569" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="646.7" cy="298.9" r="4.4" fill="#475569" stroke="#fff" stroke-width="1.4"/>
+<circle cx="805.0" cy="300.4" r="4.4" fill="#475569" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="319.2" r="4.4" fill="#475569" stroke="#fff" stroke-width="1.4"/>
+<text x="974" y="330.7" font-size="13" font-weight="700" fill="#475569">Hudson</text>
+<polyline points="162.6,67.6 437.5,105.1 646.7,157.7 963.2,247.8" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="162.6" cy="67.6" r="4.4" fill="#EA580C" stroke="#fff" stroke-width="1.4"/>
+<circle cx="437.5" cy="105.1" r="4.4" fill="#EA580C" stroke="#fff" stroke-width="1.4"/>
+<circle cx="646.7" cy="157.7" r="4.4" fill="#EA580C" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="247.8" r="4.4" fill="#EA580C" stroke="#fff" stroke-width="1.4"/>
+<text x="974" y="247.3" font-size="13" font-weight="700" fill="#EA580C">Jaya</text>
+<polyline points="437.5,255.4 963.2,307.9" fill="none" stroke="#DB2777" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="437.5" cy="255.4" r="4.4" fill="#DB2777" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="307.9" r="4.4" fill="#DB2777" stroke="#fff" stroke-width="1.4"/>
+<text x="974" y="309.7" font-size="13" font-weight="700" fill="#DB2777">Phantom</text>
+<polyline points="149.7,156.3 963.2,300.4" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="149.7" cy="156.3" r="4.4" fill="#DC2626" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="300.4" r="4.4" fill="#DC2626" stroke="#fff" stroke-width="1.4"/>
+<text x="974" y="299.1" font-size="13" font-weight="700" fill="#DC2626">Sakti</text>
+<polyline points="646.7,292.9 963.2,300.4" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="646.7" cy="292.9" r="4.4" fill="#0D9488" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="300.4" r="4.4" fill="#0D9488" stroke="#fff" stroke-width="1.4"/>
+<text x="1054" y="304.4" font-size="13" font-weight="700" fill="#0D9488">Soap</text>
+<polyline points="332.0,130.1 488.4,158.0 646.7,217.9 805.0,232.9 963.2,247.9" fill="none" stroke="#B03A2E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="332.0" cy="130.1" r="4.4" fill="#B03A2E" stroke="#fff" stroke-width="1.4"/>
+<circle cx="488.4" cy="158.0" r="4.4" fill="#B03A2E" stroke="#fff" stroke-width="1.4"/>
+<circle cx="646.7" cy="217.9" r="4.4" fill="#B03A2E" stroke="#fff" stroke-width="1.4"/>
+<circle cx="805.0" cy="232.9" r="4.4" fill="#B03A2E" stroke="#fff" stroke-width="1.4"/>
+<circle cx="963.2" cy="247.9" r="4.4" fill="#B03A2E" stroke="#fff" stroke-width="1.4"/>
+<text x="1054" y="257.8" font-size="13" font-weight="700" fill="#B03A2E">God’s</text>
+</svg>
+<div class="legend"><span class="lchip"><i style="background:#B45309"></i>Tree Leaf Naturalist</span> <span class="lchip"><i style="background:#0284C7"></i>WestKoast Botanicals</span> <span class="lchip"><i style="background:#08672B"></i>WildCraft Herb Company</span> <span class="lchip"><i style="background:#7C3AED"></i>Bewitched Botanical</span> <span class="lchip"><i style="background:#059669"></i>DTE Botanicals</span> <span class="lchip"><i style="background:#475569"></i>Hudson Valley Botanicals</span> <span class="lchip"><i style="background:#EA580C"></i>Jaya Kratom</span> <span class="lchip"><i style="background:#DB2777"></i>Phantom</span> <span class="lchip"><i style="background:#DC2626"></i>Sakti Botanicals</span> <span class="lchip"><i style="background:#0D9488"></i>Soap Korner</span> <span class="lchip"><i style="background:#B03A2E"></i>God's Kratom Kingdom</span></div>
+</section>
+
+<section id="table">
+<div class="colorband"><h2>The Table — Dollars per Gram by Tier</h2><p>The same ladders as numbers. The basis column says where each vendor&rsquo;s prices come from.</p></div>
+<div style="overflow-x:auto">
+<table class="wc-table">
+<tr><th>Vendor</th><th class="num">Entry tier</th><th class="num">100 g</th><th class="num">125 g</th><th class="num">250 g</th><th class="num">500 g</th><th class="num">1 kg</th><th>Price basis</th></tr>
+<tr><td class="vn"><i class="vdot" style="background:#B45309"></i><a href="#v-treeleaf">Tree Leaf Naturalist</a></td><td class="num">—</td><td class="num">$0.210</td><td class="num">—</td><td class="num">$0.144</td><td class="num">$0.112</td><td class="num">$0.089</td><td class="basis">December 24, 2026 pre-release menu (PDF) — freshest source in the series.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#0284C7"></i><a href="#v-westkoast">WestKoast Botanicals</a></td><td class="num">$0.176<span class="tg"> · 1 oz</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">$0.099</td><td class="basis">Its published guide — the guide publishes these endpoints only; clearance kilos are listed at $35 while posted.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#08672B"></i><a href="#v-wildcraft">WildCraft Herb Company</a></td><td class="num">$0.360<span class="tg"> · 25 g</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">$0.120</td><td class="basis">Its published guide, standard lines. Also listed there: Premium Select 25 g $7 · 250 g $30 · split kilo $105; Cargo Line kilo $65.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#7C3AED"></i><a href="#v-bewitched">Bewitched Botanical</a></td><td class="num">$0.200<span class="tg"> · 25 g</span></td><td class="num">—</td><td class="num">$0.104</td><td class="num">$0.096</td><td class="num">$0.088</td><td class="num">$0.069</td><td class="basis">Base-strain ladder as published in its guide (verified November 2, 2026).</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#059669"></i><a href="#v-dte">DTE Botanicals</a></td><td class="num">—</td><td class="num">—</td><td class="num">$0.176</td><td class="num">$0.152</td><td class="num">—</td><td class="num">—</td><td class="basis">Its published guide — prices run $22–24 (125 g) and $38–41 (250 g) by color; the chart plots the base price. Clearance kilos $69 while posted.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#475569"></i><a href="#v-hudson">Hudson Valley Botanicals</a></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">$0.092</td><td class="num">$0.090</td><td class="num">$0.065</td><td class="basis">Its published guide — 250 g is $23 for most strains (a few $25); the 500 g figure is the guide’s own ≈$0.09/g.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#EA580C"></i><a href="#v-jaya">Jaya Kratom</a></td><td class="num">$0.400<span class="tg"> · 30 g</span></td><td class="num">$0.350</td><td class="num">—</td><td class="num">$0.280</td><td class="num">—</td><td class="num">$0.160</td><td class="basis">Its published guide, classic line.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#DB2777"></i><a href="#v-phantom">Phantom</a></td><td class="num">—</td><td class="num">$0.150</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">$0.080</td><td class="basis">Its published guide — endpoints only.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#DC2626"></i><a href="#v-sakti">Sakti Botanicals</a></td><td class="num">$0.282<span class="tg"> · 1 oz</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">$0.090</td><td class="basis">Its published guide — endpoints only.</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#0D9488"></i><a href="#v-soapkorner">Soap Korner</a></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">$0.100</td><td class="num">—</td><td class="num">$0.090</td><td class="basis">List prices as published in its guide (thin record — the catalog runs 1 oz to 1 kg at $8–$100 list).</td></tr>
+<tr><td class="vn"><i class="vdot" style="background:#B03A2E"></i><a href="#v-gkk">God's Kratom Kingdom</a></td><td class="num">$0.317<span class="tg"> · 63 g</span></td><td class="num">—</td><td class="num">$0.280</td><td class="num">$0.200</td><td class="num">$0.180</td><td class="num">$0.160</td><td class="basis">Its published guide.</td></tr>
+</table>
+</div>
+</section>
+
+<section id="vendors">
+<div class="colorband"><h2>Vendor by Vendor — Review &amp; Ladder</h2><p>Each verdict is condensed from that vendor&rsquo;s own guide in this series — the full review is one tap away on every card.</p></div>
+<div class="vcards">
+<article class="vcard" id="v-treeleaf" style="--vc:#B45309">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-tl-holo.png" alt="">Tree Leaf Naturalist</h3>
+<p class="verdict">Quality 4.6 / 5 · value 4.2 / 5 — the deepest catalog in the series; lab transparency (1.5 / 5) is the weak bar.</p>
+<p class="ladder">100 g $21 (21.0¢/g) · 250 g $36 (14.4¢/g) · 500 g $56 2-way (11.2¢/g) · $59 5-way (11.8¢/g) · 1000 g $89 4-way (8.9¢/g) · $99 8-way (9.9¢/g)</p>
+<p class="basis">Price basis: December 24, 2026 pre-release menu (PDF) — freshest source in the series. Full review: <a href="https://x-peps.com/X-Peps/treeleaf-naturalist-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-westkoast" style="--vc:#0284C7">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-wk-holo.png" alt="">WestKoast Botanicals</h3>
+<p class="verdict">4.2 / 5 overall — the nano-grind specialist; value 4.6 / 5.</p>
+<p class="ladder">1 oz (28.35 g) $5 (17.6¢/g) · 1000 g $99 (9.9¢/g)</p>
+<p class="basis">Price basis: Its published guide — the guide publishes these endpoints only; clearance kilos are listed at $35 while posted. Full review: <a href="https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-wildcraft" style="--vc:#08672B">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-wh-holo.png" alt="">WildCraft Herb Company</h3>
+<p class="verdict">Quality 4.7 / 5 · lab transparency 4.8 / 5 — top-tier leaf, at a premium to match (value 3.6 / 5).</p>
+<p class="ladder">25 g $9 (36.0¢/g) · 1000 g $120 (12.0¢/g)</p>
+<p class="basis">Price basis: Its published guide, standard lines. Also listed there: Premium Select 25 g $7 · 250 g $30 · split kilo $105; Cargo Line kilo $65. Full review: <a href="https://x-peps.com/X-Peps/wildcraft-herb-company-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-bewitched" style="--vc:#7C3AED">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-bb-holo.png" alt="">Bewitched Botanical</h3>
+<p class="verdict">Value 4.9 / 5 — the $69 base kilo is the cheapest kilo in any guide in this series.</p>
+<p class="ladder">25 g $5 (20.0¢/g) · 50 g $10 (20.0¢/g) · 125 g $13 (10.4¢/g) · 250 g $24 (9.6¢/g) · 500 g $44 (8.8¢/g) · 1000 g $69 (6.9¢/g)</p>
+<p class="basis">Price basis: Base-strain ladder as published in its guide (verified November 2, 2026). Full review: <a href="https://x-peps.com/X-Peps/bewitched-botanical-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-dte" style="--vc:#059669">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-dt-holo.png" alt="">DTE Botanicals</h3>
+<p class="verdict">4.5 / 5 overall — reputation 4.8 / 5, value 4.4 / 5.</p>
+<p class="ladder">125 g $22–24 (17.6¢/g at $22) · 250 g $38–41 (15.2¢/g at $38)</p>
+<p class="basis">Price basis: Its published guide — prices run $22–24 (125 g) and $38–41 (250 g) by color; the chart plots the base price. Clearance kilos $69 while posted. Full review: <a href="https://x-peps.com/X-Peps/dte-botanicals-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-hudson" style="--vc:#475569">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-hv-holo.png" alt="">Hudson Valley Botanicals</h3>
+<p class="verdict">Value 4.4 / 5 — good leaf, fair money, paperwork at the top of the class.</p>
+<p class="ladder">250 g $23 (9.2¢/g) · 500 g ≈$45 (≈9.0¢/g) · split kilo 1000 g $65 (6.5¢/g)</p>
+<p class="basis">Price basis: Its published guide — 250 g is $23 for most strains (a few $25); the 500 g figure is the guide’s own ≈$0.09/g. Full review: <a href="https://x-peps.com/X-Peps/hudson-valley-botanicals-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-jaya" style="--vc:#EA580C">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-jk-holo.png" alt="">Jaya Kratom</h3>
+<p class="verdict">Quality 4.4 / 5 · value 3.8 / 5.</p>
+<p class="ladder">30 g $12 (40.0¢/g) · 100 g $35 (35.0¢/g) · 250 g $70 (28.0¢/g) · 1000 g $160 (16.0¢/g)</p>
+<p class="basis">Price basis: Its published guide, classic line. Full review: <a href="https://x-peps.com/X-Peps/jaya-kratom-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-phantom" style="--vc:#DB2777">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-ph-holo.png" alt="">Phantom</h3>
+<p class="verdict">Value 4.2 / 5 · lab transparency 0.5 / 5 — cheap leaf, empty evidence file.</p>
+<p class="ladder">100 g $14.99 (15.0¢/g) · 1000 g $80 (8.0¢/g)</p>
+<p class="basis">Price basis: Its published guide — endpoints only. Full review: <a href="https://x-peps.com/X-Peps/phantom-herbal-review.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-sakti" style="--vc:#DC2626">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-sb-holo.png" alt="">Sakti Botanicals</h3>
+<p class="verdict">Lab transparency 5.0 / 5 — the kilo works out to 9.0¢/g.</p>
+<p class="ladder">1 oz (28.35 g) $7.99 (28.2¢/g) · 1000 g $90 (9.0¢/g)</p>
+<p class="basis">Price basis: Its published guide — endpoints only. Full review: <a href="https://x-peps.com/X-Peps/sakti-botanicals-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-soapkorner" style="--vc:#0D9488">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-sk-holo.png" alt="">Soap Korner</h3>
+<p class="verdict">Value 4.6 / 5 — watch batch variance.</p>
+<p class="ladder">250 g $25 list (10.0¢/g) · 1000 g $90 list (9.0¢/g)</p>
+<p class="basis">Price basis: List prices as published in its guide (thin record — the catalog runs 1 oz to 1 kg at $8–$100 list). Full review: <a href="https://x-peps.com/X-Peps/soap-korner-strain-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-gkk" style="--vc:#B03A2E">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-kp-vendor-gk-holo.png" alt="">God's Kratom Kingdom</h3>
+<p class="verdict">Strong current lab panel (1.76% mitragynine) · zero verifiable product ratings — sample first; a 67% offer sits on the table.</p>
+<p class="ladder">63 g $19.95 (31.7¢/g) · 125 g $34.95 (28.0¢/g) · 250 g $49.95 (20.0¢/g) · 500 g $89.95 (18.0¢/g) · 1000 g $159.95 (16.0¢/g)</p>
+<p class="basis">Price basis: Its published guide. Full review: <a href="https://x-peps.com/X-Peps/gods-kratom-kingdom-guide.html">its vendor guide</a>.</p>
+</article>
+<article class="vcard" id="v-notcharted" style="--vc:#6B7280">
+<h3><img class="vbead" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="">Not Charted — No Published Prices</h3>
+<p class="verdict"><b>First Coast Tea Co</b> — community consensus 3.0 / 5; its guide publishes no prices, so there is nothing to chart without inventing numbers. <a href="https://x-peps.com/X-Peps/first-coast-tea-co-strain-guide.html">Its guide</a>.</p>
+<p class="verdict"><b>Rando</b> — a buying-procedure guide, not a vendor; it carries no prices and no score, on purpose. <a href="https://x-peps.com/X-Peps/rando-strain-guide.html">Its guide</a>.</p>
+<p class="basis">Mr. Nice Ky and Dr. Dirt are tracked in the order records but have no published guide or price ladder in this series — nothing to chart yet.</p>
+</article>
+</div>
+</section>
+
+<div class="score-note" id="scores">
+<h3>⭐ How These Scores Were Earned</h3>
+<p>Every score and verdict on this page is condensed from that vendor&rsquo;s own published guide in this series — the same record, shortened, never re-scored and never invented. Prices are each guide&rsquo;s published ladder, divided by the tier&rsquo;s grams; Tree Leaf&rsquo;s ladder is its December 24, 2026 pre-release menu.</p>
+</div>
+
+<details class="sources" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Tree Leaf Naturalist — vendor&rsquo;s pre-release menu PDF, December 24, 2026; <a href="https://x-peps.com/X-Peps/treeleaf-naturalist-strain-guide.html">Tree Leaf guide</a></li>
+<li>Every other vendor&rsquo;s prices and verdicts are taken from its own published guide in this series, linked on its card above.</li>
+<li>Per-gram figures are the guide price divided by the tier&rsquo;s grams, rounded to the tenth of a cent on the cards and the thousandth of a dollar in the table.</li>
+</ul>
+</details>
+
+</div><!-- /wrap -->
+<footer class="site">Kratom Vendor Price Comparison · Independent Customer Research · December 2026</footer>
+
+<div class="pgt-stack">
+<button type="button" class="pgt-btn pgt-return" id="pgtReturn" title="Return" aria-label="Return to where you jumped from"><img src="https://x-peps.com/btn-return-holo.png" alt="Return"></button>
+<button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="Index"></button>
+<button type="button" class="pgt-btn pgt-up" id="pgtUp" title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="Up"></button>
+</div>
+<div id="pgtPop" role="dialog" aria-label="Page index">
+<div class="index">
+<h2>Index</h2>
+<ol>
+<li><a href="#chart">The Chart — Price per Gram</a></li>
+<li><a href="#table">The Table — Dollars per Gram by Tier</a></li>
+<li><a href="#vendors">Vendor by Vendor — Review &amp; Ladder</a></li>
+<li><a href="#v-treeleaf">Tree Leaf Naturalist</a></li>
+<li><a href="#v-westkoast">WestKoast Botanicals</a></li>
+<li><a href="#v-wildcraft">WildCraft Herb Company</a></li>
+<li><a href="#v-bewitched">Bewitched Botanical</a></li>
+<li><a href="#v-dte">DTE Botanicals</a></li>
+<li><a href="#v-hudson">Hudson Valley Botanicals</a></li>
+<li><a href="#v-jaya">Jaya Kratom</a></li>
+<li><a href="#v-phantom">Phantom</a></li>
+<li><a href="#v-sakti">Sakti Botanicals</a></li>
+<li><a href="#v-soapkorner">Soap Korner</a></li>
+<li><a href="#v-gkk">God&rsquo;s Kratom Kingdom</a></li>
+<li><a href="#v-notcharted">Not Charted — No Published Prices</a></li>
+<li><a href="#scores">How These Scores Were Earned</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+</div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('pgtPop');
+  function openPop(){pop.classList.add('open')}
+  function closePop(){pop.classList.remove('open')}
+  document.getElementById('pgtIndex').addEventListener('click',openPop);
+  document.getElementById('idxPopBtn').addEventListener('click',openPop);
+  pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
+  pop.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closePop)});
+  var ret=document.getElementById('pgtReturn'),up=document.getElementById('pgtUp'),lastY=null;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){lastY=window.scrollY;ret.style.display='block'});
+  });
+  ret.addEventListener('click',function(){if(lastY!==null){window.scrollTo({top:lastY,behavior:'smooth'});ret.style.display='none'}});
+  up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  window.addEventListener('scroll',function(){up.style.display=window.scrollY>400?'block':'none'},{passive:true});
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+<style id="wc-responsive-print-standard">
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+.panel .pbody{flex-wrap:wrap}
+.panel .pleft,.panel .pright{min-width:0}
+@media (max-width:640px){
+  .panels{grid-template-columns:1fr}
+  .panel .pbody{gap:10px;padding:12px;justify-content:center}
+  .panel .pleft,.panel .pright{font-size:12px}
+  .panel .pie{width:96px;height:96px}
+  .peffects{white-space:normal}
+  .wcsec{overflow-x:auto}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+  /* 390px fixes (Nov 1): Log button must not cover the Kratom Picker title; top control cluster must not clip */
+  .wc-logbtn{position:static;float:right;margin:0 0 4px 10px}
+  .wcqp h2{min-height:34px}
+  .qp-tagline{white-space:normal}
+  .wc-toprow{flex-wrap:wrap}
+  .wc-toprow .kicker{letter-spacing:2px;font-size:12px}
+  .wc-topbtns{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+  .wc-tbtn{padding:0 9px;font-size:.74rem}
+  /* Kratom Picker wheel fit (Nov 1): wheel capped by the card's content box and nodes
+     shrunk so every circle (Focus/Mood at 82.5%) sits fully inside the card border */
+  .wcqp{padding-left:10px;padding-right:10px}
+  .qp-wheel{width:min(312px,100%)}
+  .qp-node{width:84px;height:84px}
+  .qp-node .qp-emo{font-size:1.45rem}
+  .qp-node small{font-size:.72rem}
+}
+@media print{
+  .panels{grid-template-columns:1fr 1fr}
+  .panel .pbody{padding:10px;gap:10px}
+}
+
+/* Dec 18 soft effect tint: card body washed with the dominant effect's color */
+.strain.tint-energy .strain-body{background:rgba(255,103,0,.07)}
+.strain.tint-calm .strain-body{background:rgba(0,176,80,.08)}
+.strain.tint-mood .strain-body{background:rgba(0,144,255,.07)}
+.strain.tint-pain .strain-body{background:rgba(255,7,58,.055)}
+</style>
+
+</body>
+</html>
