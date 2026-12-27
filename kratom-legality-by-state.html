@@ -485,6 +485,12 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
 .kl-pie{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}
 .kl-pie svg.pie{width:118px;height:118px;flex:none}
 .kl-pie figcaption{font-size:.86rem;line-height:1.55}
+.kl-oh7chart{margin:16px 0 6px;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:16px 18px 12px}
+.kl-oh7chart h3{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem;color:#17301F;margin:0 0 8px;text-align:center}
+.kl-oh7chart ul{margin:0 0 12px;padding-left:20px;line-height:1.55;font-size:.95rem;color:#232323}
+.kl-oh7chart ul li{margin:5px 0}
+.kl-oh7chart svg{width:100%;height:auto;display:block}
+.kl-oh7chart figcaption{font-size:.84rem;line-height:1.5;color:#44554a;margin-top:8px}
 .kl-hl{background:#FEF08A;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;border-radius:3px;color:#14230f}
 html.dark .kl-hl{color:#14230f}
 .titlepage .sub{white-space:normal;max-width:62ch;margin-left:auto;margin-right:auto}
@@ -967,6 +973,62 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
   <figure class="kl-pie">
    <svg class="pie" viewBox="0 0 110 110" data-size="118" data-slices="#D43D2A:11,#E8A33D:22,#35A05F:18" data-hole=".55" role="img" aria-label="Share of states and D.C. by kratom status: 11 banned, 22 regulated, 18 legal"></svg>
    <figcaption><strong>51 jurisdictions:</strong> 11 banned (22%) · 22 regulated (43%) · 18 legal (35%).<br>Separately, 16 states that allow leaf kratom restrict or ban concentrated 7-OH — tap a state on the map for its rule.</figcaption>
+  </figure>
+  
+  <figure class="kl-oh7chart" id="oh7-timeline">
+   <h3>◆ The 7-OH Timeline — Fentanyl Deaths vs. 7-OH Availability</h3>
+   <ul>
+    <li><strong>The claim:</strong> an advocacy chart circulating in kratom communities since August 2026 plots U.S. fentanyl deaths against the spread of concentrated 7-OH products — deaths fall off a cliff as 7-OH reaches store shelves.</li>
+    <li><strong>The death curve checks out.</strong> CDC counts of deaths involving synthetic opioids (fentanyl) peaked at 74,829 in 2022, then fell to 48,662 in 2024 and 38,462 in 2025 (provisional) — the steepest two-year drop in the series.</li>
+    <li><strong>The original's early years do not.</strong> The circulated chart starts the death line near 40,000 in 2013; the CDC figure for 2013 is 3,105. The rebuild below plots the verified series from the start.</li>
+    <li><strong>The 7-OH curve is a localized observation, not a dataset.</strong> It is drawn as the original presents it and labeled illustrative; CDC attributes the decline in deaths to no single cause.</li>
+    <li><strong>The scheduling note is now fact.</strong> The DEA temporary order of December 9, 2026 (91 FR 80567) placed 7-OH above the threshold in Schedule I through December 9, 2028. Natural leaf and mitragynine are not scheduled — the full federal record is in The Federal Picture below.</li>
+   </ul>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 612" role="img" aria-label="Line chart, 2013 to 2025. Deaths involving synthetic opioids (fentanyl) rise from 3,105 in 2013 to a peak of 74,829 in 2022, then fall to 48,662 in 2024 and 38,462 in 2025 (CDC). A second curve shows 7-OH product availability as a localized observation: trace amounts until late 2023, then a steep rise. The 7-OH curve is illustrative, not national data.">
+<style>
+ .t{font-family:Outfit,'DM Sans',Arial,sans-serif;font-weight:800;fill:#17301f}
+ .sub{font-family:'DM Sans',Arial,sans-serif;fill:#44554a}
+ .ax{font-family:'DM Sans',Arial,sans-serif;font-size:14px;fill:#5a6b5e}
+ .lab{font-family:Outfit,'DM Sans',Arial,sans-serif;font-weight:700;fill:#17301f}
+ .sm{font-family:'DM Sans',Arial,sans-serif;fill:#44554a}
+ .cred{font-family:'DM Sans',Arial,sans-serif;font-size:12.5px;fill:#5a6b5e}
+</style>
+<rect x="0" y="0" width="1160" height="612" fill="#ffffff"/>
+<rect x="1" y="1" width="1158" height="610" fill="none" stroke="#c9d4cc" stroke-width="2"/>
+<text x="36" y="40" class="t" font-size="27">7-OH Accessibility &amp; the Fentanyl Curve</text>
+<text x="36" y="64" class="sub" font-size="15.5">U.S. deaths involving synthetic opioids (fentanyl) vs. 7-OH product availability, 2013&#8211;2025</text>
+<text x="1124" y="40" text-anchor="end" class="lab" font-size="16" fill="#c24e00">Dec 9, 2026 &#8212; DEA temporary Schedule I order</text>
+<text x="1124" y="64" text-anchor="end" class="sm" font-size="14">7-OH above threshold &#183; 91 FR 80567 &#183; leaf not scheduled</text>
+<line x1="82" y1="492.0" x2="1124" y2="492.0" stroke="#d8dee2" stroke-width="1"/><text x="72" y="497.0" text-anchor="end" class="ax">0k</text><line x1="82" y1="392.0" x2="1124" y2="392.0" stroke="#d8dee2" stroke-width="1"/><text x="72" y="397.0" text-anchor="end" class="ax">20k</text><line x1="82" y1="292.0" x2="1124" y2="292.0" stroke="#d8dee2" stroke-width="1"/><text x="72" y="297.0" text-anchor="end" class="ax">40k</text><line x1="82" y1="192.0" x2="1124" y2="192.0" stroke="#d8dee2" stroke-width="1"/><text x="72" y="197.0" text-anchor="end" class="ax">60k</text><line x1="82" y1="92.0" x2="1124" y2="92.0" stroke="#d8dee2" stroke-width="1"/><text x="72" y="97.0" text-anchor="end" class="ax">80k</text>
+<line x1="82" y1="492" x2="1124" y2="492" stroke="#9fb3a5" stroke-width="1.5"/>
+<text x="82.0" y="518" text-anchor="middle" class="ax">2013</text><text x="322.5" y="518" text-anchor="middle" class="ax">2016</text><text x="562.9" y="518" text-anchor="middle" class="ax">2019</text><text x="803.4" y="518" text-anchor="middle" class="ax">2022</text><text x="1043.8" y="518" text-anchor="middle" class="ax">2025</text><text x="1124.0" y="518" text-anchor="middle" class="ax">2026</text>
+<text x="26" y="292" class="ax" text-anchor="middle" transform="rotate(-90 26 292)">U.S. deaths per year</text>
+<path d="M82.0,490.0 C95.4,490.0 135.4,490.1 162.2,490.0 C188.9,489.9 215.6,489.6 242.3,489.5 C269.0,489.4 295.7,489.6 322.5,489.5 C349.2,489.4 375.9,489.2 402.6,489.0 C429.3,488.8 456.1,488.7 482.8,488.5 C509.5,488.3 536.2,488.2 562.9,488.0 C589.6,487.8 616.4,487.5 643.1,487.0 C669.8,486.5 696.5,486.0 723.2,485.0 C749.9,484.0 776.7,484.4 803.4,481.0 C830.1,477.6 856.8,509.3 883.5,464.5 C910.3,419.7 937.0,264.1 963.7,212.0 C990.4,159.9 1017.1,163.7 1043.8,152.0 C1070.6,140.3 1110.6,143.7 1124.0,142.0 L1124.0,492 L82.0,492 Z" fill="#d43d2a" fill-opacity="0.14"/>
+<path d="M82.0,490.0 C95.4,490.0 135.4,490.1 162.2,490.0 C188.9,489.9 215.6,489.6 242.3,489.5 C269.0,489.4 295.7,489.6 322.5,489.5 C349.2,489.4 375.9,489.2 402.6,489.0 C429.3,488.8 456.1,488.7 482.8,488.5 C509.5,488.3 536.2,488.2 562.9,488.0 C589.6,487.8 616.4,487.5 643.1,487.0 C669.8,486.5 696.5,486.0 723.2,485.0 C749.9,484.0 776.7,484.4 803.4,481.0 C830.1,477.6 856.8,509.3 883.5,464.5 C910.3,419.7 937.0,264.1 963.7,212.0 C990.4,159.9 1017.1,163.7 1043.8,152.0 C1070.6,140.3 1110.6,143.7 1124.0,142.0" fill="none" stroke="#d43d2a" stroke-width="3" stroke-dasharray="8 5"/>
+<polyline points="82.0,476.5 162.2,464.3 242.3,443.9 322.5,394.5 402.6,348.7 482.8,334.4 562.9,309.0 643.1,207.5 723.2,136.3 803.4,117.9 883.5,121.5 963.7,248.7 1043.8,299.7" fill="none" stroke="#1d6fb8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+ <rect x="96" y="102" width="16" height="5" fill="#1d6fb8"/>
+ <text x="120" y="110" class="sm" font-size="14.5">Deaths involving synthetic opioids &#8212; CDC data</text>
+ <rect x="96" y="128" width="16" height="5" fill="#d43d2a"/>
+ <text x="120" y="136" class="sm" font-size="14.5">7-OH product availability &#8212; localized observation (illustrative)</text>
+</g>
+<text x="803.4" y="103.9" text-anchor="middle" class="lab" font-size="17" fill="#1d6fb8">74,829 &#8212; peak, 2022</text>
+<text x="963.7" y="278.7" text-anchor="middle" class="lab" font-size="16" fill="#1d6fb8">48,662 (2024)</text>
+<text x="1043.8" y="333.7" text-anchor="middle" class="lab" font-size="16" fill="#1d6fb8">38,462 (2025)</text>
+<text x="570.9" y="434.0" class="sm" font-size="14.5">Late 2023: isolated 7-OH</text>
+<text x="570.9" y="456.0" class="sm" font-size="14.5">hits the commercial market</text>
+<line x1="671.1" y1="450.0" x2="909.2" y2="471.0" stroke="#44554a" stroke-width="1.2"/>
+<text x="903.6" y="448.0" class="sm" font-size="14.5">Local adaptation &#8212; 7-OH sold</text>
+<text x="903.6" y="468.0" class="sm" font-size="14.5">as $10 &#8220;looseys&#8221; (single tablets)</text>
+<text x="1043.8" y="387.0" text-anchor="middle" class="lab" font-size="16.5" fill="#b02a1a">EXPLOSIVE RISE IN</text>
+<text x="1043.8" y="409.0" text-anchor="middle" class="lab" font-size="16.5" fill="#b02a1a">LOCALIZED USE</text>
+<line x1="1124.0" y1="92" x2="1124.0" y2="492" stroke="#f06000" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="36" y="544" class="cred">Deaths: CDC / National Center for Health Statistics, deaths involving synthetic opioids other than methadone (T40.4) &#8212; final data 2013&#8211;2014;</text>
+<text x="36" y="562" class="cred">VSRR provisional counts, 12-month periods ending December, 2015&#8211;2025. 7-OH availability: localized observation from the original graphic &#8212; illustrative, not national data.</text>
+<text x="36" y="580" class="cred">Original: unattributed advocacy chart circulated in kratom communities from August 2026. Rebuilt with verified CDC figures; the curves are shown as the original</text>
+<text x="36" y="598" class="cred">presents them &#8212; CDC has not attributed the decline in deaths to 7-OH or to any single cause.</text>
+</svg>
+   <figcaption>Rebuilt December 27, 2026, from CDC / National Center for Health Statistics data. Original graphic: unattributed advocacy chart, circulated in kratom and 7-OH groups on Facebook from August 2026.</figcaption>
   </figure>
   
   <div class="kl-oh7box">
