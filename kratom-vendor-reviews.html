@@ -259,6 +259,7 @@
 .v-jaya{--vc:#EA580C;--vcd:#7C2D12}
 .v-wc{--vc:#08672B;--vcd:#064E21}.v-hud{--vc:#475569;--vcd:#1E293B}.v-phan{--vc:#DB2777;--vcd:#9D174D}
 .v-bew{--vc:#7C3AED;--vcd:#5B21B6}.v-sak{--vc:#DC2626;--vcd:#991B1B}.v-soap{--vc:#0D9488;--vcd:#115E59}
+.v-lucky{--vc:#65A30D;--vcd:#3F6212}
 /* DTE — Not Recommended (David, Nov 29, 2026; washout Dec 4, 2026): card last, non-clickable, content grayed at 50%, standard red X icon + stamp at full strength */
 .card.not-rec{cursor:default}
 .card.not-rec:hover{transform:none;box-shadow:var(--sh)}
@@ -662,6 +663,13 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <div class="chip-row"><button type="button" class="chip chip-solid" aria-label="5 strains — jump to the Soap Korner strain matrix" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/soap-korner-strain-guide.html#matrix'">5 strains</button></div>
 <div class="card-foot"><span class="btn">REVIEWS</span><button type="button" class="vendor-btn" aria-label="Visit Soap Korner website" title="Visit Soap Korner" data-vendor="Soap Korner" data-url="https://soapkorner.com/" data-vc="#0D9488" data-vcd="#115E59" onclick="event.preventDefault();event.stopPropagation();openVendor(this)"><svg class="glyph" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><g transform="translate(14 14) scale(3)" fill="none" stroke="#5EEAD4" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="8.5" rx="3"/><circle cx="8.6" cy="6.4" r="1.7"/><circle cx="13.4" cy="4.6" r="1.25"/><circle cx="17.2" cy="6.8" r="1.45"/></g></svg></button></div>
 </a>
+<a href="lucky-herbals-strain-guide.html" class="card v-lucky">
+<div class="card-hdr"><h2>Lucky Herbals</h2></div>
+<p class="card-tag">San Antonio, TX · Est. 2018</p>
+<p class="card-desc">The members-only legend, now open. A husband-and-wife shop that never advertised — lot-tested leaf, free shipping on everything, and a #1 seller that has held its crown since day one.</p>
+<div class="chip-row"><button type="button" class="chip chip-solid" aria-label="21 strains — jump to the Lucky Herbals strain matrix" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/lucky-herbals-strain-guide.html#matrix'">21 strains</button></div>
+<div class="card-foot"><span class="btn">REVIEWS</span><button type="button" class="vendor-btn" aria-label="Visit Lucky Herbals website" title="Visit Lucky Herbals" data-vendor="Lucky Herbals" data-url="https://luckyherbals.com/" data-vc="#65A30D" data-vcd="#3F6212" onclick="event.preventDefault();event.stopPropagation();openVendor(this)"><svg class="glyph" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><g transform="translate(14 14) scale(3)" fill="none" stroke="#BEF264" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.8" cy="8.8" r="3.6"/><circle cx="15.2" cy="8.8" r="3.6"/><circle cx="8.8" cy="15.2" r="3.6"/><circle cx="15.2" cy="15.2" r="3.6"/><path d="M12.6 15.5c.3 2.8-.4 4.9-2.3 6.5"/></g></svg></button></div>
+</a>
 <a href="4-year-anniversary-pure-md.html" class="card v-dte-anniv">
 <div class="card-hdr"><h2>4-Year Anniversary Pure MD</h2></div>
 <p class="card-tag">DTE Botanicals · A34 Birthday Batch</p>
@@ -754,7 +762,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
@@ -808,6 +816,32 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+
+
+<style id="desk-rows-121-124-367">
+/* ===== Kratom Desk — Change Log rows 121/124/367 (Dec 5, 2026) =====
+   Row 124d: exactly one empty line between the descriptive paragraph and the
+   button row — no reserved chip-row height, no description min-height,
+   no elastic margin-top:auto gap, cards hug their content. */
+.chip-row{min-height:0;margin:10px 0 12px}
+.card-desc{min-height:0;margin-bottom:0}
+.card{height:auto}
+.grid{align-items:start}
+.card-foot{margin-top:0;align-items:center}
+/* Row 124c: Read Review pill and round vendor button on the same line,
+   exactly the same height (41.75px, the pill's measured height). */
+.card-foot .btn{height:41.75px;padding-top:0;padding-bottom:0}
+/* Rows 124b + 367: the round vendor button IS the button — one element whose
+   own face is the glass (Button Standard §2/§3 scaled): black-core radial
+   glass, gloss ellipse, 3px neon ring in the vendor color, neon glyph.
+   No separate backing disc behind any icon. No filtered shadows anywhere. */
+.vendor-btn{flex:none;width:41.75px;height:41.75px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#2A2F3A,#0B0D12 62%,#05070A);border:3px solid var(--vc);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 10px 18px rgba(15,23,42,.30);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.vendor-btn::after{content:'';position:absolute;top:7%;left:12%;width:55%;height:38%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);opacity:.5;pointer-events:none}
+.vendor-btn svg{width:30px;height:30px;position:relative;z-index:1}
+.vendor-btn:hover{filter:brightness(1.12)}
+.vendor-btn:active{transform:translateY(2px);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 4px 8px rgba(15,23,42,.25)}
+@media print{.vendor-btn{display:none!important}}
+</style>
 <style id="wc-responsive-print-standard">
 /* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
 html,body{overflow-x:clip}
@@ -845,31 +879,6 @@ img,svg{max-width:100%}
 }
 @page{size:Letter;margin:13mm}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style>
-
-<style id="desk-rows-121-124-367">
-/* ===== Kratom Desk — Change Log rows 121/124/367 (Dec 5, 2026) =====
-   Row 124d: exactly one empty line between the descriptive paragraph and the
-   button row — no reserved chip-row height, no description min-height,
-   no elastic margin-top:auto gap, cards hug their content. */
-.chip-row{min-height:0;margin:10px 0 12px}
-.card-desc{min-height:0;margin-bottom:0}
-.card{height:auto}
-.grid{align-items:start}
-.card-foot{margin-top:0;align-items:center}
-/* Row 124c: Read Review pill and round vendor button on the same line,
-   exactly the same height (41.75px, the pill's measured height). */
-.card-foot .btn{height:41.75px;padding-top:0;padding-bottom:0}
-/* Rows 124b + 367: the round vendor button IS the button — one element whose
-   own face is the glass (Button Standard §2/§3 scaled): black-core radial
-   glass, gloss ellipse, 3px neon ring in the vendor color, neon glyph.
-   No separate backing disc behind any icon. No filtered shadows anywhere. */
-.vendor-btn{flex:none;width:41.75px;height:41.75px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#2A2F3A,#0B0D12 62%,#05070A);border:3px solid var(--vc);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 10px 18px rgba(15,23,42,.30);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-.vendor-btn::after{content:'';position:absolute;top:7%;left:12%;width:55%;height:38%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);opacity:.5;pointer-events:none}
-.vendor-btn svg{width:30px;height:30px;position:relative;z-index:1}
-.vendor-btn:hover{filter:brightness(1.12)}
-.vendor-btn:active{transform:translateY(2px);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 4px 8px rgba(15,23,42,.25)}
-@media print{.vendor-btn{display:none!important}}
 </style>
 </body>
 </html>
