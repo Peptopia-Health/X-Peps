@@ -155,6 +155,9 @@ html.dark .samp{background:#33270F}
 .nr-toprow{display:flex;justify-content:flex-end;gap:.55rem;padding:10px 0 2px}
 .peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
 .peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun,html[data-theme="dark"] .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-theme-toggle .pp-moon{display:none}
 @media print{.wrap{width:auto;max-width:none;padding:0}.nr-toprow{display:none!important}}
 </style><style id="autofit-std">
 :root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
@@ -231,7 +234,7 @@ a.lk-cell.ho{background:#F0A13C}a.lk-cell.red{background:#C0392B}a.lk-cell.blend
 </style>
 </head><body>
 <div class="wrap">
-<header class="nr-toprow"><a class="peptopia-iconbtn" href="https://x-peps.com/" title="Peptopia" aria-label="Peptopia"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia"></a><a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" title="Kratom Reviews" aria-label="Kratom Reviews"><img src="https://x-peps.com/btn-home-holo.png" alt="Kratom Reviews"></a><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button><button type="button" class="gd-ico" id="gdSearch" title="Search this guide" aria-label="Search">🔍</button><button type="button" class="gd-ico" id="gdTheme" title="Toggle dark theme" aria-label="Toggle theme">🌙</button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button></header>
+<header class="nr-toprow"><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button><button type="button" class="peptopia-iconbtn" id="gdSearch" title="Search this guide" aria-label="Search"><img src="https://x-peps.com/btn-search-holo.png" alt="Search"></button><button type="button" class="peptopia-iconbtn peptopia-theme-toggle" id="gdTheme" title="Toggle dark theme" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button></header>
 <div class="searchbox" id="searchBox"><div class="searchcard"><button type="button" class="xclose" id="searchClose" aria-label="Close search">✕</button><b style="font-family:Outfit,sans-serif">Search strains</b><input id="searchInput" type="text" placeholder="Type a strain name…" aria-label="Search strains"><div id="searchResults" style="margin-top:8px;font-size:11.4pt"></div></div></div>
 
 <div class="hdr">
