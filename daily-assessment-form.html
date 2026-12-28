@@ -129,6 +129,7 @@ html.dark .wline{border-color:#B9B3D9;}
 /* W4: Plan card — Notes ruled lines fill the remaining space to the bottom */
 #plan-card{display:flex;flex-direction:column;}
 #plan-card .notes-fill{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;min-height:60px;}
+#plan-card .notes-fill .plan-cks{display:flex;justify-content:flex-end;align-items:center;gap:2px;min-height:15px;}
 #plan-card .notes-fill .wline{display:block;flex:0 0 auto;width:100%;margin:0;min-height:15px;}
 html.dark .medfx-line,html.dark #plan-card .notes-fill .wline{border-color:#64748B;}
 @media print{
@@ -400,7 +401,7 @@ html.dark .medfx-line,html.dark #plan-card .notes-fill .wline{border-color:#6474
         <span class="wline"></span>
         <span class="wline"></span>
         <span class="wline"></span>
-        <span class="wline"></span>
+        <div class="plan-cks"><span class="ck"><span class="box"></span>Oral care</span><span class="ck"><span class="box"></span>Daily</span><span class="ck"><span class="box"></span>MHS</span></div>
       </div>
     </div>
 
