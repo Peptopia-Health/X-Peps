@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Procedures</title>
+<meta property="og:title" content="Admission Procedures">
+<meta property="og:description" content="The complete guide to admitting a patient to Mental Health.">
+<meta property="og:image" content="https://x-peps.com/X-Peps/og-mini-intake-guide.jpg">
+<meta property="og:image:width" content="618">
+<meta property="og:image:height" content="153">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-peps.com/og-guides-banner.png">
+
+<link rel="icon" type="image/png" href="https://x-peps.com/X-Peps/btn-guides-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/X-Peps/btn-guides-holo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fs-body:1rem; --fs-small:0.8125rem;
+    --hdr:#c2e2ba;
+    --ink:#1c2430; --muted:#5b6675; --orange:#ea580c; --orange-dark:#9a3412;
+    --orange-soft:#fff3e8; --card:#ffffff; --line:#e6e2da; --bg:#BFE8E6;
+    --violet:#7c3aed; --violet-soft:#fdf4ff; --violet-line:#e9d5ff;
+    --green:#16a34a; --green-soft:#f0fdf4; --green-line:#bbf7d0; --green-dark:#14532d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding:24px 18px 36px; line-height:1.4; font-size:var(--fs-body);
+  }
+  .wrap{max-width:1200px; margin:0 auto;}
+  .pagetitle{margin:14px 0 8px;}
+  .kicker{
+    display:inline-block; font-family:"Outfit",sans-serif; font-weight:700;
+    font-size:var(--fs-small); letter-spacing:.14em; text-transform:uppercase;
+    color:var(--orange); background:var(--orange-soft);
+    padding:4px 12px; border-radius:999px; margin-bottom:6px;
+  }
+  h1{
+    font-family:"Outfit",sans-serif; font-weight:800; color:var(--orange);
+    font-size:38px; line-height:1.05; letter-spacing:-.01em;
+  }
+  .sub{color:var(--muted); font-size:var(--fs-small); margin-top:4px;}
+  .rule{font-family:"Outfit",sans-serif; font-weight:700; font-size:var(--fs-body); color:var(--violet);
+    background:var(--violet-soft); border:1.5px solid var(--violet-line); border-radius:10px;
+    padding:9px 14px; text-align:center; line-height:1.35;}
+  .caution{margin-bottom:8px;}
+  .meds{width:fit-content; max-width:100%; margin:0 auto 10px; text-align:left;}
+  .meds .lbl{font-family:"Outfit",sans-serif; font-weight:800; font-size:var(--fs-small);
+    letter-spacing:.12em; text-transform:uppercase; color:var(--violet); margin-bottom:3px;}
+  .meds ul{list-style:none;}
+  .meds li{font-size:var(--fs-body); padding-left:15px; position:relative; white-space:nowrap; margin:2px 0;}
+  .meds li::before{content:"•"; position:absolute; left:2px; color:var(--violet); font-weight:700;}
+  .strip{border-radius:11px; padding:10px 14px; margin-bottom:8px;}
+  .strip .lbl{
+    font-family:"Outfit",sans-serif; font-weight:800; font-size:var(--fs-small);
+    letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px;
+  }
+  .strip.first{background:var(--violet-soft); border:1.5px solid var(--violet-line);}
+  .strip.first .lbl{color:var(--violet);}
+  .strip.finish{background:var(--green-soft); border:1.5px solid var(--green-line);}
+  .strip.finish .lbl{color:var(--green);}
+  .strip ul{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:3px 20px; align-items:start;}
+  .strip li{font-size:var(--fs-body); padding-left:15px; position:relative;}
+  .strip li::before{content:"▸"; position:absolute; left:0; color:var(--orange); font-weight:700;}
+  .strip li strong{color:var(--ink);}
+  .note{
+    background:var(--card); border:1.5px solid var(--line); border-radius:11px;
+    padding:9px 14px 10px; margin-bottom:8px; cursor:pointer;
+  }
+  .note.done{background:var(--green-soft); border-color:var(--green-line); color:var(--green-dark);}
+  .note.done .notehd h2{color:var(--green-dark);}
+  .note.done .notehd .open{color:var(--green-dark);}
+  .note.done li strong{color:var(--green-dark);}
+  .note.done .noteic{stroke:#15803d;}
+  .notehd{display:flex; align-items:center; gap:9px; margin-bottom:4px;}
+  .notenum{
+    flex:0 0 auto; font-family:"Outfit",sans-serif; font-weight:800; font-size:var(--fs-small);
+    letter-spacing:.08em; text-transform:uppercase; color:#fff;
+    background:linear-gradient(180deg,#f97316,var(--orange)); border:1.5px solid var(--orange-dark);
+    border-radius:6px; padding:3px 9px;
+  }
+  .notehd h2{font-family:"Outfit",sans-serif; font-weight:700; font-size:20px; color:var(--ink);}
+  .noteic{flex:0 0 auto;}
+  .notehd .open{margin-left:auto; font-size:var(--fs-small); color:var(--muted); text-align:right; flex:0 1 auto;}
+  .note ul{list-style:none;}
+  .note li{font-size:var(--fs-body); padding-left:15px; position:relative; margin:2px 0;}
+  .note li::before{content:"•"; position:absolute; left:2px; color:var(--orange); font-weight:700;}
+  .note li strong{color:var(--ink);}
+  .ticks{display:grid; grid-template-columns:repeat(3,1fr); gap:3px 16px; align-items:start;}
+  .tick{display:flex; gap:7px; align-items:flex-start; font-size:var(--fs-small); line-height:1.3; padding:1px 0; cursor:pointer; position:relative;}
+  .tick input{position:absolute; opacity:0; width:16px; height:16px; margin:0; cursor:pointer;}
+  .tick .box{flex:0 0 auto; width:15px; height:15px; border:1.6px solid var(--orange); border-radius:3px; margin-top:1px; background:#fff; display:inline-flex; align-items:center; justify-content:center;}
+  .tick input:checked + .box{background:var(--green-soft); border-color:var(--green);}
+  .tick input:checked + .box::after{content:"✓"; color:var(--green); font-weight:700; font-size:12px; line-height:1;}
+  .tick input:focus-visible + .box{outline:2px solid var(--violet); outline-offset:1px;}
+  .tick .tn{font-family:"Outfit",sans-serif; font-weight:700; color:var(--muted); font-size:var(--fs-small); margin-right:3px;}
+  footer{margin-top:4px; text-align:center; color:var(--muted); font-size:var(--fs-small);}
+  /* GUIDE STANDARD: dark theme (visit-only toggle, never persisted) */
+  html.dark{ --hdr:#16233B; --ink:#ece7db; --muted:#a9b2c1; --card:#1b2334; --line:#33405a; --bg:#101623; --orange-soft:#3a2415; --violet:#c4b5fd; --violet-soft:#271b45; --violet-line:#4c3577; --green:#4ade80; --green-soft:#17301f; --green-line:#2c5c3a; --green-dark:#bbf7d0; }
+  html.dark .tick .box{background:transparent;}
+  html.dark .tick input:checked + .box{background:var(--green-soft);}
+</style>
+<style id="hdr-standard-css">
+/* ===== STANDARD HEADER / BANNER (GUIDE_BUILD_SCRIPT S53 + HEADER_STANDARD.md) ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50;max-width:1200px;margin:0 auto;padding:5px 24px}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-wordmark{display:flex;flex-direction:column;font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:.55rem}
+.peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-iconbtn:active{transform:translateY(2px)}
+.peptopia-theme-toggle .ic-sun{display:none}
+html.dark .peptopia-theme-toggle .ic-sun{display:block}
+html.dark .peptopia-theme-toggle .ic-moon{display:none}
+@media(max-width:640px){.peptopia-hdr{padding:5px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
+@media(max-width:400px){.peptopia-hdr{padding:5px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/">
+<img class="peptopia-logo" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">RESEARCH GUIDES</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<button type="button" class="peptopia-iconbtn" id="hdrIndexBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="Index"></button>
+<button type="button" class="peptopia-iconbtn" title="Print" aria-label="Print" onclick="window.print()"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button type="button" class="peptopia-iconbtn peptopia-theme-toggle" id="themeBtn" title="Light / dark" aria-label="Toggle theme"><img class="ic-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"><img class="ic-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Theme"></button>
+</nav>
+</header>
+<div class="wrap">
+
+  <div class="pagetitle">
+    <span class="kicker">Admissions: 6A Mental Health Unit</span>
+    <h1>Admission Procedures</h1>
+    <p class="sub">The complete guide to admitting a patient to Mental Health.</p>
+  </div>
+
+  <div class="rule caution">Off tours: Rescue meds PO &amp; IM in place <u>before</u> admission.</div>
+
+  <div class="rule meds">
+    <div class="lbl">Rescue Meds:</div>
+    <ul>
+      <li><strong>Ativan</strong> — PO &amp; IM, 1 mg &amp; 2 mg, for CIWA</li>
+      <li><strong>Haldol</strong> — name only, no dose on the listing</li>
+      <li><strong>Benadryl</strong> — name only, no dose on the listing</li>
+    </ul>
+  </div>
+
+  <div class="strip first">
+    <div class="lbl">First — Before &amp; On Arrival</div>
+    <ul>
+      <li><strong>Before:</strong> consent signed · admission prescriptions + rescue meds in CPRS · CSRE done</li>
+      <li><strong>Check:</strong> ED vitals &amp; labs · <strong>BAL ≤ 299</strong> for alcohol admissions · equipment needs (CPAP, walker…)</li>
+      <li><strong>ED calls:</strong> get report, evaluate the Veteran, <strong>IV out</strong>, ED staff escort up</li>
+      <li><strong>Vitals + height &amp; weight</strong> · issue <strong>BP cuff labeled name + room</strong></li>
+      <li><strong>Hygiene bag</strong> (+ Oral Care) · <strong>6A folder</strong> · Rules of Behavior · <strong>Behavioral Agreement signed → unit clerk</strong></li>
+      <li><strong>2 staff skin check + hazardous-items search</strong> (under underwear &amp; socks) · clothes washed · white bag + valuables envelope up</li>
+    </ul>
+  </div>
+
+  <div class="note" id="note1" title="Click to mark complete">
+    <div class="notehd"><span class="notenum">Note 1</span><h2>VAAES Mental Health NSG Admission Screen</h2><svg class="noteic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></svg><span class="open">CPRS → Notes tab → New Note → search <strong>“Admission ”</strong></span></div>
+    <div class="ticks">
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">1</span>Allergy/ADR Review (MRT5)</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">10</span>Pain Assessment (DVPRS)</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">19</span>Risk &amp; Protective Factors</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">2</span>Medication Review (MRR1)</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">11</span>Morse Fall Scale &amp; TIPS</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">20</span>Violence Risk Screen</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">3</span>General Information</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">12</span>Advance Directive</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">21</span>Violence/Abuse Pre-Screen</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">4</span>Admission/Commitment Status</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">13</span>Legal Issues</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">22</span>Stressors &amp; Support</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">5</span>Visitor Information</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">14</span>Infectious Disease Risk</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">23</span>Strengths &amp; Abilities</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">6</span>Environmental Safety Mgmt</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">15</span>Nutrition + Food Insecurity</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">24</span>Restraint/Seclusion Safety</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">7</span>Items at Bedside</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">16</span>Spirituality</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">25</span>TBI History</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">8</span>Activities of Daily Living</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">17</span>Risk Screenings (Alc/Tob/Sub)</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">26</span>Educational Needs/Style</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">9</span>Functional &amp; Sleep</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">18</span>Suicide Screen (C-SSRS ≤ 24 h)</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt"><span class="tn">27</span>Anticipated Discharge Needs</span></label>
+    </div>
+  </div>
+
+  <div class="note" id="note2" title="Click to mark complete">
+    <div class="notehd"><span class="notenum">Note 2</span><h2>Nursing Acute Care Admission Data Base</h2><svg class="noteic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-13"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/></svg><span class="open">New Note → search <strong>“Acute Care”</strong> · chief complaint = the blurb</span></div>
+    <div class="ticks">
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Header — vitals auto-pull</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Respiratory</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Psychosocial</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Arrival · handoff · NOK</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Cardiovascular</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Skin + Braden Scale</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Appearance · main concern</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Musculoskeletal</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">IV Sites / Infusions</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Neuro</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">GI</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Organ Donor</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">EENT</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">GU</span></label>
+      <label class="tick"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="tt">Disposition of Belongings</span></label>
+    </div>
+  </div>
+
+  <div class="note" id="note3" title="Click to mark complete">
+    <div class="notehd"><span class="notenum">Note 3</span><h2>Behavioral Agreement Note</h2><svg class="noteic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg><span class="open">one entry only</span></div>
+    <ul>
+      <li>Under <strong>“Signed Agreement:”</strong> — Veteran <strong>reviewed</strong> · <strong>denied questions/concerns</strong> · <strong>verbalized understanding</strong> · <strong>signed</strong></li>
+    </ul>
+  </div>
+
+  <div class="note" id="note4" title="Click to mark complete">
+    <div class="notehd"><span class="notenum">Note 4</span><h2>Patient Education</h2><svg class="noteic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4.4 7.5 4 4 4v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg><span class="open">standard text for note</span></div>
+    <ul>
+      <li><strong>Tour of the unit</strong> provided · <strong>Welcome to 6A packet + Recovery handout</strong> given · information in packet/handout discussed · patient informed to <strong>notify staff of any changes, concerns, or questions</strong> · <strong>verbalized understanding</strong></li>
+      <li><strong>Universal fall precaution education</strong> done · Veteran <strong>verbalized good understanding</strong></li>
+    </ul>
+  </div>
+
+  <div class="note" id="note5" title="Click to mark complete">
+    <div class="notehd"><span class="notenum">Note 5</span><h2>VAAES Skin Inspection/Assessment</h2><svg class="noteic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="open">from the 2-staff inspection · cosign</span></div>
+    <ul>
+      <li><strong>Inspection:</strong> skin color · temperature · moisture · turgor — completed <strong>with a second RN</strong></li>
+      <li><strong>Braden:</strong> Sensory · Moisture · Activity · Mobility · Nutrition · Friction/Shear → <strong>total + risk statement</strong> · <strong>Interventions:</strong> needed / not needed · <strong>Skin integrity</strong></li>
+      <li><strong>Close with:</strong> hazardous items <strong>found / none found</strong> during the skin assessment</li>
+      <li><strong>Veteran skin and hazardous items assessment completed by two 6A staff members.</strong></li>
+    </ul>
+  </div>
+
+  <div class="strip finish">
+    <div class="lbl">Finish</div>
+    <ul>
+      <li><strong>Mental Health Suite — Care Plan:</strong> New Plan – Profile · 1 problem · 1 goal (their words) · 1 objective · 4+ interventions, daily</li>
+      <li><strong>Blurb:</strong> synopsis in Word → <strong>print → tape on NOK</strong></li>
+      <li><strong>Verify prescriptions</strong> + <strong>VISTA Kardex E, E</strong> (DX · allergies · diet · advance directive · flags · CIWA/COWS · finger sticks · 1:1)</li>
+      <li><strong>Reminders:</strong> Columbia done if due</li>
+    </ul>
+  </div>
+
+  <footer>Admission Procedures · 6A Mental Health · 2027</footer>
+
+</div>
+<script>
+(function(){
+  var t=document.getElementById('themeBtn');
+  if(t){ t.addEventListener('click',function(){ document.documentElement.classList.toggle('dark'); }); }
+  var ix=document.getElementById('hdrIndexBtn'), pg=document.getElementById('pgtIndex');
+  if(ix&&pg){ ix.addEventListener('click',function(){ pg.click(); }); }
+  var notes=document.querySelectorAll('.note');
+  for(var i=0;i<notes.length;i++){
+    notes[i].addEventListener('click',function(ev){
+      if(ev.target.closest&&ev.target.closest('.tick')) return;
+      this.classList.toggle('done');
+    });
+  }
+})();
+</script>
+
+<!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
+<!-- ===== FLOATING TRIO — STANDARD (Dec 7, 2026, §67) ===== -->
+<style id="pgt-trio-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+.pgt-pop{position:fixed;inset:0;background:rgba(10,20,14,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card{background:#16241b;color:#e8f2ea}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+@media print{.pgt-stack,.pgt-pop{display:none !important}}
+</style>
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  var ret=document.getElementById('pgtReturn'), up=document.getElementById('pgtUp'),
+      pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), pos=null, built=false;
+  if(!ret||!up||!pop) return;
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; }
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null) window.scrollTo({top:pos,behavior:'smooth'}); });
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  function build(){
+    if(built) return; built=true;
+    var seen={}, items=[];
+    var links=document.querySelectorAll('.index ol a[href^="#"]');
+    for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
+    if(!items.length){
+      var hs=document.querySelectorAll('h2');
+      for(var j=0;j<hs.length;j++){
+        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        if(!id) continue;
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
+        if(items.length>=40) break;
+      }
+    }
+    for(var k=0;k<items.length;k++){
+      if(!items[k].text) continue;
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.setAttribute('href',items[k].href); a.textContent=items[k].text;
+      a.addEventListener('click',function(){ pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    }
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(ev){ if(ev.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
+})();
+</script>
+<!-- ===== /FLOATING TRIO ===== -->
+
+<style id="mg-responsive-print-standard">
+/* responsive-print-standard: standing block, last in document */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+table{max-width:100%}
+@media (max-width:640px){.strip ul,.ticks{grid-template-columns:1fr}.meds li{font-size:var(--fs-small)}.notehd{flex-wrap:wrap}.notehd .open{flex:1 1 100%;margin-left:0;text-align:left}}
+@media print{
+  @page{size:Letter;margin:9mm 10mm}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html,body{background:#fff !important;}
+  body{padding:0;}
+  .wrap{font-size:9.5pt;line-height:1.26;}
+  .peptopia-hdr,.pgt-stack,.pgt-pop{display:none !important;}
+  .pagetitle{margin:0 0 4px;}
+  .kicker{font-size:8pt;padding:2px 8px;margin-bottom:2px;}
+  h1{font-size:18pt;}
+  .pagetitle .sub{font-size:9pt;margin-top:1px;}
+  .rule{font-size:9.5pt;padding:4px 8px;}
+  .caution{margin-bottom:4px;}
+  .meds{margin-bottom:5px;}
+  .meds li{font-size:9pt;margin:1px 0;}
+  .meds .lbl{font-size:8pt;margin-bottom:1px;}
+  .strip{padding:4px 8px;margin-bottom:4px;}
+  .strip .lbl{font-size:8.5pt;margin-bottom:2px;}
+  .strip li{font-size:9pt;}
+  .strip ul{gap:1px 14px;}
+  .note{padding:4px 8px 5px;margin-bottom:4px;break-inside:avoid;box-shadow:none;}
+  .notehd{margin-bottom:2px;gap:6px;}
+  .notenum{font-size:8pt;padding:1px 6px;}
+  .notehd h2{font-size:11pt;}
+  .noteic{width:13px;height:13px;}
+  .notehd .open{font-size:8pt;}
+  .note li{font-size:9pt;margin:1px 0;}
+  .ticks{gap:1px 12px;}
+  .tick{font-size:8.3pt;line-height:1.2;padding:0;}
+  .tick .tn{font-size:8.3pt;}
+  .tick .box{width:8px;height:8px;border-width:1.2px;margin-top:1px;}
+  .tick input:checked + .box::after{font-size:7px;}
+  footer{font-size:8pt;margin-top:2px;}
+  .strip{break-inside:avoid;}
+  p,li{orphans:3;widows:3;}
+}
+</style>
+</body>
+</html>
