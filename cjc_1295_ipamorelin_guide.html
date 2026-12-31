@@ -632,23 +632,32 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
     var seen={}, items=[];
     var links=document.querySelectorAll('.index ol a[href^="#"]');
     for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
-    if(!items.length){
-      var hs=document.querySelectorAll('h2');
-      for(var j=0;j<hs.length;j++){
-        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
-        if(!id) continue;
-        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
-        if(!txt||txt.length<3) continue;
-        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
-        if(items.length>=40) break;
-      }
-    }
+    if(!items.length) collect(document.querySelectorAll('h2'));
+    if(!items.length) collect(document.querySelectorAll('h1, h3'));
     for(var k=0;k<items.length;k++){
       if(!items[k].text) continue;
       var li=document.createElement('li'), a=document.createElement('a');
       a.setAttribute('href',items[k].href); a.textContent=items[k].text;
       a.addEventListener('click',function(){ pop.classList.remove('open'); });
       li.appendChild(a); list.appendChild(li);
+    }
+    function collect(hs){
+      for(var j=0;j<hs.length;j++){
+        var hd=hs[j];
+        if(hd.closest&&(hd.closest('#pgtPop')||hd.closest('.idxpop'))) continue;
+        var id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        if(!id){
+          var slug=txt.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+          if(!slug) continue;
+          var base=slug, n=2;
+          while(seen['#'+slug]||document.getElementById(slug)){ slug=base+'-'+(n++); }
+          hd.id=slug; id=slug;
+        }
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
+        if(items.length>=40) break;
+      }
     }
   }
   document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
