@@ -169,6 +169,25 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<style id="gd-cal-css">
+.gd-cal{position:relative}
+.gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
+.gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
+@media print{.gd-cal .gd-cal-pop{display:none!important}}
+</style>
+<style>
+/* Dec 31, 2026 — UNIVERSAL HEADER ICON RULE (David): every icon in a header renders at exactly
+   the size of that page's Peptopia brand icon, at every breakpoint. The brand icon is never resized. */
+.peptopia-hdr .peptopia-iconbtn{width:46px !important;height:46px !important}
+.peptopia-hdr .peptopia-iconbtn img{width:46px !important;height:46px !important;max-width:none !important}
+.peptopia-hdr .gd-strip img{width:46px !important;height:46px !important}
+@media(max-width:640px){
+.peptopia-hdr .peptopia-iconbtn{width:38px !important;height:38px !important}
+.peptopia-hdr .peptopia-iconbtn img{width:38px !important;height:38px !important;max-width:none !important}
+.peptopia-hdr .gd-strip img{width:38px !important;height:38px !important}
+}
+</style>
 </head>
 <body>
 <header class="peptopia-hdr">
@@ -180,7 +199,7 @@ table{max-width:100%}
 <a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-journal.html" title="The Kratom Journal" aria-label="The Kratom Journal"><img src="https://x-peps.com/btn-news-holo.png" alt="The Kratom Journal"></a>
 <a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html" title="Kratom Legality" aria-label="Kratom Legality"><img src="https://x-peps.com/btn-legality-holo.png" alt="Kratom Legality"></a>
 <a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" title="Kratom Desk — Vendor Reviews" aria-label="Kratom Desk"><img src="https://x-peps.com/btn-leaf-holo.png" alt="Kratom Desk"></a>
-<button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button type="button" class="peptopia-iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" width="38" height="38"><span class="gd-cal-pop" role="tooltip">Built December 2026</span></button> <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
 <button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
 </nav>
 </header>
@@ -436,6 +455,14 @@ table{max-width:100%}
 function toggleTheme(){
   document.documentElement.classList.toggle('dark');
 }
+</script>
+<script id="gd-cal-js">
+document.querySelectorAll('.gd-cal').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.classList.toggle('open');});
+  b.addEventListener('mouseleave',function(){b.classList.remove('open');});
+  b.addEventListener('blur',function(){b.classList.remove('open');});
+  document.addEventListener('click',function(){b.classList.remove('open');});
+});
 </script>
 </body>
 </html>
