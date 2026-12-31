@@ -17,7 +17,7 @@ html.dark{--paper:#120E1F;--panel:#1B1530;--ink:#F4F1FA;--soft:#D8D2EE;--muted:#
 *{margin:0;padding:0;box-sizing:border-box}
 html{overflow-x:clip}
 body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
-.wrap{width:100%;max-width:1000px;margin:0 auto;padding:0 16px 30px}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 16px 30px}
 .topbar{display:flex;align-items:center;gap:10px;background:var(--hdr);border-radius:14px;padding:8px 12px;margin-top:10px}
 .topbar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .topbar .brand img{width:38px;height:38px;border-radius:50%}
@@ -90,18 +90,36 @@ header.peptopia-hdr .peptopia-iconbtn,.peptopia-hdr .peptopia-iconbtn,header .gd
 header.peptopia-hdr .peptopia-iconbtn img,.peptopia-hdr .peptopia-iconbtn img,header .gd-strip .peptopia-iconbtn img{width:46px !important;height:46px !important;max-width:none !important}
 @media(max-width:640px){header.peptopia-hdr .peptopia-iconbtn,.peptopia-hdr .peptopia-iconbtn,header .gd-strip .peptopia-iconbtn{width:34px !important;height:34px !important}header.peptopia-hdr .peptopia-iconbtn img,.peptopia-hdr .peptopia-iconbtn img,header .gd-strip .peptopia-iconbtn img{width:34px !important;height:34px !important;max-width:none !important}}
 </style>
+<style>/* ===== HDR SWEEP Dec 31, 2026: family header chassis (GKK) ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50;max-width:960px;margin:10px auto;padding:5px 24px;box-sizing:border-box}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-wordmark{display:flex;flex-direction:column;font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:.55rem}
+.peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-hdr .peptopia-iconbtn{width:46px!important;height:46px!important}
+.peptopia-hdr .peptopia-iconbtn img{width:46px!important;height:46px!important;max-width:none!important}
+@media(max-width:640px){.peptopia-hdr{padding:5px 0;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-hdr .peptopia-iconbtn{width:38px!important;height:38px!important}.peptopia-hdr .peptopia-iconbtn img{width:38px!important;height:38px!important}}
+@media(max-width:400px){.peptopia-hdr{gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-hdr .peptopia-iconbtn{width:34px!important;height:34px!important}.peptopia-hdr .peptopia-iconbtn img{width:34px!important;height:34px!important}}
+@media print{.peptopia-nav .peptopia-iconbtn{display:none!important}}
+</style>
 </head>
 <body>
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/">
+<img class="peptopia-logo" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM<br>GUIDES</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<button type="button" class="peptopia-iconbtn gd-back" onclick="history.back()" title="Back" aria-label="Back to previous page"><img src="https://x-peps.com/btn-return-holo.png" alt="Back" width="38" height="38"></button><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button><a class="peptopia-iconbtn" href="https://x-peps.com/X-Peps/kratom-portal.html" aria-label="Research Guides home"><img src="https://x-peps.com/btn-home-holo.png" alt="Guides home"></a><button type="button" class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button><button type="button" class="peptopia-iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" width="38" height="38"><span class="gd-cal-pop" role="tooltip">Built December 2026</span></button><button type="button" class="peptopia-iconbtn peptopia-theme-toggle" id="themeBtn" aria-label="Toggle dark theme"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
+</nav>
+</header>
 <div class="wrap">
-  <div class="topbar">
-    <a class="brand" href="https://x-peps.com/"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia"><span class="bt">KRATOM GUIDES</span></a>
-    <div class="sp">
-      <button type="button" class="iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
-      <a class="iconbtn" href="https://x-peps.com/X-Peps/kratom-portal.html" aria-label="Research Guides home"><img src="https://x-peps.com/btn-home-holo.png" alt="Guides home"></a>
-      <button type="button" class="iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-      <button type="button" class="iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" width="38" height="38"><span class="gd-cal-pop" role="tooltip">Built December 2026</span></button> <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle dark theme"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
-    </div>
-  </div>
+  
 
   <span class="kicker">Vendor Review · kratom.supply</span>
   <h1>God&rsquo;s Kratom <span class="o">Kingdom</span></h1>
