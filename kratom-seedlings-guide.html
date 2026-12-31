@@ -56,6 +56,14 @@ h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(17px,3.4vw,22
 @media (max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.donts{flex-direction:column}}
 @media print{body{background:#fff;padding:0}.themebtn,.iconbtn{display:none}section{box-shadow:none;break-inside:avoid}}
 </style>
+<style>.themebtn img{width:44px;height:44px;border-radius:50%;display:block}.themebtn .pp-sun{display:none}html[data-theme="dark"] .themebtn .pp-sun{display:block}html[data-theme="dark"] .themebtn .pp-moon{display:none}</style>
+<style id="gd-cal-css">
+.gd-cal{position:relative}
+.gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
+.gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
+@media print{.gd-cal .gd-cal-pop{display:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -63,8 +71,8 @@ h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(17px,3.4vw,22
   <header class="topbar">
     <h1>🌱 Kratom Starters</h1>
     <div class="sp"></div>
-    <button class="iconbtn" onclick="window.print()" title="Print this guide" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-    <button class="themebtn peptopia-theme-toggle" title="Switch light / dark" aria-label="Switch theme">🌙</button>
+    <button type="button" class="iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 19, 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" style="width:44px;height:44px;border-radius:50%;display:block"><span class="gd-cal-pop" role="tooltip">Built December 19, 2026</span></button> <button class="iconbtn" onclick="window.print()" title="Print this guide" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    <button class="themebtn peptopia-theme-toggle" title="Switch light / dark" aria-label="Switch theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
   </header>
 
   <section>
@@ -160,7 +168,7 @@ h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(17px,3.4vw,22
 <script>
 (function(){
   var b=document.querySelector('.peptopia-theme-toggle');
-  function paint(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.textContent=d?'☀️':'🌙';}
+  function paint(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.classList.toggle('is-dark',d);}
   b.addEventListener('click',function(){
     var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',cur);paint();
@@ -266,5 +274,13 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<script id="gd-cal-js">
+document.querySelectorAll('.gd-cal').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.classList.toggle('open');});
+  b.addEventListener('mouseleave',function(){b.classList.remove('open');});
+  b.addEventListener('blur',function(){b.classList.remove('open');});
+  document.addEventListener('click',function(){b.classList.remove('open');});
+});
+</script>
 </body>
 </html>
