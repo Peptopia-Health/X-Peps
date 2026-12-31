@@ -52,12 +52,12 @@ li b{color:#1c5433}
 .gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
 .gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
 .gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
-.toprow{display:flex;justify-content:flex-end;max-width:1200px;margin:0 auto;padding:10px 22px 0}
+.toprow{display:flex;justify-content:flex-end;gap:8px;max-width:1200px;margin:0 auto;padding:10px 22px 0}
 @media print{.gd-cal .gd-cal-pop{display:none!important}}
 </style>
 </head>
 <body>
-<div class="toprow"><button type="button" class="gd-cal" title="Guide build date" aria-label="Guide built December 31, 2026" style="width:38px;height:38px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" style="width:38px;height:38px;border-radius:50%;display:block"><span class="gd-cal-pop" role="tooltip">Built December 31, 2026</span></button></div>
+<div class="toprow"><button type="button" class="gd-back" onclick="history.back()" title="Back" aria-label="Back to previous page" style="width:38px;height:38px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer"><img src="https://x-peps.com/btn-return-holo.png" alt="Back" style="width:38px;height:38px;border-radius:50%;display:block"></button><button type="button" class="gd-cal" title="Guide build date" aria-label="Guide built December 31, 2026" style="width:38px;height:38px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" style="width:38px;height:38px;border-radius:50%;display:block"><span class="gd-cal-pop" role="tooltip">Built December 31, 2026</span></button></div>
 <div class="band">
 <div class="kicker">Mini Guide · Strain Profile</div>
 <h1>4-Year Anniversary Pure MD</h1>
