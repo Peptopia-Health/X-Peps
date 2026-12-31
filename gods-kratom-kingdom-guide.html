@@ -75,6 +75,21 @@ a{color:var(--green)}
 @media print{.topbar .sp{display:none}}
 </style>
 
+<style id="gd-cal-css">
+.gd-cal{position:relative}
+.gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
+.gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
+@media print{.gd-cal .gd-cal-pop{display:none!important}}
+</style>
+<style>
+/* Dec 31, 2026 — UNIVERSAL HEADER ICON RULE (David): every icon in a header renders at exactly
+   the size of the Peptopia brand icon on the left of the same header. The values below mirror
+   this page's own .peptopia-logo sizes at each breakpoint; the brand icon itself is unchanged. */
+header.peptopia-hdr .peptopia-iconbtn,.peptopia-hdr .peptopia-iconbtn,header .gd-strip .peptopia-iconbtn{width:46px !important;height:46px !important}
+header.peptopia-hdr .peptopia-iconbtn img,.peptopia-hdr .peptopia-iconbtn img,header .gd-strip .peptopia-iconbtn img{width:46px !important;height:46px !important;max-width:none !important}
+@media(max-width:640px){header.peptopia-hdr .peptopia-iconbtn,.peptopia-hdr .peptopia-iconbtn,header .gd-strip .peptopia-iconbtn{width:34px !important;height:34px !important}header.peptopia-hdr .peptopia-iconbtn img,.peptopia-hdr .peptopia-iconbtn img,header .gd-strip .peptopia-iconbtn img{width:34px !important;height:34px !important;max-width:none !important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -84,7 +99,7 @@ a{color:var(--green)}
       <button type="button" class="iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
       <a class="iconbtn" href="https://x-peps.com/X-Peps/kratom-portal.html" aria-label="Research Guides home"><img src="https://x-peps.com/btn-home-holo.png" alt="Guides home"></a>
       <button type="button" class="iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-      <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle dark theme"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
+      <button type="button" class="iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" width="38" height="38"><span class="gd-cal-pop" role="tooltip">Built December 2026</span></button> <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle dark theme"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
     </div>
   </div>
 
@@ -305,5 +320,13 @@ img,svg{max-width:100%}
   .topbar .sp{display:none}
 }
 </style>
+<script id="gd-cal-js">
+document.querySelectorAll('.gd-cal').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.classList.toggle('open');});
+  b.addEventListener('mouseleave',function(){b.classList.remove('open');});
+  b.addEventListener('blur',function(){b.classList.remove('open');});
+  document.addEventListener('click',function(){b.classList.remove('open');});
+});
+</script>
 </body>
 </html>
