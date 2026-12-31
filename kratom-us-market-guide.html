@@ -195,6 +195,13 @@ details.jsonbox pre{background:var(--card);border:1px solid var(--line);border-r
 .wcsec,.index,.legend,.panels,.wk-lead{max-width:100%!important}.wrap>table{display:block;overflow-x:auto;max-width:100%}</style>
 <style id="autofit-fix">:root{--uw:100%}.colorband{width:var(--uw,fit-content);margin-left:auto;margin-right:auto}.legend{width:var(--uw);max-width:none!important;margin-left:calc((100% - var(--uw))/2);margin-right:calc((100% - var(--uw))/2)}</style>
 
+<style id="gd-cal-css">
+.gd-cal{position:relative}
+.gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
+.gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
+@media print{.gd-cal .gd-cal-pop{display:none!important}}
+</style>
 </head>
 <body id="top">
 
@@ -203,8 +210,8 @@ details.jsonbox pre{background:var(--card);border:1px solid var(--line);border-r
 <a href="https://x-peps.com/" title="Peptopia" aria-label="Peptopia" style="text-decoration:none;flex:none"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia" style="width:38px;height:38px;border-radius:50%;display:block"></a>
   <div class="kicker">Independent Customer Research</div>
   <div class="wc-topbtns"><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></button><a href="https://x-peps.com/X-Peps/kratom-portal.html" title="Home" aria-label="Home" style="text-decoration:none;flex:none"><img src="https://x-peps.com/btn-home-holo.png" alt="Home" style="width:38px;height:38px;border-radius:50%;display:block"></a>
-   <button type="button" class="wc-tbtn" title="November 2026">📅 11/26</button>
-   <button type="button" class="wc-tbtn" id="mktThemeBtn" title="Switch light / dark theme" aria-label="Switch light or dark theme">🌙</button>
+   <button type="button" class="peptopia-iconbtn gd-cal" title="Guide build date" aria-label="Guide built November 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" style="width:38px;height:38px;border-radius:50%;display:block"><span class="gd-cal-pop" role="tooltip">Built November 2026</span></button>
+   <button type="button" class="wc-tbtn" id="mktThemeBtn" title="Switch light / dark theme" aria-label="Switch light or dark theme" style="padding:0 6px"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme" style="width:26px;height:26px;border-radius:50%;display:block"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme" style="width:26px;height:26px;border-radius:50%;display:none"></button>
    <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
   </div>
  </div>
@@ -456,8 +463,8 @@ details.jsonbox pre{background:var(--card);border:1px solid var(--line);border-r
  var b=document.getElementById('mktThemeBtn');
  b.addEventListener('click',function(){
    var d=document.documentElement;
-   if(d.getAttribute('data-theme')==='dark'){d.removeAttribute('data-theme');b.textContent='🌙';}
-   else{d.setAttribute('data-theme','dark');b.textContent='☀️';}
+   if(d.getAttribute('data-theme')==='dark'){d.removeAttribute('data-theme');b.querySelector('.pp-moon').style.display='block';b.querySelector('.pp-sun').style.display='none';}
+   else{d.setAttribute('data-theme','dark');b.querySelector('.pp-moon').style.display='none';b.querySelector('.pp-sun').style.display='block';}
  });
  function secBtn(sec){return sec.querySelector('.icobtn');}
  function secBody(sec){return document.getElementById('b-'+sec.id);}
@@ -745,5 +752,13 @@ img,svg{max-width:100%}
 @media print{.mkt-fab,.mkt-idx-wrap{display:none!important}}
 </style>
 <script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
+<script id="gd-cal-js">
+document.querySelectorAll('.gd-cal').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.classList.toggle('open');});
+  b.addEventListener('mouseleave',function(){b.classList.remove('open');});
+  b.addEventListener('blur',function(){b.classList.remove('open');});
+  document.addEventListener('click',function(){b.classList.remove('open');});
+});
+</script>
 </body>
 </html>
