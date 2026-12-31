@@ -834,7 +834,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
 <div class="catintro">
   <p>Every Tree Leaf Naturalist powder carries the vendor’s own speed marker: <b>Slow, Mid-Low, Mid, Mid-Upper, or Fast</b> (with in-betweens like Mid/Mid-Low). In the vendor’s words, <span class="hlb">“almost anything that leans under mid I personally consider slow.”</span> The markers come from the public menu and from the vendor’s direct strain-by-strain guidance — they are one experienced palate’s read, and the vendor is upfront that <span class="hlb">“everyone is different.”</span></p>
   <p>Tree Leaf Naturalist launched around April 2026, so the independent record is young but real: three Reddit review posts (r/kratomreview100 and r/TrueKratomReviews, August–September 2026) cover seven strains — <a href="#strain-green-bali-emerald">Green Bali Emerald</a>, <a href="#strain-green-malay">Green Malay</a> (rated A+), <a href="#strain-white-java">White Java</a>, <a href="#strain-green-forest">Green Forest</a>, <a href="#strain-green-melt">Green Melt</a>, <a href="#strain-yellow-dream">Yellow Dream</a>, and <a href="#strain-deep-river-red">Deep River Red</a> — all positive, with the vendor replying in the threads himself. The vendor’s own Facebook community group adds member reports harvested in December 2026 — <a href="#strain-gold-matrix">Gold Matrix</a>, <a href="#strain-green-forest">Green Forest</a>, <a href="#strain-ivory-sunrise">Ivory Sunrise</a>, <a href="#strain-green-sunda">Green Sunda</a> and <a href="#strain-dks-special-enhanced">DK’s Special Enhanced</a> among them — quoted in the cards below. No YouTube reviews were found. Strain characterizations below are the vendor’s own (menu markers plus direct guidance), marked as such; community findings are quoted under <span class="pq">“Community reports”</span> where they exist. Nothing here is invented to fill the gap.</p>
-  <p>On <a href="#coa">lab testing</a>: the brand claims <span class="hlb">“<a href="#coa">Lab Tested</a>,”</span> but <b>no <a href="#coa">certificates of analysis</a> are publicly posted</b> anywhere — not on the site, not in the menus. The vendor discusses COAs privately and describes the Red Clay ferment’s COA as the cleanest he has seen; that claim is vendor-asserted, not independently verified. See the <a href="#coa">lab reference</a>.</p>
+  <p>On <a href="#coa">lab testing</a>: the brand claims <span class="hlb">“<a href="#coa">Lab Tested</a>,”</span> but <b>no <a href="#coa">certificates of analysis</a> are publicly posted</b> anywhere — not on the site, not in the menus. The vendor discusses <a href="#coa">COAs</a> privately and describes the Red Clay ferment’s COA as the cleanest he has seen; that claim is vendor-asserted, not independently verified. See the <a href="#coa">lab reference</a>.</p>
 </div>
 
 <div class="colorband band-neutral" id="company">
@@ -2963,6 +2963,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .wc-venn.wc-venn2{width:min(340px,88vw);margin-left:auto;margin-right:auto}
 </style>
 <script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
+
 <style id="pass2-style">
 /* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
    Text links take the legibility standard in BOTH themes, visited too —
@@ -3019,13 +3020,13 @@ html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 @media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
 @media print{body{padding-right:0}}
 
-/* ===== PASS2 CARD-HEAD UNIFORMITY (Dec 31, 2026 — item G2): strain-card
-   heads stay on ONE line at phone width — the batch pill compacts and
-   ellipsizes rather than wrapping the head taller than its siblings. ===== */
-.strain-head{flex-wrap:nowrap}
-.strain-head h3{min-width:0}
-.strain-head .batch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media screen and (max-width:640px){.strain-head h3{font-size:17px}.strain-head .batch{font-size:10.5px;padding:2px 8px;max-width:48vw}}
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
 
 /* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
    Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on

@@ -715,7 +715,7 @@ formal reviews footnote sits with the <a href="#matrix">master matrix</a>.</p></
 <div class="catintro">
   <p><b>Where the effects come from.</b> Bewitched Botanical publishes almost no speed or effect grading of its own, so every profile here is built from the shop’s own review corpus — roughly <b>159 customer reviews</b>, read in full for every product — cross-checked against the vendor’s recipe and copy. Where reports and vendor copy conflict, <b>reports win</b>, and the conflict is printed (<a href="#strain-horseman">Horseman</a>’s tag, <a href="#strain-enchanted-full-moon">Enchanted Full Moon</a>’s coffee, <a href="#strain-moon-drops-capsules">Moon Drops</a>’ name). Effect percentages in each strain’s chart are normalized from those report-based ratings — nothing is invented to fill a gap.</p>
   <p><b>The flags are part of the data.</b> Two cards rest on vendor description alone because no community reports exist: <a href="#strain-1692">1692</a> (zero reviews) and <a href="#strain-liminal-space">Liminal Space</a> (one content-free review). <a href="#strain-scream-queen">Scream Queen</a> carries an era-split record — a 2024 phenomenon, a far weaker 2025 file — and both eras are printed. A handful of reviewers (one systematic voice above all) author a large share of the corpus, and duplicate reviews exist in it; averages run warm, so this guide weights detailed comparative reports over star counts.</p>
-  <p><b>On <a href="#coa">lab testing</a>:</b> unusually for a small shop, real <a href="#coa">COAs</a> <i>are</i> published — Wonderland Labs certificates for six base strains under one batch number — but <b>no blend of any kind has a published COA</b>, and neither does the flagship Gold Bali. Full detail in the <a href="#coa">lab reference</a>.</p>
+  <p><b>On <a href="#coa">lab testing</a>:</b> unusually for a small shop, real <a href="#coa">COAs</a> <i>are</i> published — Wonderland Labs certificates for six base strains under one batch number — but <b>no blend of any kind has a published <a href="#coa">COA</a></b>, and neither does the flagship Gold Bali. Full detail in the <a href="#coa">lab reference</a>.</p>
   <p><b>Stated plainly — the Reddit gap.</b> This vendor’s customer base is visibly Reddit-recruited (one reviewer thanks <span class="hlb">“reddit people”</span> for the referral), but Reddit itself could not be retrieved with the research tools available, and no Bewitched-specific Reddit threads surfaced in general search. Reddit sentiment is therefore an <b>open gap</b> in this guide — not silence, and not a consensus claimed either way. YouTube coverage exists only at hobbyist scale (Kratom Planet, Kr8tom Chai).</p>
   
 </div>
@@ -822,7 +822,7 @@ mysterious."</span></p></div>
     <h4>💬 Community reports</h4>
     <p class="quote commrep">Three reviews, all aligned with the vendor’s framing:</p>
     <ul><li>A <b>moderate-strong clean energizer</b> (on-site reviewer)</li><li><span class="hlg">“great energy and a strong mood boost… some long legs”</span> (on-site reviewer)</li><li>And energy plus pain and mental-clarity help (on-site reviewer)</li></ul>
-    <p>The teaching case of this menu: its COA is the joint-lowest base figure on paper (1.17% mitragynine), yet reviewers call it strong — lab percentage alone does not set the experience.</p>
+    <p>The teaching case of this menu: its <a href="#coa">COA</a> is the joint-lowest base figure on paper (1.17% mitragynine), yet reviewers call it strong — lab percentage alone does not set the experience.</p>
   </div>
   </div>
 </div>
@@ -3062,6 +3062,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .wcqp.gx .gx-node.on{box-shadow:0 0 0 2px #EE55FD,0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25) !important}
 .wcqp.gx .gx-wheel.has-on .gx-node:not(.on) img{opacity:.5;filter:saturate(.55)}
 </style>
+
 <style id="pass2-style">
 /* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
    Text links take the legibility standard in BOTH themes, visited too —
@@ -3118,13 +3119,13 @@ html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 @media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
 @media print{body{padding-right:0}}
 
-/* ===== PASS2 CARD-HEAD UNIFORMITY (Dec 31, 2026 — item G2): strain-card
-   heads stay on ONE line at phone width — the batch pill compacts and
-   ellipsizes rather than wrapping the head taller than its siblings. ===== */
-.strain-head{flex-wrap:nowrap}
-.strain-head h3{min-width:0}
-.strain-head .batch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media screen and (max-width:640px){.strain-head h3{font-size:17px}.strain-head .batch{font-size:10.5px;padding:2px 8px;max-width:48vw}}
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
 
 /* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
    Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on

@@ -755,7 +755,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
   colors matter in practice.</p><p>What lab work adds to the picture: published <a href="#coa">alkaloid</a> panels (including Lucky's own lot lab pages, linked in the
   <a href="#coa">lab reference</a>) show the <b>major</b> <a href="#coa">alkaloids</a> — mitragynine, paynantheine, speciogynine,
   speciociliatine — clustering in similar ranges across colors (Huisman et al., 2023, found the same in a
-  644-user study with <a href="#coa">lab-tested</a> products). That is a measured finding about <i>major-alkaloid percentages</i>,
+  644-user study with <a href="#coa">lab-tested</a> products). That is a measured finding about <i>major-<a href="#coa">alkaloid</a> percentages</i>,
   not a verdict on the colors themselves. Why the same-strain-name leaf presents so differently by color in
   consumers' hands — minor alkaloids, curing and fermentation, leaf maturity, regional sourcing — remains an
   open research question. The community's answer, recorded across thousands of reports, is simpler:
@@ -1079,7 +1079,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
 <tr class="mx-red"><td><a href='#strain-red-sumatra'><b>Red Sumatra</b></a></td><td>LOT 042522</td><td>3.0</td><td>3.0</td><td>4.0</td><td>3.5</td><td>4.5–5h</td><td>Legacy lot — not currently priced</td></tr>
 <tr class="mx-blend"><td><a href='#strain-white-devil'><b>White Devil</b></a></td><td>LOT 042522</td><td>3.0</td><td>5.0</td><td>2.0</td><td>2.0</td><td>3.5–4h</td><td>Legacy lot — not currently priced</td></tr>
 <tr class="mx-blend"><td><a href='#strain-royal-embers'><b>Royal Embers</b></a></td><td>LOT 071522</td><td>3.0</td><td>2.0</td><td>4.0</td><td>4.0</td><td>4.5–5h</td><td>Legacy lot — not currently priced</td></tr>
-<tr class="mx-red"><td><a href='#strain-red-bone'><b>Red Bone</b></a></td><td>LOT 042522</td><td>3.0</td><td>3.0</td><td>4.0</td><td>3.5</td><td>4–4.5h</td><td>Legacy lot — not currently priced</td></tr></table><p class="coa-note">Lab reports for the 2022 lots: the vendor's legacy lab page covers the LOT 071522 set — <a href="https://luckyherbals.com/labs_071522" target="_blank" rel="noopener">luckyherbals.com/labs_071522</a>.</p></div>
+<tr class="mx-red"><td><a href='#strain-red-bone'><b>Red Bone</b></a></td><td>LOT 042522</td><td>3.0</td><td>3.0</td><td>4.0</td><td>3.5</td><td>4–4.5h</td><td>Legacy lot — not currently priced</td></tr></table><p class="coa-note"><a href="#coa">Lab reports</a> for the 2022 lots: the vendor's legacy lab page covers the LOT 071522 set — <a href="https://luckyherbals.com/labs_071522" target="_blank" rel="noopener">luckyherbals.com/labs_071522</a>.</p></div>
 <div class="colorband band-neutral" id="coa">
   <h2>🧪 Lab Reports — Lot by Lot</h2>
   <p>batch-specific reports · published before packing</p>
@@ -2551,6 +2551,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
    the img means the PNG itself can never distort even if a box is off. */
 .wcqp.gx .gx-node{border:3px solid transparent !important;background:transparent !important;box-shadow:none !important;padding:0 !important;width:29.5% !important;height:29.5% !important;width:29.5cqw !important;height:29.5cqw !important;aspect-ratio:1/1 !important;-webkit-appearance:none;appearance:none}.wcqp.gx .gx-node img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;aspect-ratio:1/1}.wcqp.gx .gx-node.on{box-shadow:0 0 0 2px #EE55FD,0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25) !important}.wcqp.gx .gx-wheel.has-on .gx-node:not(.on) img{opacity:.5;filter:saturate(.55)}
 </style>
+
 <style id="pass2-style">
 /* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
    Text links take the legibility standard in BOTH themes, visited too —
@@ -2607,13 +2608,13 @@ html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 @media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
 @media print{body{padding-right:0}}
 
-/* ===== PASS2 CARD-HEAD UNIFORMITY (Dec 31, 2026 — item G2): strain-card
-   heads stay on ONE line at phone width — the batch pill compacts and
-   ellipsizes rather than wrapping the head taller than its siblings. ===== */
-.strain-head{flex-wrap:nowrap}
-.strain-head h3{min-width:0}
-.strain-head .batch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media screen and (max-width:640px){.strain-head h3{font-size:17px}.strain-head .batch{font-size:10.5px;padding:2px 8px;max-width:48vw}}
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
 
 /* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
    Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on
