@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEST — Hub Card Mock-Up: Imperial + Asia Exporters</title>
+<link rel="icon" href="https://x-peps.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --hdr:#c2e2ba;--bg:#e7f4e4;--card:#FFF;--border:rgba(15,23,42,.07);
+            --sh:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);
+            --sh-h:0 12px 28px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.04);
+            --t1:#0F172A;--t2:#475569;--t3:#94A3B8;
+            --brand-purple:#9000F5;--pink:#FF85E1;
+            --cyan:#06B6D4;--cyan-dark:#0891B2;--cyan-light:#22D3EE;
+            --emerald:#10B981;--amber:#F59E0B;--slate:#64748B;--yellow:#EAB308;
+            /* Added missing dark green variables */
+            --dark-green:#14532d;--dark-green-dark:#0c361d;
+            /* Oncology Awareness Pink variables (sampled from ribbon) */
+            --bright-pink:#ED4B9E;--bright-pink-dark:#C21875;--bright-pink-light:#F472B6;
+            /* Gene Transcription Purple Variables */
+            --vivid-purple: #8B5CF6; --vivid-purple-dark: #6D28D9; --vivid-purple-light: #A78BFA;
+            /* Research News Charcoal variables */ --charcoal:#1F2937; --charcoal-dark:#111827;
+        }
+        html.dark{
+            --hdr:#16233B;--bg:#0B1120;--card:#16233B;--border:rgba(255,255,255,.08);
+            --sh:none;--sh-h:0 0 0 0 transparent;
+            --t1:#E2E8F0;--t2:#94A3B8;--t3:#64748B
+        }
+        body{
+            font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);
+            min-height:100vh;line-height:1.6;display:flex;flex-direction:column;
+            transition:background-color .35s ease,color .35s ease
+        }
+
+        /* Background atmosphere */
+        body::before{
+            content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+            background:
+                radial-gradient(ellipse at 15% 20%,rgba(6,182,212,.04) 0%,transparent 55%),
+                radial-gradient(ellipse at 85% 80%,rgba(8,145,178,.03) 0%,transparent 50%),
+                radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.015) 0%,transparent 60%);
+            pointer-events:none;z-index:0;transition:background .35s ease
+        }
+        html.dark body::before{
+            background:
+                radial-gradient(ellipse at 15% 20%,rgba(6,182,212,.08) 0%,transparent 55%),
+                radial-gradient(ellipse at 85% 80%,rgba(8,145,178,.06) 0%,transparent 50%),
+                radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.03) 0%,transparent 60%)
+        }
+        body::after{
+            content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+            background-image:radial-gradient(rgba(15,23,42,.04) 1px,transparent 1px);
+            background-size:32px 32px;pointer-events:none;z-index:0;transition:background-image .35s ease
+        }
+        html.dark body::after{
+            background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px)
+        }
+
+        /* Header */
+        .hdr{
+            position:relative;z-index:10;padding:20px 24px;display:flex;align-items:center;
+            justify-content:space-between;max-width:1200px;margin:0 auto;width:100%
+        }
+        .hdr-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+        .logo{
+            width:42px;height:42px;border-radius:12px;
+            background:linear-gradient(135deg,var(--brand-purple),var(--pink));
+            display:flex;align-items:center;justify-content:center;
+            font-family:'Outfit',sans-serif;font-weight:800;font-size:1.15rem;color:#fff;
+            box-shadow:0 0 20px rgba(144,0,245,.3)
+        }
+        .brand{display:flex;flex-direction:column}
+        .brand-name{
+            font-family:'Outfit',sans-serif;font-weight:700;font-size:1.15rem;color:var(--t1);
+            letter-spacing:2px;text-transform:uppercase;line-height:1.1;transition:color .35s ease
+        }
+        .brand-tag{font-size:.7rem;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;transition:color .35s ease}
+        
+        .nav{display:flex;align-items:center;gap:8px}
+        .nav a{
+            font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:500;text-transform:uppercase;
+            letter-spacing:1.5px;color:var(--t2);text-decoration:none;padding:8px 16px;border-radius:8px;
+            transition:background .3s ease,color .3s ease
+        }
+        .nav a:hover{color:var(--t1);background:rgba(15,23,42,.03)}
+        html.dark .nav a:hover{background:rgba(255,255,255,.05)}
+        .theme-toggle{
+            width:40px;height:40px;border-radius:50%;border:1px solid rgba(15,23,42,.1);
+            background:#fff;color:var(--t2);cursor:pointer;display:flex;align-items:center;
+            justify-content:center;font-size:1.05rem;margin-left:4px;box-shadow:var(--sh);
+            transition:background .35s ease,border-color .35s ease,color .35s ease
+        }
+        html.dark .theme-toggle{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+        .theme-toggle:hover{color:var(--t1);background:rgba(15,23,42,.04)}
+        html.dark .theme-toggle:hover{background:rgba(255,255,255,.12)}
+        .theme-toggle .fa-sun{display:none}
+        html.dark .theme-toggle .fa-moon{display:none}
+        html.dark .theme-toggle .fa-sun{display:inline-block;color:#FBBF24}
+
+        /* Hero */
+        .hero{text-align:center;padding:10px 24px 8px;max-width:800px;margin:0 auto;position:relative;z-index:1}
+        .hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;margin:0}
+        .hero h1 .grad{
+            background:linear-gradient(135deg,#0E7490 0%,var(--cyan) 50%,var(--cyan-light) 100%);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+        }
+        html.dark .hero h1 .grad{
+            background:linear-gradient(135deg,#fff 0%,var(--cyan) 50%,var(--cyan-light) 100%);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+        }
+        .hero p{font-size:1.05rem;color:var(--t2);transition:color .35s ease}
+
+        /* Sections */
+        .section{max-width:1200px;margin:0 auto;padding:0 24px 48px;width:100%;position:relative;z-index:1}
+        .section-title{
+            font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:800;color:var(--t1);
+            margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid rgba(15,23,42,.06);
+            transition:color .35s ease,border-color .35s ease
+        }
+        html.dark .section-title{border-color:rgba(255,255,255,.06)}
+
+        /* Grid */
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+
+        /* Cards */
+        .card{
+            background:var(--card);border:1px solid var(--border);border-radius:16px;
+            padding:24px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+            box-shadow:var(--sh);position:relative;overflow:hidden;
+            transition:transform .3s ease,box-shadow .3s ease,background .35s ease,border-color .35s ease;
+            text-decoration:none;color:var(--t1)
+        }
+        .card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;transition:height .3s ease}
+        .card:hover{transform:translateY(-4px);box-shadow:var(--sh-h)}
+
+        .card-hdr{display:flex;align-items:center;gap:16px;margin-bottom:6px;width:100%}
+        .card-ico{
+            width:48px;height:48px;min-width:48px;border-radius:12px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.25rem;transition:transform .3s ease
+        }
+        .card:hover .card-ico{transform:scale(1.05)}
+
+        /* Cyan accent */
+        .card.ac-cyan::before{background:var(--cyan)}
+        .card.ac-cyan .card-ico{background:rgba(6,182,212,.12);color:var(--cyan)}
+
+        /* Emerald accent */
+        .card.ac-emerald::before{background:var(--emerald)}
+        .card.ac-emerald .card-ico{background:rgba(16,185,129,.12);color:var(--emerald)}
+
+        /* Amber accent */
+        .card.ac-amber::before{background:var(--amber)}
+        .card.ac-amber .card-ico{background:rgba(245,158,11,.12);color:var(--amber)}
+
+        /* Dark Green accent */
+        .card.ac-dark-green::before{background:var(--dark-green);}
+        .card.ac-dark-green .card-ico{background:rgba(20,83,45,.12);color:var(--dark-green)}
+
+        /* Bright Ribbon Pink accent (Oncology) */
+        .card.ac-pink::before{background:var(--bright-pink)}
+        .card.ac-pink .card-ico{background:rgba(237,75,158,.14);color:var(--bright-pink)}
+        html.dark .card.ac-pink .card-ico{background:rgba(237,75,158,.24);color:var(--bright-pink-light)}
+        
+        /* Vivid Purple accent (Gene Transcription) */
+        .card.ac-purple::before{background:var(--vivid-purple)}
+        .card.ac-purple .card-ico{background:rgba(139,92,246,.14);color:var(--vivid-purple)}
+        html.dark .card.ac-purple .card-ico{background:rgba(139,92,246,.24);color:var(--vivid-purple-light)}
+
+        /* Slate accent */
+        .card.ac-slate::before{background:var(--slate)}
+        .card.ac-slate .card-ico{background:rgba(100,116,139,.12);color:var(--slate)}
+
+        .card h2{font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.3;transition:color .35s ease}
+        .card p{color:var(--t2);font-size:.9rem;line-height:1.5;margin-bottom:24px;flex-grow:1;transition:color .35s ease}
+
+        .btn{
+            display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;
+            border-radius:8px;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:700;
+            text-transform:uppercase;letter-spacing:.5px;color:#fff;width:100%;transition:filter .3s ease
+        }
+        .b-cyan{background:linear-gradient(135deg,var(--cyan-dark),var(--cyan))}
+        .b-emerald{background:linear-gradient(135deg,#059669,var(--emerald))}
+        
+        /* Dark Green Button */
+        .b-dark-green{background:linear-gradient(135deg,var(--dark-green-dark),var(--dark-green))}
+        
+        /* Oncology Pink Button */
+        .b-pink{background:linear-gradient(135deg,var(--bright-pink-dark),var(--bright-pink))}
+        
+        /* Vivid Purple Button */
+        .b-purple{background:linear-gradient(135deg,var(--vivid-purple-dark),var(--vivid-purple))}
+        /* Charcoal accent (Research News) */
+        .card.ac-charcoal::before{background:var(--charcoal)}
+        .card.ac-charcoal .card-ico{background:rgba(31,41,55,.1);color:var(--charcoal)}
+        html.dark .card.ac-charcoal .card-ico{background:rgba(156,163,175,.16);color:#9CA3AF}
+        html.dark .card.ac-charcoal::before{background:#4B5563}
+        .b-charcoal{background:linear-gradient(135deg,var(--charcoal-dark),#374151)}
+        .tile-week{font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin:0 0 14px}
+        .grid.center{justify-content:center}
+        
+        .b-amber{background:linear-gradient(135deg,#D97706,var(--amber))}
+        .b-yellow{background:linear-gradient(135deg,#CA8A04,var(--yellow))}
+        .b-slate{background:linear-gradient(135deg,#475569,var(--slate))}
+        .card:hover .btn{filter:brightness(1.1)}
+
+        /* Footer */
+        .footer{
+            position:relative;z-index:1;text-align:center;padding:32px 24px;
+            border-top:1px solid rgba(15,23,42,.06);margin-top:auto;
+            transition:border-color .35s ease
+        }
+        html.dark .footer{border-color:rgba(255,255,255,.04)}
+        .footer-inner{
+            max-width:1200px;margin:0 auto;display:flex;align-items:center;
+            justify-content:space-between;flex-wrap:wrap;gap:16px
+        }
+        .footer-copy{font-size:.78rem;color:var(--t3);letter-spacing:.5px;transition:color .35s ease}
+        .footer-links{display:flex;gap:20px}
+        .footer-links a{color:var(--t3);text-decoration:none;font-size:1.05rem;transition:color .3s ease}
+        .footer-links a:hover{color:var(--cyan)}
+
+        /* Responsive */
+        @media(max-width:768px){
+            .hdr{padding:16px}
+            .brand{display:none}
+            .nav a{padding:8px 10px;font-size:.72rem;letter-spacing:1px}
+            .footer-inner{flex-direction:column;text-align:center}
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:3px}
+        ::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.4)}
+    
+
+/* ===== Kratom Reviews hub overhaul 11-02-26: compact cards, unique colors, vendor push-buttons ===== */
+.grid{align-items:stretch}
+.card{height:100%;padding:22px 22px 18px}
+.card p.card-tag{color:var(--t3);font-size:.8rem;font-weight:600;letter-spacing:.4px;margin:0 0 10px;flex-grow:0}
+.card .card-hdr{min-height:0}
+.card p.card-desc{flex-grow:0;margin-bottom:14px;min-height:86px}
+.chip-row{min-height:55px;align-content:flex-start}
+.card::before{background:var(--vc,#64748B)}
+.v-dte{--vc:#059669;--vcd:#065F46}
+.v-dte-anniv{--vc:#059669;--vcd:#065F46}.v-wk{--vc:#0284C7;--vcd:#075985}.v-tree{--vc:#B45309;--vcd:#92400E}.v-rando{--vc:#6C4FE0;--vcd:#4C35B8}
+.v-jaya{--vc:#EA580C;--vcd:#7C2D12}
+.v-wc{--vc:#08672B;--vcd:#064E21}.v-hud{--vc:#475569;--vcd:#1E293B}.v-phan{--vc:#DB2777;--vcd:#9D174D}
+.v-bew{--vc:#7C3AED;--vcd:#5B21B6}.v-sak{--vc:#DC2626;--vcd:#991B1B}.v-soap{--vc:#0D9488;--vcd:#115E59}
+.v-lucky{--vc:#65A30D;--vcd:#3F6212}
+.v-first{--vc:#4338CA;--vcd:#312E81}.v-serene{--vc:#0891B2;--vcd:#155E75}.v-gkk{--vc:#8C2D5A;--vcd:#5E1F3D}
+.v-obu{--vc:#2F7D32;--vcd:#1B4D1E}
+.v-tribe{--vc:#6B7F3E;--vcd:#47542A}
+.v-oties{--vc:#B45309;--vcd:#92400E}
+.v-mnk{--vc:#4C7A1F;--vcd:#33510F}
+.v-dirt{--vc:#6D4C41;--vcd:#4E342E}
+/* DTE — Not Recommended (David, Nov 29, 2026; washout Dec 4, 2026): card last, non-clickable, content grayed at 50%, standard red X icon + stamp at full strength */
+.card.not-rec{cursor:default}
+.card.not-rec:hover{transform:none;box-shadow:var(--sh)}
+.card.not-rec .card-hdr,.card.not-rec .card-tag,.card.not-rec .card-desc{filter:grayscale(1);opacity:.5}
+.card.not-rec .nr-x-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:150px;height:150px;z-index:5;pointer-events:none}
+.card.not-rec .nr-stamp{position:relative;z-index:6;display:inline-block;background:#FF073A;color:#fff;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;border-radius:8px;font-size:.95rem;margin:2px 0 12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;min-height:55px;align-content:flex-start}
+.chip{font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--vc);border:1.5px solid var(--vc);border-radius:999px;padding:3px 9px;line-height:1.5;background:transparent}
+.chip-solid{background:var(--vc);color:#fff}
+.card-foot{margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.card-foot .btn{width:auto;flex:1;background:linear-gradient(135deg,var(--vcd),var(--vc))}
+.vendor-btn{flex:none;width:41.75px;height:41.75px;border-radius:50%;cursor:pointer;position:relative;
+ border:none;
+ background:none;
+ box-shadow:none;
+ padding:0;
+ display:flex;align-items:center;justify-content:center;transition:transform .12s ease,filter .2s ease}
+.vendor-btn svg{width:41.75px;height:41.75px}
+.vendor-btn:hover{filter:brightness(1.08)}
+.vendor-btn:active{transform:translateY(3px) scale(.97);box-shadow:none}
+.vendor-btn:focus-visible{outline:3px solid var(--vc);outline-offset:3px}
+.vendor-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}
+.vendor-modal[hidden]{display:none}
+.vendor-modal-backdrop{position:absolute;inset:0;background:rgba(10,8,24,.62);backdrop-filter:blur(3px)}
+.vendor-modal-panel{position:relative;background:#fff;border-radius:18px;width:min(1060px,100%);height:min(84vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);border:3px solid var(--mvc,#475569)}
+html.dark .vendor-modal-panel{background:#0F172A}
+.vendor-modal-hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,var(--mvcd,#334155),var(--mvc,#475569));color:#fff}
+.vendor-modal-hdr .vm-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;line-height:1.2}
+.vendor-modal-hdr .vm-url{font-size:.72rem;opacity:.85;word-break:break-all}
+.vendor-modal-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.vm-btn{font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;border:2px solid rgba(255,255,255,.65);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 3px 7px rgba(0,0,0,.25);transition:transform .1s ease,box-shadow .1s ease}
+.vm-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.vm-close{background:#fff;color:#1F2937;border-color:#fff}
+.vendor-modal iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:640px){.vendor-modal{padding:8px}.vendor-modal-panel{height:92vh}.vendor-btn{width:41.75px;height:41.75px}}
+@media print{.vendor-btn,.vendor-modal{display:none!important}}
+
+/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#64748b}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
+html.dark .peptopia-nav>a{color:#cbd5e1}
+.peptopia-nav>a:hover{color:#be185d}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}.peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
+html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr .peptopia-ftr-icons a{color:#64748b;display:inline-flex}
+html.dark .peptopia-ftr .peptopia-ftr-icons a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons a:hover{color:#be185d}
+.peptopia-ftr .peptopia-ftr-icons svg{width:18px;height:18px}
+.peptopia-ftr .ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+.peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+html.dark .peptopia-ftr .ftr-logo img{filter:grayscale(1) invert(1);opacity:.75}
+html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+.peptopia-ftr a.ftr-email{color:inherit;text-decoration:none}
+.peptopia-ftr a.ftr-email:hover{color:#be185d;text-decoration:underline}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr-icons{display:none!important}.statcard,.statgrid,table,thead,tbody,tr,figure,figcaption,blockquote,.coa-callout,.card,.strain-card,pre,.callout,img{break-inside:avoid!important;page-break-inside:avoid!important}h1,h2,h3,h4,h5,h6{break-after:avoid!important;page-break-after:avoid!important}p,li{orphans:3;widows:3}a{color:inherit;text-decoration:none}body{background:#fff!important}}
+
+/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#64748b}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
+html.dark .peptopia-nav>a{color:#cbd5e1}
+.peptopia-nav>a:hover{color:#be185d}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
+.peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
+.peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
+html.dark .peptopia-ftr .ftr-email-line a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr .peptopia-ftr-icons a{color:#64748b;display:inline-flex}
+html.dark .peptopia-ftr .peptopia-ftr-icons a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons a:hover{color:#be185d}
+.peptopia-ftr .peptopia-ftr-icons svg{width:18px;height:18px}
+.peptopia-ftr .ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+.peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+html.dark .peptopia-ftr .ftr-logo img{filter:grayscale(1) invert(1);opacity:.75}
+html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+.peptopia-ftr a.ftr-email{color:inherit;text-decoration:none}
+.peptopia-ftr a.ftr-email:hover{color:#be185d;text-decoration:underline}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr-icons{display:none!important}.statcard,.statgrid,table,thead,tbody,tr,figure,figcaption,blockquote,.coa-callout,.card,.strain-card,pre,.callout,img{break-inside:avoid!important;page-break-inside:avoid!important}h1,h2,h3,h4,h5,h6{break-after:avoid!important;page-break-after:avoid!important}p,li{orphans:3;widows:3}a{color:inherit;text-decoration:none}body{background:#fff!important}}
+
+/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#64748b}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
+html.dark .peptopia-nav>a{color:#cbd5e1}
+.peptopia-nav>a:hover{color:#be185d}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
+.peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
+.peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
+html.dark .peptopia-ftr .ftr-email-line a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr .peptopia-ftr-icons a{color:#64748b;display:inline-flex}
+html.dark .peptopia-ftr .peptopia-ftr-icons a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons a:hover{color:#be185d}
+.peptopia-ftr .peptopia-ftr-icons svg{width:18px;height:18px}
+.peptopia-ftr .ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+.peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+html.dark .peptopia-ftr .ftr-logo img{filter:grayscale(1) invert(1);opacity:.75}
+html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+.peptopia-ftr a.ftr-email{color:inherit;text-decoration:none}
+.peptopia-ftr a.ftr-email:hover{color:#be185d;text-decoration:underline}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr-icons{display:none!important}.statcard,.statgrid,table,thead,tbody,tr,figure,figcaption,blockquote,.coa-callout,.card,.strain-card,pre,.callout,img{break-inside:avoid!important;page-break-inside:avoid!important}h1,h2,h3,h4,h5,h6{break-after:avoid!important;page-break-after:avoid!important}p,li{orphans:3;widows:3}a{color:inherit;text-decoration:none}body{background:#fff!important}}
+
+/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+/* Dark logo (dark circle) shows on LIGHT theme; light logo (light circle) shows on DARK theme */
+.peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#64748b}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
+html.dark .peptopia-nav>a{color:#cbd5e1}
+.peptopia-nav>a:hover{color:#be185d}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
+.peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
+.peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
+html.dark .peptopia-ftr .ftr-email-line a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr .peptopia-ftr-icons a{color:#64748b;display:inline-flex}
+html.dark .peptopia-ftr .peptopia-ftr-icons a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons a:hover{color:#be185d}
+.peptopia-ftr .peptopia-ftr-icons svg{width:18px;height:18px}
+.peptopia-ftr .ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+.peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+html.dark .peptopia-ftr .ftr-logo img{filter:grayscale(1) invert(1);opacity:.75}
+html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+.peptopia-ftr a.ftr-email{color:inherit;text-decoration:none}
+.peptopia-ftr a.ftr-email:hover{color:#be185d;text-decoration:underline}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr-icons{display:none!important}.statcard,.statgrid,table,thead,tbody,tr,figure,figcaption,blockquote,.coa-callout,.card,.strain-card,pre,.callout,img{break-inside:avoid!important;page-break-inside:avoid!important}h1,h2,h3,h4,h5,h6{break-after:avoid!important;page-break-after:avoid!important}p,li{orphans:3;widows:3}a{color:inherit;text-decoration:none}body{background:#fff!important}}
+
+/* ===== Peptopia site chrome: logo / nav / print / theme toggle / footer ===== */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+/* Dark logo (dark circle) shows on LIGHT theme; light logo (light circle) shows on DARK theme */
+.peptopia-logo.logo-light,.ftr-logo .logo-light{display:none}
+html.dark .peptopia-logo.logo-light,html.dark .ftr-logo .logo-light{display:block}
+html.dark .peptopia-logo.logo-dark,html.dark .ftr-logo .logo-dark{display:none}
+.peptopia-wordmark{display:flex;flex-direction:column;font:800 .82rem/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;color:#1e1b4b}
+html.dark .peptopia-wordmark{color:#f1f5f9}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#64748b}
+html.dark .peptopia-tagline{color:#94a3b8}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+@media(max-width:640px){.peptopia-hdr{padding:5px 12px;gap:8px}.peptopia-brand{gap:8px}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.85rem}.peptopia-nav{gap:.6rem}.peptopia-nav>a{font-size:.7rem;letter-spacing:.08em}.peptopia-iconbtn{width:34px;height:34px;flex:none}}
+.peptopia-nav>a{font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.12em;color:#334155;text-decoration:none}
+html.dark .peptopia-nav>a{color:#cbd5e1}
+.peptopia-nav>a:hover{color:#be185d}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.peptopia-iconbtn:hover{border-color:#ec4899;color:#be185d}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
+.peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
+.peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
+html.dark .peptopia-ftr .ftr-email-line a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr .peptopia-ftr-icons a{color:#64748b;display:inline-flex}
+html.dark .peptopia-ftr .peptopia-ftr-icons a{color:#94a3b8}
+.peptopia-ftr .peptopia-ftr-icons a:hover{color:#be185d}
+.peptopia-ftr .peptopia-ftr-icons svg{width:18px;height:18px}
+.peptopia-ftr .ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+.peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+html.dark .peptopia-ftr .ftr-logo img{filter:grayscale(1) invert(1);opacity:.75}
+html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
+.peptopia-ftr a.ftr-email{color:inherit;text-decoration:none}
+.peptopia-ftr a.ftr-email:hover{color:#be185d;text-decoration:underline}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr-icons{display:none!important}.statcard,.statgrid,table,thead,tbody,tr,figure,figcaption,blockquote,.coa-callout,.card,.strain-card,pre,.callout,img{break-inside:avoid!important;page-break-inside:avoid!important}h1,h2,h3,h4,h5,h6{break-after:avoid!important;page-break-after:avoid!important}p,li{orphans:3;widows:3}a{color:inherit;text-decoration:none}body{background:#fff!important}}
+
+.hero-icon{margin:0 auto 6px;width:76px;height:76px;text-align:center}
+
+
+/* ===== Kratom Desk card standard (APPROVED Dec 31, 2026 — mock-up v2 rollout) ===== */
+.card{padding:22px 22px 18px}
+/* ===== NEW: title-line icon group, TOP RIGHT (David, Dec 31, 2026, 4:08 AM) =====
+   Title left, icons pinned right on the same line, >=2 spaces of gap.
+   Icon size = the header printer icon EXACTLY (Rome .peptopia-iconbtn steps):
+   38px desktop, 34px <=640px, 32px <=400px.
+   ONLY the Reviews button is a glass bead; count + website are glyph-only,
+   glyphs max-size, bright neon + holographic (printer = template). */
+.card-hdr{display:flex;align-items:center;width:100%;margin-bottom:6px}
+.card-hdr h2{flex:1 1 auto;min-width:0;margin-right:12px}
+.card-icons{display:flex;align-items:center;gap:8px;flex:none}
+.card-ico{--icsz:38px;min-width:0;width:var(--icsz);height:var(--icsz);flex:none;border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+@media(max-width:640px){.card-ico{--icsz:34px}}
+@media(max-width:400px){.card-ico{--icsz:32px}}
+.card-ico svg{width:100%;height:100%;display:block}
+.card-ico.bead{box-shadow:0 10px 16px rgba(15,23,42,.28),0 3px 5px rgba(15,23,42,.22)}
+.card-ico.bead img{width:100%;height:100%;display:block;border-radius:50%}
+.card-ico.glyph{background:radial-gradient(circle at 50% 45%,rgba(56,189,248,.20),rgba(56,189,248,0) 68%)}
+.loc-link{color:inherit;text-decoration:none;cursor:pointer}
+
+
+/* ===== CENTER-REMAINDER + CARD TEXT LAW (David, Dec 31, 2026) =====
+   CENTER-REMAINDER (David's UNIVERSAL rule, GUIDE_BUILD_SCRIPT §10B):
+   an incomplete final row of cards CENTERS on the page — never
+   left-aligned. These two hub grids convert from CSS grid (whose fixed
+   tracks cannot center a short row) to wrapping flex with
+   justify-content:center; flex-basis per column band replicates the old
+   auto-fill minmax(260px,1fr) track math exactly, so card widths, order
+   and content are unchanged — only the short row's position moves.
+   Column bands key off the section's own content width via container
+   queries (exact at every scrollbar width); a viewport media-query
+   fallback covers engines without container queries.
+   CARD TEXT LAW (David, Dec 31, 2026): card descriptive text is at most
+   2 lines; no extra empty line spaces in any card (the legacy 86px
+   description min-height is zeroed below); uniform card size re-measured
+   after the shortening (hub rule, PORTAL_BUILD_SCRIPT addendum item 2):
+   211px in the 4/3/2-column bands, 195px in the single-column phone
+   band — set from the tallest cards’ measured natural heights
+   (211: two-line-title cards at desktop; 195: the Not Recommended
+   archive card at phone width). No personal info in card copy —
+   vendor main facts only. */
+.section{container-type:inline-size}
+.grid.center{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.grid.center>.card{flex:0 0 100%;min-width:0;min-height:211px}
+@media(max-width:591px){.grid.center>.card{min-height:195px}}
+@container (min-width:544px){.grid.center>.card{flex-basis:calc((100% - 24px)/2)}}
+@container (min-width:828px){.grid.center>.card{flex-basis:calc((100% - 48px)/3)}}
+@container (min-width:1112px){.grid.center>.card{flex-basis:calc((100% - 72px)/4)}}
+@supports not (container-type: inline-size){
+@media(min-width:592px){.grid.center>.card{flex-basis:calc((100% - 24px)/2)}}
+@media(min-width:876px){.grid.center>.card{flex-basis:calc((100% - 48px)/3)}}
+@media(min-width:1160px){.grid.center>.card{flex-basis:calc((100% - 72px)/4)}}
+}
+.grid .card p.card-desc{min-height:0;margin-bottom:0}
+
+
+/* ===== Kratom Desk — Change Log rows 121/124/367 (Dec 5, 2026) =====
+   Row 124d: exactly one empty line between the descriptive paragraph and the
+   button row — no reserved chip-row height, no description min-height,
+   no elastic margin-top:auto gap, cards hug their content. */
+.chip-row{min-height:0;margin:10px 0 12px}
+.card-desc{min-height:0;margin-bottom:0}
+.card{height:auto}
+.grid{align-items:start}
+/* ===== Uniform card size (David, Dec 31, 2026): every card on this hub —
+   vendor cards, the archive card, and the Strain Reviews cards — is one
+   size per width band. min-height is set from the tallest card's measured
+   natural height in each band (292px in the 4/3/2-column bands, 273px in
+   the single-column phone band); boxes only grow, text is never clipped
+   or truncated. Supersedes the hug-content sizing above for this page. */
+.grid{align-items:stretch}
+.card{min-height:292px}
+@media(max-width:591px){.card{min-height:273px}}
+a.card.not-rec{cursor:pointer}
+.card-foot{margin-top:0;align-items:center}
+/* Row 124c: Read Review pill and round vendor button on the same line,
+   exactly the same height (41.75px, the pill's measured height). */
+.card-foot .btn{height:41.75px;padding-top:0;padding-bottom:0}
+/* Rows 124b + 367: the round vendor button IS the button — one element whose
+   own face is the glass (Button Standard §2/§3 scaled): black-core radial
+   glass, gloss ellipse, 3px neon ring in the vendor color, neon glyph.
+   No separate backing disc behind any icon. No filtered shadows anywhere. */
+.vendor-btn{flex:none;width:41.75px;height:41.75px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#2A2F3A,#0B0D12 62%,#05070A);border:3px solid var(--vc);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 10px 18px rgba(15,23,42,.30);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.vendor-btn::after{content:'';position:absolute;top:7%;left:12%;width:55%;height:38%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);opacity:.5;pointer-events:none}
+.vendor-btn svg{width:30px;height:30px;position:relative;z-index:1}
+.vendor-btn:hover{filter:brightness(1.12)}
+.vendor-btn:active{transform:translateY(2px);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 4px 8px rgba(15,23,42,.25)}
+@media print{.vendor-btn{display:none!important}}
+
+
+/* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
+   Text links take the legibility standard in BOTH themes, visited too —
+   no UA blue/purple anywhere. Dark bars keep the turquoise. */
+p a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn),
+li a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn),
+.popbox a, .wc-shipbox a, blockquote a, .note a, dd a, .card-desc a{color:#0B5FA5}
+p a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn):visited,
+li a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn):visited,
+.popbox a:visited, .wc-shipbox a:visited, blockquote a:visited, .note a:visited, dd a:visited, .card-desc a:visited{color:#0B5FA5}
+html.dark p a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn),
+html.dark li a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn),
+html.dark .popbox a, html.dark .wc-shipbox a, html.dark blockquote a, html.dark .note a, html.dark dd a, html.dark .card-desc a,
+[data-theme="dark"] p a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn),
+[data-theme="dark"] li a:not(.btn):not(.chip):not(.wk-batchbtn):not(.card-ico):not(.vendor-btn),
+[data-theme="dark"] .popbox a, [data-theme="dark"] .wc-shipbox a, [data-theme="dark"] blockquote a, [data-theme="dark"] .note a, [data-theme="dark"] dd a, [data-theme="dark"] .card-desc a{color:#8FD0FF}
+html.dark p a:not(.btn):not(.chip):not(.wk-batchbtn):visited, html.dark .popbox a:visited, html.dark .wc-shipbox a:visited,
+[data-theme="dark"] p a:not(.btn):not(.chip):not(.wk-batchbtn):visited, [data-theme="dark"] .popbox a:visited, [data-theme="dark"] .wc-shipbox a:visited{color:#8FD0FF}
+.wc-labbar a, .wc-labbar a:visited{color:#BFE8E6 !important}
+/* containers that are DARK in both themes (the gold-on-dark-green standout
+   bubble family) — their links take the light blue in both themes */
+.popbox.star a, .popbox.star a:visited{color:#8FD0FF !important}
+.gd-cal-pop a, .gd-cal-pop a:visited{color:#BFE8E6 !important}
+
+/* ===== TBLX — MOBILE TABLE STANDARD (Dec 31, 2026 — David; MOBILE ONLY) =====
+   At mobile widths every table collapses its rightmost columns until it
+   fits with NO left/right scrolling; a bead icon hovers at the table's
+   top right — click expands (scroll/full view), click again re-collapses.
+   Desktop tables are untouched: full width, no icon. */
+.tblx{position:relative}
+.tblx-btn{position:absolute;top:4px;right:4px;width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer;z-index:6;display:none;line-height:0}
+.tblx-btn img{width:34px;height:34px;display:block;border-radius:50%}
+.tblx-btn.on{display:block}
+.tblx.exp{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bc{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:.93em;font-weight:700;letter-spacing:.01em}
+@media print{.tblx-btn{display:none !important}.tblx td,.tblx th{display:table-cell !important}.tblx{overflow:visible !important}}
+
+/* ===== BIZCARD (Dec 31, 2026 — item E): vendor contact as a business card ===== */
+.bizcard{display:flex;gap:14px;align-items:flex-start;background:#fffdf7;border:1.5px solid #d8cfb8;border-radius:14px;padding:16px 18px;max-width:460px;box-shadow:0 6px 18px rgba(30,30,20,.14);margin:12px 0;color:#1c2a21}
+.bizcard img.biz-ico{width:56px;height:56px;flex:none;border-radius:50%;display:block}
+.bizcard .biz-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.06rem;line-height:1.2;margin:0 0 4px;color:#14261a}
+.bizcard .biz-line{font-size:.92rem;line-height:1.45;margin:1px 0;color:#2c3a30}
+.bizcard .biz-line b{font-weight:700;color:#14261a}
+.bizcard a{color:#0B5FA5}
+html.dark .bizcard,[data-theme="dark"] .bizcard{background:#1d2b21;border-color:#3d5546;color:#e8f2ea}
+html.dark .bizcard .biz-name,[data-theme="dark"] .bizcard .biz-name{color:#eaf5ec}
+html.dark .bizcard .biz-line,[data-theme="dark"] .bizcard .biz-line{color:#cfded2}
+html.dark .bizcard .biz-line b,[data-theme="dark"] .bizcard .biz-line b{color:#eaf5ec}
+html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
+
+/* ===== BEAD GUTTER — REMOVED (Dec 31, 2026, David — §4E(viii)
+   SCREEN-WIDTH LAW): the 58px body padding shipped in pass #2 shrank
+   every guide's content column on mobile (Bewitched render-measured
+   390px -> 332px, header too). Page default is the FULL screen width;
+   the floating trio overlays the page edge and reserves no layout
+   space. No body gutter in any form, ever. ===== */
+
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
+
+/* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
+   Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on
+   the dark-green star box); bright gold only in dark mode, where the grounds are dark. ===== */
+.popbox.deep::before{color:#141414 !important;background:#FEF08A !important;padding:0 5px;border-radius:3px}
+.popbox.star::before{color:#141414 !important;background:#FEF08A !important;padding:0 5px;border-radius:3px}
+.popbox.tip::before{color:#1E5631 !important}
+html.dark .popbox.deep::before,[data-theme="dark"] .popbox.deep::before{color:#FFD94D !important;background:none !important;padding:0}
+html.dark .popbox.star::before,[data-theme="dark"] .popbox.star::before{color:#FFD94D !important;background:none !important;padding:0}
+html.dark .popbox.tip::before,[data-theme="dark"] .popbox.tip::before{color:#9CC7A8 !important}
+
+/* ===== LADDERS (Dec 31, 2026 — item F): Verified Price Ladders furniture ===== */
+.lad-sec{margin:18px 0}
+.lad-table{width:100%;border-collapse:collapse;margin:10px 0}
+.lad-table th{background:#1E7A46;color:#fff;font-family:Outfit,sans-serif;font-weight:800;padding:8px 10px;text-align:left}
+.lad-table td{padding:7px 10px;border-bottom:1px solid rgba(120,140,120,.28)}
+.lad-table tr:nth-child(even) td{background:rgba(170,225,185,.20)}
+html.dark .lad-table tr:nth-child(even) td,[data-theme="dark"] .lad-table tr:nth-child(even) td{background:rgba(120,190,145,.10)}
+.lad-table tr.lad-enh td{background:#f3e2f7 !important;font-weight:800;color:#5b2a6e;letter-spacing:.02em}
+html.dark .lad-table tr.lad-enh td,[data-theme="dark"] .lad-table tr.lad-enh td{background:#3a2342 !important;color:#DFA8F0}
+
+
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+.panel .pbody{flex-wrap:wrap}
+.panel .pleft,.panel .pright{min-width:0}
+@media (max-width:640px){
+  .panels{grid-template-columns:1fr}
+  .panel .pbody{gap:10px;padding:12px;justify-content:center}
+  .panel .pleft,.panel .pright{font-size:12px}
+  .panel .pie{width:96px;height:96px}
+  .peffects{white-space:normal}
+  .wcsec{overflow-x:auto}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+  /* 390px fixes (Nov 1): Log button must not cover the picker title; top control cluster must not clip */
+  .wc-logbtn{position:static;float:right;margin:0 0 4px 10px}
+  .wcqp h2{min-height:34px}
+  .qp-tagline{white-space:normal}
+  .wc-toprow{flex-wrap:wrap}
+  .wc-toprow .kicker{letter-spacing:2px;font-size:12px}
+  .wc-topbtns{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+  .wc-tbtn{padding:0 9px;font-size:.74rem}
+  /* Picker wheel fit (Nov 1): wheel capped by the card's content box and nodes
+     shrunk so every circle (Focus/Mood at 82.5%) sits fully inside the card border */
+  .wcqp{padding-left:10px;padding-right:10px}
+  .qp-wheel{width:min(312px,100%)}
+  .qp-node{width:84px;height:84px}
+  .qp-node .qp-emo{font-size:1.45rem}
+  .qp-node small{font-size:.72rem}
+}
+@media print{
+  .panels{grid-template-columns:1fr 1fr}
+  .panel .pbody{padding:10px;gap:10px}
+}
+@page{size:Letter;margin:13mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>
+/* ===== MOCK-UP ONLY (not part of the hub) ===== */
+.v-asia{--vc:#2E7D32;--vcd:#1B4D1E}
+.testlabel{background:#111827;color:#fff;text-align:center;font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:1.5px;font-size:.8rem;padding:12px 16px}
+.intro{max-width:1200px;margin:0 auto;padding:26px 24px 2px;font-size:.98rem;line-height:1.6;color:var(--t2)}
+.intro b{color:var(--t1)}
+.notes{max-width:1200px;margin:0 auto;padding:4px 24px 44px}
+.notes h3{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:800;color:var(--t1);margin:0 0 10px}
+.notes p{font-size:.92rem;line-height:1.6;color:var(--t2);margin:0 0 8px}
+.notes b{color:var(--t1)}
+</style>
+</head>
+<body>
+<p class="testlabel">TEST PAGE — MOCK-UP FOR APPROVAL · NOT LINKED ANYWHERE · NO LIVE CHANGES</p>
+<div class="intro"><p><b>What you’re being asked:</b> add these two cards to the Kratom Vendor Reviews hub.
+They’re shown in the live hub grid, right after the three newest vendor cards (Otie’s Botanicals, Mr. Nice Ky, Dr. Dirt).
+One catch, up front: the <b>Imperial Green Dragon D10</b> card already went live in the hub’s Strain Reviews section on Dec 31 —
+the card below is that exact live card. The genuinely new card is <b>Asia Exporters</b>.</p></div>
+<section class="section">
+<div class="grid center">
+<a href="oties-botanicals-strain-guide.html" class="card v-oties"><div class="card-hdr"><h2>Otie's Botanicals</h2><div class="card-icons"><button type="button" class="card-ico bead" aria-label="Read the full Otie's Botanicals reviews guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/oties-botanicals-strain-guide.html'"><img src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-neon.png" alt=""></button><button type="button" class="card-ico bead" aria-label="Visit Otie's Botanicals website" title="Visit Otie's Botanicals" onclick="event.preventDefault();event.stopPropagation();window.open('https://otiesbotanicals.com/','_blank','noopener')"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="38" height="38"></button></div></div><p class="card-tag"><span class="loc-link" role="link" tabindex="0" title="Newark, Delaware — Wikipedia (opens in a new tab)" onclick="event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Newark,_Delaware','_blank','noopener')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Newark,_Delaware','_blank','noopener')}">Newark, Delaware</span></p><p class="card-desc">Newark, Delaware, since 2019 — 18 strains, 477 written reviews, and the split kilo.</p></a>
+<a href="mr-nice-ky-strain-guide.html" class="card v-mnk"><div class="card-hdr"><h2>Mr. Nice Ky</h2><div class="card-icons"><button type="button" class="card-ico bead" aria-label="Read the full Mr. Nice Ky reviews guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/mr-nice-ky-strain-guide.html'"><img src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-neon.png" alt=""></button><button type="button" class="card-ico bead" aria-label="Visit Mr. Nice Ky website" title="Visit Mr. Nice Ky" onclick="event.preventDefault();event.stopPropagation();window.open('https://mrniceky.com/','_blank','noopener')"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="38" height="38"></button></div></div><p class="card-tag"><span class="loc-link" role="link" tabindex="0" title="Eugene, Oregon — Wikipedia (opens in a new tab)" onclick="event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Eugene,_Oregon','_blank','noopener')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Eugene,_Oregon','_blank','noopener')}">Eugene, Oregon</span></p><p class="card-desc">Eugene, Oregon — nine varieties by drying method, kilos from $26.99 in bulk, wholesale to the public.</p></a>
+<a href="dr-dirt-strain-guide.html" class="card v-dirt"><div class="card-hdr"><h2>Dr. Dirt</h2><div class="card-icons"><button type="button" class="card-ico bead" aria-label="Read the full Dr. Dirt reviews guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/dr-dirt-strain-guide.html'"><img src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-neon.png" alt=""></button><button type="button" class="card-ico bead" aria-label="Visit Dr. Dirt website" title="Visit Dr. Dirt" onclick="event.preventDefault();event.stopPropagation();window.open('https://www.doctordirtllc.com/','_blank','noopener')"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="38" height="38"></button></div></div><p class="card-tag">Location not published</p><p class="card-desc">Farm-direct leaf by country and vein, email order only — kilos $65, in business since 2013 per the vendor.</p></a>
+<a href="imperial-green-dragon-d10-guide.html" class="card v-dte"><div class="card-hdr"><h2>Imperial Green Dragon D10</h2><div class="card-icons"><button type="button" class="card-ico bead" aria-label="Read the Imperial Green Dragon D10 guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/imperial-green-dragon-d10-guide.html'"><img src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-neon.png" alt=""></button><button type="button" class="card-ico bead" aria-label="Visit DTE Botanicals website" title="Visit DTE Botanicals" onclick="event.preventDefault();event.stopPropagation();window.open('https://dtebotanicals.com','_blank','noopener')"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="38" height="38"></button></div></div><p class="card-tag">DTE Botanicals &middot; String-Dried</p><p class="card-desc">String-dried green — velvety mood, 5+ hour legs.</p></a>
+<a href="kratom-asia-exporters-guide.html" class="card v-asia"><div class="card-hdr"><h2>Asia Exporters</h2><div class="card-icons"><button type="button" class="card-ico bead" aria-label="Read the Asia Exporters guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/kratom-asia-exporters-guide.html'"><img src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-neon.png" alt=""></button><button type="button" class="card-ico bead" aria-label="Visit Kratom.org" title="Kratom.org" onclick="event.preventDefault();event.stopPropagation();window.open('https://kratom.org','_blank','noopener')"><img src="https://x-peps.com/btn-index-holo.png" alt="" width="38" height="38"></button></div></div><p class="card-tag"><span class="loc-link" role="link" tabindex="0" title="Pontianak, West Kalimantan — Wikipedia (opens in a new tab)" onclick="event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Pontianak','_blank','noopener')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Pontianak','_blank','noopener')}">Pontianak, West Kalimantan</span></p><p class="card-desc">Seven Indonesian exporters, direct to US buyers.</p></a>
+</div>
+</section>
+<div class="notes"><h3>Facts &amp; sources for the two proposed cards</h3>
+<p><b>Proposed card — Imperial Green Dragon D10.</b> Facts from its guide (imperial-green-dragon-d10-guide.html): a DTE Botanicals strain, string-dried green. This identical card is already live in the hub’s Strain Reviews section (added Dec 31, 2026).</p>
+<p><b>Proposed card — Asia Exporters.</b> Facts from the Asia Exporters guide (kratom-asia-exporters-guide.html): seven Indonesian exporters at Pontianak, West Kalimantan, selling direct to US buyers. The webpage bead points to kratom.org — there is no single vendor site (same treatment as the Rando card).</p>
+</div>
+</body>
+</html>
