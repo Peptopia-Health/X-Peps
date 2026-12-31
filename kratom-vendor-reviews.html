@@ -827,6 +827,15 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .card-desc{min-height:0;margin-bottom:0}
 .card{height:auto}
 .grid{align-items:start}
+/* ===== Uniform card size (David, Dec 31, 2026): every card on this hub —
+   vendor cards, the archive card, and the Strain Reviews cards — is one
+   size per width band. min-height is set from the tallest card's measured
+   natural height in each band (292px in the 4/3/2-column bands, 273px in
+   the single-column phone band); boxes only grow, text is never clipped
+   or truncated. Supersedes the hug-content sizing above for this page. */
+.grid{align-items:stretch}
+.card{min-height:292px}
+@media(max-width:591px){.card{min-height:273px}}
 .card-foot{margin-top:0;align-items:center}
 /* Row 124c: Read Review pill and round vendor button on the same line,
    exactly the same height (41.75px, the pill's measured height). */
