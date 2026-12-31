@@ -42,23 +42,24 @@
   }
   h1{
     font-family:"Outfit",sans-serif; font-weight:800; color:var(--orange);
-    font-size:38px; line-height:1.05; letter-spacing:-.01em;
+    font-size:22px; line-height:1.05; letter-spacing:-.01em;
   }
   .sub{color:var(--muted); font-size:var(--fs-small); margin-top:4px;}
   .rule{font-family:"Outfit",sans-serif; font-weight:700; font-size:var(--fs-body); color:var(--violet);
     background:var(--violet-soft); border:1.5px solid var(--violet-line); border-radius:10px;
     padding:9px 14px; text-align:center; line-height:1.35;}
   .caution{margin-bottom:8px;}
-  .meds{width:fit-content; max-width:100%; margin:0 auto 10px; text-align:left;}
+  .meds{width:100%; max-width:100%; margin:0 auto 10px; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .meds-phrase{font-family:"Outfit",sans-serif; font-weight:700; color:var(--violet); text-align:right; white-space:nowrap;}
   .meds .lbl{font-family:"Outfit",sans-serif; font-weight:800; font-size:var(--fs-small);
-    letter-spacing:.12em; text-transform:uppercase; color:var(--violet); margin-bottom:3px;}
+    letter-spacing:.12em; text-transform:uppercase; color:var(--violet); margin-bottom:3px; white-space:nowrap;}
   .meds ul{list-style:none;}
   .meds li{font-size:var(--fs-body); padding-left:15px; position:relative; white-space:nowrap; margin:2px 0;}
   .meds li::before{content:"•"; position:absolute; left:2px; color:var(--violet); font-weight:700;}
   .strip{border-radius:11px; padding:10px 14px; margin-bottom:8px;}
   .strip .lbl{
     font-family:"Outfit",sans-serif; font-weight:800; font-size:var(--fs-small);
-    letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px;
+    letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; white-space:nowrap;
   }
   .strip.first{background:var(--violet-soft); border:1.5px solid var(--violet-line);}
   .strip.first .lbl{color:var(--violet);}
@@ -84,7 +85,7 @@
     background:linear-gradient(180deg,#f97316,var(--orange)); border:1.5px solid var(--orange-dark);
     border-radius:6px; padding:3px 9px;
   }
-  .notehd h2{font-family:"Outfit",sans-serif; font-weight:700; font-size:20px; color:var(--ink);}
+  .notehd h2{font-family:"Outfit",sans-serif; font-weight:700; font-size:20px; color:var(--ink); white-space:nowrap;}
   .noteic{flex:0 0 auto;}
   .notehd .open{margin-left:auto; font-size:var(--fs-small); color:var(--muted); text-align:right; flex:0 1 auto;}
   .note ul{list-style:none;}
@@ -140,20 +141,20 @@ html.dark .peptopia-theme-toggle .ic-moon{display:none}
 <div class="wrap">
 
   <div class="pagetitle">
-    <span class="kicker">Admissions: 6A Mental Health Unit</span>
     <h1>Admission Procedures</h1>
     <p class="sub">The complete guide to admitting a patient to Mental Health.</p>
   </div>
 
-  <div class="rule caution">Off tours: Rescue meds PO &amp; IM in place <u>before</u> admission.</div>
-
   <div class="rule meds">
+    <div class="meds-main">
     <div class="lbl">Rescue Meds:</div>
     <ul>
       <li><strong>Ativan</strong> — PO &amp; IM, 1 mg &amp; 2 mg, for CIWA</li>
       <li><strong>Haldol</strong></li>
       <li><strong>Benadryl</strong></li>
     </ul>
+    </div>
+    <div class="meds-phrase">In place prior to Admission</div>
   </div>
 
   <div class="strip first">
@@ -365,7 +366,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
 table{max-width:100%}
-@media (max-width:640px){.strip ul,.ticks{grid-template-columns:1fr}.meds li{font-size:var(--fs-small)}.notehd{flex-wrap:wrap}.notehd .open{flex:1 1 100%;margin-left:0;text-align:left}}
+@media (max-width:640px){.strip ul,.ticks{grid-template-columns:1fr}.meds li{font-size:var(--fs-small)}.notehd{flex-wrap:wrap}.notehd .open{flex:1 1 100%;margin-left:0;text-align:left}.meds{flex-wrap:wrap;row-gap:2px}.meds-phrase{font-size:var(--fs-small)}}
 @media print{
   @page{size:Letter;margin:9mm 10mm}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -375,13 +376,14 @@ table{max-width:100%}
   .peptopia-hdr,.pgt-stack,.pgt-pop{display:none !important;}
   .pagetitle{margin:0 0 4px;}
   .kicker{font-size:8pt;padding:2px 8px;margin-bottom:2px;}
-  h1{font-size:18pt;}
+  h1{font-size:12pt;}
   .pagetitle .sub{font-size:9pt;margin-top:1px;}
   .rule{font-size:9.5pt;padding:4px 8px;}
   .caution{margin-bottom:4px;}
   .meds{margin-bottom:5px;}
   .meds li{font-size:9pt;margin:1px 0;}
   .meds .lbl{font-size:8pt;margin-bottom:1px;}
+  .meds-phrase{font-size:9.5pt;}
   .strip{padding:4px 8px;margin-bottom:4px;}
   .strip .lbl{font-size:8.5pt;margin-bottom:2px;}
   .strip li{font-size:9pt;}
