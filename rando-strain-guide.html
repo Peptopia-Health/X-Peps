@@ -2434,11 +2434,12 @@ html.dark .bizcard .biz-line,[data-theme="dark"] .bizcard .biz-line{color:#cfded
 html.dark .bizcard .biz-line b,[data-theme="dark"] .bizcard .biz-line b{color:#eaf5ec}
 html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 
-/* ===== PASS2 BEAD GUTTER (Dec 31, 2026 — item G3): floating trio never
-   covers card text — below the column+margin width, the page keeps a
-   right gutter the width of the bead stack. Screen only. ===== */
-@media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
-@media print{body{padding-right:0}}
+/* ===== BEAD GUTTER — REMOVED (Dec 31, 2026, David — §4E(viii)
+   SCREEN-WIDTH LAW): the 58px body padding shipped in pass #2 shrank
+   every guide's content column on mobile (Bewitched render-measured
+   390px -> 332px, header too). Page default is the FULL screen width;
+   the floating trio overlays the page edge and reserves no layout
+   space. No body gutter in any form, ever. ===== */
 
 /* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
    the first version forced heads onto one line (flex-wrap:nowrap) and the
