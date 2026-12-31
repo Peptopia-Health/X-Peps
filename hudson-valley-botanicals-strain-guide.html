@@ -702,7 +702,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
   <b>1.49%</b> (White Maeng Da, Lot WMD4626), with total <a href="#coa">alkaloids</a> of <b>2.28%</b> and <b>2.24%</b> — within
   <span class="hlg">0.03% of each other</span> on the main <a href="#coa">alkaloid</a>, lot to lot. That is a measured finding about
   <i>major-<a href="#coa">alkaloid</a> percentages</i>, not a verdict on the colors themselves. Why leaf presents so differently
-  by color in consumers' hands — minor alkaloids, curing and fermentation, grind, leaf maturity — remains an
+  by color in consumers' hands — minor <a href="#coa">alkaloids</a>, curing and fermentation, grind, leaf maturity — remains an
   open research question. The community's answer, recorded across thousands of reports, is simpler:
   <b><span class="hlg">the colors present differently, reliably, and usefully.</span></b> This guide treats those consumer reports as
   its primary evidence and presents them without speculation.</p>
@@ -765,7 +765,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
     <li><b>Mill</b> — ground to a fine, even powder.</li>
     <li><b>Test</b> — every lot to an ISO/IEC 17025-accredited lab for the three panels.</li>
     <li><b>Pack</b> — sealed in sizes from <b>250 g</b> to <b>5 kg</b>.</li>
-    <li><b>Label</b> — lot code plus a QR code linking to the lot's COA.</li>
+    <li><b>Label</b> — lot code plus a QR code linking to the lot's <a href="#coa">COA</a>.</li>
   </ul>
 </div>
 <div class="popbox tip">Whole leaf only: Hudson Valley sells no extracts and no 7-OH products — a deliberate line in the catalog, and part of why its lab numbers read as natural-leaf numbers.</div>
@@ -2368,6 +2368,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .wcqp.gx .gx-node.on{box-shadow:0 0 0 2px #EE55FD,0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25) !important}
 .wcqp.gx .gx-wheel.has-on .gx-node:not(.on) img{opacity:.5;filter:saturate(.55)}
 </style>
+
 <style id="pass2-style">
 /* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
    Text links take the legibility standard in BOTH themes, visited too —
@@ -2424,13 +2425,13 @@ html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 @media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
 @media print{body{padding-right:0}}
 
-/* ===== PASS2 CARD-HEAD UNIFORMITY (Dec 31, 2026 — item G2): strain-card
-   heads stay on ONE line at phone width — the batch pill compacts and
-   ellipsizes rather than wrapping the head taller than its siblings. ===== */
-.strain-head{flex-wrap:nowrap}
-.strain-head h3{min-width:0}
-.strain-head .batch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media screen and (max-width:640px){.strain-head h3{font-size:17px}.strain-head .batch{font-size:10.5px;padding:2px 8px;max-width:48vw}}
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
 
 /* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
    Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on

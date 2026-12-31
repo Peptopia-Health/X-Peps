@@ -724,7 +724,7 @@ document.querySelectorAll('svg.pie').forEach(function(svg){
   <p>The color system is the community's own language: <span class="vw-r">reds</span> for winding down, <span class="vw-w">whites</span> for lift-off, <span class="vw-g">greens</span> for
   the all-day middle, <span class="vw-y">golds and yellows</span> for mellow warmth. Across years of community reports on this leaf, consumers consistently describe <span class="hlg">distinct, reproducible
   effect profiles per color</span>. Those reports are <b>the factual record this guide is built on</b>.</p>
-  <p><b>What lab work adds to the picture:</b> Jaya's published <b>per-product <a href="#coa">alkaloid</a> figures and public lab-test archive</b> put the classic Kapuas line at <b><span class="hlg">1.47% mitragynine</span></b> and the 50+ Year Wild Harvest at <b>2.55% total <a href="#coa">alkaloids</a></b> — the high end of what natural, unenhanced leaf typically tests at. That is a measured finding about <i>major-<a href="#coa">alkaloid</a> percentages</i>, not a verdict on the colors themselves. Why leaf presents so differently by color in consumers' hands — minor alkaloids, curing, grind, leaf maturity — remains an open research question. The community's answer is simpler: <b><span class="hlg">the colors present differently, reliably, and usefully.</span></b> This guide treats those consumer reports as its primary evidence and presents them without speculation.</p>
+  <p><b>What lab work adds to the picture:</b> Jaya's published <b>per-product <a href="#coa">alkaloid</a> figures and public lab-test archive</b> put the classic Kapuas line at <b><span class="hlg">1.47% mitragynine</span></b> and the 50+ Year Wild Harvest at <b>2.55% total <a href="#coa">alkaloids</a></b> — the high end of what natural, unenhanced leaf typically tests at. That is a measured finding about <i>major-<a href="#coa">alkaloid</a> percentages</i>, not a verdict on the colors themselves. Why leaf presents so differently by color in consumers' hands — minor <a href="#coa">alkaloids</a>, curing, grind, leaf maturity — remains an open research question. The community's answer is simpler: <b><span class="hlg">the colors present differently, reliably, and usefully.</span></b> This guide treats those consumer reports as its primary evidence and presents them without speculation.</p>
   <p><b>One more thing the community itself repeats:</b> effects vary — often significantly — from one person to the next. Hydration, hours of sleep, other medications, body chemistry, tolerance, and even a recent meal all change how the same leaf from the same harvest presents. Two buyers can split one bag and file two different reports, and both are telling the truth. Read every profile in this guide — this section included — as the center of a range, not a promise.</p>
 </div>
 
@@ -2320,6 +2320,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .wc-venn.wc-venn2{width:min(340px,88vw);margin-left:auto;margin-right:auto}
 </style>
 <script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
+
 <style id="pass2-style">
 /* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
    Text links take the legibility standard in BOTH themes, visited too —
@@ -2376,13 +2377,13 @@ html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 @media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
 @media print{body{padding-right:0}}
 
-/* ===== PASS2 CARD-HEAD UNIFORMITY (Dec 31, 2026 — item G2): strain-card
-   heads stay on ONE line at phone width — the batch pill compacts and
-   ellipsizes rather than wrapping the head taller than its siblings. ===== */
-.strain-head{flex-wrap:nowrap}
-.strain-head h3{min-width:0}
-.strain-head .batch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media screen and (max-width:640px){.strain-head h3{font-size:17px}.strain-head .batch{font-size:10.5px;padding:2px 8px;max-width:48vw}}
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
 
 /* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
    Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on

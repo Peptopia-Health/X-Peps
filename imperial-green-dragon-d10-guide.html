@@ -600,6 +600,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+
 <style id="pass2-style">
 /* ===== PASS2 LINK LEGIBILITY (Dec 31, 2026 — item C) =====
    Text links take the legibility standard in BOTH themes, visited too —
@@ -656,13 +657,13 @@ html.dark .bizcard a,[data-theme="dark"] .bizcard a{color:#8FD0FF}
 @media screen and (max-width:1100px){body{padding-right:58px}.pgt-stack{right:6px}}
 @media print{body{padding-right:0}}
 
-/* ===== PASS2 CARD-HEAD UNIFORMITY (Dec 31, 2026 — item G2): strain-card
-   heads stay on ONE line at phone width — the batch pill compacts and
-   ellipsizes rather than wrapping the head taller than its siblings. ===== */
-.strain-head{flex-wrap:nowrap}
-.strain-head h3{min-width:0}
-.strain-head .batch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media screen and (max-width:640px){.strain-head h3{font-size:17px}.strain-head .batch{font-size:10.5px;padding:2px 8px;max-width:48vw}}
+/* ===== PASS2 CARD-HEAD RULE (Dec 31, 2026 — item G2, CORRECTED same night):
+   the first version forced heads onto one line (flex-wrap:nowrap) and the
+   pill OVERLAPPED the strain name on the WestKoast template itself
+   (render-verified). REVERTED: card heads keep the template's natural wrap —
+   a batch pill wrapping under a long strain name is the template's own
+   behavior (WestKoast "Nano Red Borneo"), and uniformity means identical
+   structure, not a forced single line. No head rules ship in this block. ===== */
 
 /* ===== CONTFIX (Dec 31, 2026 — item C widened to ALL text): no yellow/lime text on light grounds.
    Callout labels pinned per theme: dark text on a pale chip in light mode (legible on cream AND on
