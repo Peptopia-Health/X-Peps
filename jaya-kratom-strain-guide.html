@@ -444,6 +444,12 @@ html.dark .mx-green{background:rgba(0,224,101,.10)}html.dark .mx-red{background:
 .peptopia-hdr .peptopia-iconbtn img{width:38px !important;height:38px !important;max-width:none !important}
 .peptopia-hdr .gd-strip img{width:38px !important;height:38px !important}
 </style>
+<style>/* ===== HDR SWEEP Dec 31, 2026: family header completion (Jaya) ===== */
+:root{--hdr:#c2e2ba}html.dark{--hdr:#131711}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50;max-width:960px;margin:0 auto 10px;padding:5px 24px;box-sizing:border-box}
+@media(max-width:640px){.peptopia-hdr{padding:5px 0;gap:8px}}
+@media(max-width:400px){.peptopia-hdr{gap:6px}}
+</style>
 </head>
 <body id="top">
 <style>
@@ -514,20 +520,20 @@ table.wc-sortable th.sortable[data-dir="asc"]::after{content:' ▲';opacity:1}
 <div id="factModal" class="wc-labmodal" hidden><div class="wc-factbox"><div class="wc-labbar"><span id="factTitle">✓ Fact check</span><span><a id="factOpen" href="#" target="_blank" rel="noopener">Open the source ↗</a><button class="iconbtn" type="button" id="factClose" aria-label="Close fact check"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></span></div><div class="wc-factbody"><blockquote id="factQuote"></blockquote><p class="wc-factsrc" id="factSrc"></p></div></div></div>
 
 
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/X-Peps/kratom-portal.html">
+<img class="peptopia-logo" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">KRATOM<br>GUIDES</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<button type="button" class="peptopia-iconbtn gd-back" onclick="history.back()" title="Back" aria-label="Back to previous page"><img src="https://x-peps.com/btn-return-holo.png" alt="Back" width="38" height="38"></button><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></button><button type="button" class="peptopia-iconbtn gd-ico" id="wcSearchBtn" title="Search strains"><img src="https://x-peps.com/btn-search-holo.png" alt="Search" width="38" height="38"></button><button type="button" class="peptopia-iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" width="38" height="38"><span class="gd-cal-pop" role="tooltip">Built December 2026</span></button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button><button type="button" id="wcThemeBtn" class="peptopia-iconbtn peptopia-theme-toggle" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+</nav>
+</header>
 <div class="wrap">
 
 <!-- ================= TITLE PAGE ================= -->
 <header><div class="titlepage" id="top">
-  <div class="wc-toprow">
-<a href="https://x-peps.com/X-Peps/kratom-portal.html" title="Peptopia" aria-label="Peptopia" style="text-decoration:none;flex:none"><img src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt="Peptopia" style="width:38px;height:38px;border-radius:50%;display:block"></a>
-    <div class="kicker">Independent Customer Research</div>
-    <div class="wc-topbtns"><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index" style="width:38px;height:38px;border-radius:50%;display:block"></button>
-      <button type="button" class="wc-tbtn" id="wcSearchBtn" title="Search strains"><img src="https://x-peps.com/btn-search-holo.png" alt="Search" width="38" height="38"></button><button type="button" class="peptopia-iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" width="38" height="38"><span class="gd-cal-pop" role="tooltip">Built December 2026</span></button>
-      
-      <button type="button" id="wcThemeBtn" class="peptopia-iconbtn peptopia-theme-toggle" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
-      <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="" width="38" height="38"></button>
-    </div>
-  </div>
+  
   <div class="wc-search" id="wcSearch" hidden><input id="wcSearchInput" type="text" placeholder="Search strains..." autocomplete="off" aria-label="Search strains"><div class="wc-sresults" id="wcSearchResults"></div></div>
   <h1>Jaya Kratom</h1>
   <div class="sub">Wild Borneo leaf from ancient trees — every alkaloid number on the record.</div>
