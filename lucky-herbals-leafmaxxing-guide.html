@@ -263,9 +263,16 @@ a.lk-cell{display:flex;align-items:center;justify-content:center;color:#fff;font
 .lk-buybtn-wrap{text-align:center;margin-top:10px}
 @media print{.lk-modal{display:none!important}}
 </style>
+<style id="gd-cal-css">
+.gd-cal{position:relative}
+.gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
+.gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
+@media print{.gd-cal .gd-cal-pop{display:none!important}}
+</style>
 </head><body>
 <div class="wrap">
-<header class="nr-toprow"><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button><button type="button" class="peptopia-iconbtn" id="gdSearch" title="Search this guide" aria-label="Search"><img src="https://x-peps.com/btn-search-holo.png" alt="Search"></button><button type="button" class="peptopia-iconbtn peptopia-theme-toggle" id="gdTheme" title="Toggle dark theme" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button></header>
+<header class="nr-toprow"><button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button><button type="button" class="peptopia-iconbtn" id="gdSearch" title="Search this guide" aria-label="Search"><img src="https://x-peps.com/btn-search-holo.png" alt="Search"></button><button type="button" class="gd-ico gd-cal" title="Guide build date" aria-label="Guide built December 27, 2026" style="position:relative"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" style="width:38px;height:38px;border-radius:50%;display:block"><span class="gd-cal-pop" role="tooltip">Built December 27, 2026</span></button><button type="button" class="peptopia-iconbtn peptopia-theme-toggle" id="gdTheme" title="Toggle dark theme" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button><button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button></header>
 <div class="searchbox" id="searchBox"><div class="searchcard"><button type="button" class="xclose" id="searchClose" aria-label="Close search">✕</button><b style="font-family:Outfit,sans-serif">Search strains</b><input id="searchInput" type="text" placeholder="Type a strain name…" aria-label="Search strains"><div id="searchResults" style="margin-top:8px;font-size:11.4pt"></div></div></div>
 
 <div class="hdr">
@@ -963,4 +970,12 @@ img,svg{max-width:100%}
 @media (max-width:640px){.panels{grid-template-columns:1fr}.tgrid,.steps,.lrow,.notes,.splitgrid{grid-template-columns:1fr;flex-direction:column}table{font-size:12px}.peffects{white-space:normal}.hdr h1{font-size:20.2pt}}
 @media print{@page{size:Letter;margin:9mm 11mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.lcard,.tcard,.panel,.samp,.note{break-inside:avoid}.nr-toprow,.searchbox{display:none!important}}
 </style>
+<script id="gd-cal-js">
+document.querySelectorAll('.gd-cal').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.classList.toggle('open');});
+  b.addEventListener('mouseleave',function(){b.classList.remove('open');});
+  b.addEventListener('blur',function(){b.classList.remove('open');});
+  document.addEventListener('click',function(){b.classList.remove('open');});
+});
+</script>
 </body></html>
