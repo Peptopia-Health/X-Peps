@@ -14,19 +14,28 @@ body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--t1);margin:0;p
 .stage{max-width:400px;margin:0 auto}
 /* ===== Desk card (hub family CSS, final effective values) ===== */
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;box-shadow:var(--sh);position:relative;overflow:hidden;text-decoration:none;color:inherit;width:100%}
-.card-hdr{display:flex;align-items:center;gap:16px;margin-bottom:6px;width:100%}
 .card h2{font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.3;margin:0;color:var(--t1)}
 .card-tag{color:var(--t3);font-size:.8rem;font-weight:600;letter-spacing:.4px;margin:0 0 10px}
-.card-desc{margin:0 0 12px;color:var(--t2);font-size:.95rem}
+.card-desc{margin:0;color:var(--t2);font-size:.95rem}
 .v-wk{--vc:#0284C7;--vcd:#075985;--vcl:#38BDF8}
 .loc-link{color:inherit;text-decoration:none;cursor:pointer}
 .loc-link:hover{text-decoration:underline}
-/* ===== NEW: three-bead row (Dec 31, 2026 design) ===== */
-.bead-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.desk-bead{flex:none;width:43.75px;height:43.75px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#2A2F3A,#0B0D12 62%,#05070A);border:3px solid var(--vc);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 10px 18px rgba(15,23,42,.30);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;text-decoration:none}
-.desk-bead .num{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.12rem;color:var(--vcl);line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.desk-bead img.rev{width:100%;height:100%;display:block;border-radius:50%}
-.vendor-btn{flex:none;width:43.75px;height:43.75px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#2A2F3A,#0B0D12 62%,#05070A);border:3px solid var(--vc);box-shadow:0 0 14px var(--vc),inset 0 0 0 2px rgba(0,0,0,.6),inset 0 -10px 16px rgba(0,0,0,.55),inset 0 10px 14px rgba(255,255,255,.13),0 10px 18px rgba(15,23,42,.30);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+/* ===== NEW: title-line icon group, TOP RIGHT (David, Dec 31, 2026, 4:08 AM) =====
+   Title left, icons pinned right on the same line, >=2 spaces of gap.
+   Icon size = the header printer icon EXACTLY (Rome .peptopia-iconbtn steps):
+   38px desktop, 34px <=640px, 32px <=400px.
+   ONLY the Reviews button is a glass bead; count + website are glyph-only,
+   glyphs max-size, bright neon + holographic (printer = template). */
+.card-hdr{display:flex;align-items:center;width:100%;margin-bottom:6px}
+.card-hdr h2{flex:1 1 auto;min-width:0;margin-right:12px}
+.card-icons{display:flex;align-items:center;gap:8px;flex:none}
+.card-ico{--icsz:38px;width:var(--icsz);height:var(--icsz);flex:none;border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+@media(max-width:640px){.card-ico{--icsz:34px}}
+@media(max-width:400px){.card-ico{--icsz:32px}}
+.card-ico svg{width:100%;height:100%;display:block}
+.card-ico.bead{box-shadow:0 10px 16px rgba(15,23,42,.28),0 3px 5px rgba(15,23,42,.22)}
+.card-ico.bead img{width:100%;height:100%;display:block;border-radius:50%}
+.card-ico.glyph{background:radial-gradient(circle at 50% 45%,rgba(56,189,248,.20),rgba(56,189,248,0) 68%)}
 .caption{max-width:400px;margin:16px auto 0;color:var(--t2);font-size:.85rem;text-align:center}
 </style>
 </head>
@@ -34,16 +43,18 @@ body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--t1);margin:0;p
 <p class="testlabel">TEST PAGE — MOCK-UP FOR APPROVAL · NOT LINKED ANYWHERE</p>
 <div class="stage">
 <a href="https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html" class="card v-wk">
-  <div class="card-hdr"><h2>WestKoast Botanicals</h2></div>
+  <div class="card-hdr">
+    <h2>WestKoast Botanicals</h2>
+    <div class="card-icons">
+      <button type="button" class="card-ico glyph" aria-label="52 strains — jump to the WestKoast Botanicals strain matrix" title="52 strains" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html#matrix'"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="holoNum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5F3FC"/><stop offset=".25" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#38BDF8"/><stop offset=".75" stop-color="#0284C7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><filter id="numGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="800" font-size="74" fill="#0EA5E9" opacity=".55" filter="url(#numGlow)">52</text><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="800" font-size="74" fill="url(#holoNum)">52</text></svg></button>
+      <button type="button" class="card-ico bead" aria-label="Read the full WestKoast Botanicals reviews guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html'"><img src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-neon.png" alt=""></button>
+      <button type="button" class="card-ico glyph" aria-label="Visit WestKoast Botanicals website" title="Visit WestKoast Botanicals" onclick="event.preventDefault();event.stopPropagation();window.open('https://westkoastbotanicals.com/','_blank','noopener')"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="holoWave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".5" stop-color="#0284C7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient><filter id="waveGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><g transform="translate(-0.8 -1.5) scale(3.91)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0EA5E9" stroke-width="3.4" opacity=".45" filter="url(#waveGlow)"><circle cx="17.5" cy="5.8" r="2.1"/><path d="M2 10.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/><path d="M2 15.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/><path d="M2 20.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/></g><g stroke="url(#holoWave)" stroke-width="1.85"><circle cx="17.5" cy="5.8" r="2.1"/><path d="M2 10.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/><path d="M2 15.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/><path d="M2 20.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/></g></g></svg></button>
+    </div>
+  </div>
   <p class="card-tag"><span class="loc-link" role="link" tabindex="0" title="Salem, Oregon — Wikipedia (opens in a new tab)" onclick="event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Salem,_Oregon','_blank','noopener')" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();window.open('https://en.wikipedia.org/wiki/Salem,_Oregon','_blank','noopener')}">Salem, Oregon</span></p>
   <p class="card-desc">Small batches, big paperwork — a 26-report COA library keyed to farmer codes. Home of Red Fuzzy Blanket.</p>
-  <div class="bead-row">
-    <button type="button" class="desk-bead" aria-label="52 strains — jump to the WestKoast Botanicals strain matrix" title="52 strains" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html#matrix'"><span class="num">52</span></button>
-    <button type="button" class="desk-bead" aria-label="Read the full WestKoast Botanicals reviews guide" title="Reviews guide" onclick="event.preventDefault();event.stopPropagation();window.location.href='https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html'"><img class="rev" src="https://x-peps.com/X-Peps/btn-kp-reviews-hub-holo.png" alt=""></button>
-    <button type="button" class="vendor-btn" aria-label="Visit WestKoast Botanicals website" title="Visit WestKoast Botanicals" onclick="event.preventDefault();event.stopPropagation();window.open('https://westkoastbotanicals.com/','_blank','noopener')"><svg class="glyph" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><g transform="translate(14 14) scale(3)" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.8" r="2.1"/><path d="M2 10.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/><path d="M2 15.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/><path d="M2 20.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0 3.4-1.9 4-1.4"/></g></svg></button>
-  </div>
 </a>
 </div>
-<p class="caption">Left bead: strain count (52) — jumps to the strain matrix. Middle bead: the full reviews guide. Right bead: the vendor's own website. “Salem, Oregon” opens its Wikipedia page in a new tab. No empty space under the description — the bead row sits right against it.</p>
+<p class="caption">New layout: the three icons sit at the TOP RIGHT of the card, on the title line — strain count (52, jumps to the strain matrix), the Reviews bead (the full reviews guide), and the vendor-website glyph. Only Reviews keeps the glass bead; the count and website icons are bare neon glyphs, sized up as large as they fit. All three are exactly the header printer icon's size. The bottom of the card closes right up under the description — no empty space. “Salem, Oregon” opens its Wikipedia page in a new tab.</p>
 </body>
 </html>
