@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<title>Kratom Color Map</title>
+<link rel="icon" type="image/png" href="https://x-peps.com/X-Peps/kratom-science-favicon.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/X-Peps/kratom-science-favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--hdr:#c2e2ba;--bg:#e7f4e4;--card:#fff;--t1:#0F172A;--t2:#475569;--t3:#94A3B8;--border:rgba(15,23,42,.1);--pink:#EC4899;--pinkd:#BE185D}
+html.dark{--hdr:#0f172a;--bg:#0B1120;--card:#0f172a;--t1:#F1F5F9;--t2:#CBD5E1;--t3:#64748B;--border:rgba(255,255,255,.12)}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:5px 24px}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.peptopia-logo{width:46px;height:46px;border-radius:50%;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.peptopia-wordmark{display:flex;flex-direction:column;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:var(--t1);line-height:1.15}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--t3)}
+.peptopia-nav{display:flex;align-items:center;gap:1.25rem}
+.peptopia-nav a{font-weight:700;font-size:.8rem;letter-spacing:.12em;color:var(--t2);text-decoration:none}
+.peptopia-nav a:hover{color:var(--pinkd)}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--t2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.peptopia-iconbtn:hover{border-color:var(--pink);color:var(--pinkd)}
+.peptopia-iconbtn svg{width:17px;height:17px}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-logo.logo-light{display:none}
+html.dark .peptopia-logo.logo-light{display:block}
+html.dark .peptopia-logo.logo-dark{display:none}
+main{max-width:860px;margin:0 auto;padding:8px 24px 40px}
+.hero{border-radius:18px;padding:34px 30px;margin:18px 0 26px;color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:1.9rem;line-height:1.25;margin:10px 0 8px;font-weight:800}
+.hero .wk{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.08em}
+.hero .sub{opacity:.92;font-size:1rem;max-width:640px}
+.kt{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--pink);border-radius:12px;padding:20px 24px;margin:24px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.kt h2{font-size:1.05rem;margin-bottom:10px}
+.kt ul{padding-left:20px}
+.kt li{margin:6px 0}
+p.body{margin:16px 0;font-size:1.02rem}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+.stat .n{font-size:1.7rem;font-weight:800;color:var(--pinkd)}
+html.dark .stat .n{color:#F9A8D4}
+.stat .l{font-size:.78rem;color:var(--t2);margin-top:4px}
+.bars{margin:24px 0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px}
+.bars h3{font-size:1rem;margin-bottom:14px}
+.brow{display:flex;align-items:center;gap:10px;margin:9px 0}
+.brow .bl{flex:0 0 130px;font-size:.8rem;color:var(--t2);text-align:right}
+.brow .bt{flex:1;background:rgba(15,23,42,.07);border-radius:8px;height:26px;position:relative;overflow:hidden}
+html.dark .brow .bt{background:rgba(255,255,255,.08)}
+.brow .bf{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:.75rem;font-weight:700;min-width:44px}
+.callout{border-radius:12px;padding:16px 20px;margin:22px 0;font-size:.95rem}
+.bib{margin:34px 0 10px;font-size:.85rem;color:var(--t2)}
+.bib h2{font-size:1rem;color:var(--t1);margin-bottom:8px}
+.bib li{margin:5px 0;list-style:none}
+.bib a{color:var(--pinkd)}
+.peptopia-ftr{border-top:1px solid var(--border);margin-top:40px;padding:22px 24px;text-align:center;font-size:.8rem;color:var(--t3)}
+.peptopia-ftr .ficons{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.peptopia-ftr a{color:var(--t3)}
+.peptopia-ftr a:hover{color:var(--pinkd)}
+.peptopia-ftr svg{width:18px;height:18px;vertical-align:middle}
+.ftr-logo img{width:18px;height:18px;border-radius:50%;filter:grayscale(1);opacity:.55}
+@media print{.peptopia-nav .peptopia-iconbtn,.peptopia-ftr .ficons{display:none!important}body{background:#fff!important}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:640px){.hero h1{font-size:1.45rem}.brow .bl{flex-basis:96px}}
+h1,h2,h3,h4{font-family:"Outfit","DM Sans",sans-serif}
+/* ===== Visual rebuild 2026-10-28: pathways, comparison bars, pull-quote, timeline, highlights ===== */
+.hl{background:#FEF08A;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;border-radius:2px;color:#111827}
+.pathways{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.pw{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden}
+.pw::before{content:'';position:absolute;top:0;left:0;right:0;height:5px}
+.pw-glp::before{background:#06B6D4}.pw-gip::before{background:#A855F7}.pw-amy::before{background:#16A34A}
+.pw h5{font-family:'Outfit',sans-serif;font-size:1.12rem;font-weight:800;margin:2px 0 6px;color:var(--t1)}
+.pw p{font-size:.83rem;line-height:1.45;color:var(--t2);margin:0}
+.pw .pw-src{font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.pw-badge{position:absolute;top:10px;right:10px;background:#16A34A;color:#fff;font-family:'Outfit',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:20px}
+.pw-amy{border-color:rgba(22,163,74,.45);box-shadow:0 4px 18px rgba(22,163,74,.15)}
+.pathways-cap{text-align:center;font-size:.85rem;color:var(--t2);margin:0 0 6px}
+.vsbars{margin:18px 0 4px;display:flex;flex-direction:column;gap:9px}
+.vs-group{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin-top:8px}
+.vs-row{display:flex;align-items:center;gap:10px;font-size:.84rem}
+.vs-lbl{flex:0 0 178px;color:var(--t2);font-weight:600}
+.vs-track{flex:1;height:14px;background:rgba(100,116,139,.18);border-radius:7px;overflow:hidden}
+.vs-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#7C3AED,#A855F7)}
+.vs-fill.alt{background:#64748B}
+.vs-val{flex:0 0 58px;font-family:'Outfit',sans-serif;font-weight:800;color:var(--t1)}
+.pullquote{margin:24px 0;padding:20px 24px;border-left:5px solid #A855F7;background:rgba(168,85,247,.10);border-radius:0 14px 14px 0}
+.pullquote .pq-text{font-size:1.38rem;font-style:italic;font-weight:600;line-height:1.4;color:#555}
+html.dark .pullquote .pq-text{color:#E9D5FF}
+.pullquote .pq-attr{margin-top:8px;font-size:.8rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);font-style:normal}
+.timeline{display:flex;margin:22px 0 6px;gap:0}
+.tl-stop{flex:1;text-align:center;position:relative;padding:20px 8px 0}
+.tl-stop::before{content:'';position:absolute;top:7px;left:0;right:0;height:2px;background:rgba(168,85,247,.35)}
+.tl-stop::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#7C3AED;border:3px solid var(--bg)}
+.tl-date{font-family:'Outfit',sans-serif;font-weight:800;font-size:.92rem;color:#7C3AED}
+html.dark .tl-date{color:#C084FC}
+.tl-txt{font-size:.8rem;color:var(--t2);line-height:1.4;margin-top:3px}
+.ftr-email-line{text-align:center;margin:4px 0 10px}
+@media(max-width:640px){.vs-lbl{flex-basis:118px;font-size:.74rem}.timeline{flex-direction:column;gap:14px}.tl-stop{padding-top:16px}}
+</style>
+<style>
+.hero{padding:14px 30px}
+.date-bubble{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 20px;margin:16px 0 8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.date-bubble .l1{font-weight:800;letter-spacing:.05em;font-size:.95rem}
+.date-bubble .l2{color:var(--t2);font-size:.85rem}
+.sec{font-size:1.3rem;margin:30px 0 8px}
+.chart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:20px 0}
+.chart h4{font-size:.95rem;margin-bottom:10px}
+.note{font-size:.8rem;color:var(--t3);margin-top:8px}
+.callout{background:rgba(15,23,42,.045);border:1px solid var(--border)}
+html.dark .callout{background:rgba(255,255,255,.05)}
+.callout h4{margin-bottom:8px}
+.ticks{padding-left:20px}
+.ticks li{margin:6px 0}
+.pw-gcg{border-color:rgba(249,115,22,.45)}
+.pw-gcg::before{background:#F97316}
+</style>
+
+<style id="kratom-science-custom">
+/* ===== Kratom Science guide — page components (accent: leaf green) ===== */
+.peptopia-hdr{max-width:860px!important}
+:root{--acc:#177245;--acc2:#35A05C;--accsoft:rgba(23,114,69,.08)}
+html.dark{--hdr:#0f172a;--acc:#4ADE80;--acc2:#4ADE80;--accsoft:rgba(74,222,128,.10)}
+.hero-line{font-weight:600;white-space:nowrap;font-size:clamp(.6rem,2.95vw,1.12rem);max-width:100%;opacity:.95}
+@media(max-width:640px){.hero-line{white-space:normal}}
+.hero .wk{background:rgba(255,255,255,.22)}
+.sec{color:var(--t1)}
+.sec .secsub{display:block;font-size:.92rem;font-weight:500;color:var(--t2);margin-top:2px;font-family:"DM Sans",sans-serif}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.fstep{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 14px 12px;text-align:center;position:relative;overflow:hidden}
+.fstep::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--acc)}
+.fstep .fi{font-size:1.7rem;display:block;margin-bottom:4px}
+.fstep h5{font-family:'Outfit',sans-serif;font-size:1.02rem;font-weight:800;margin:2px 0 6px;color:var(--t1)}
+.fstep p{font-size:.83rem;line-height:1.45;color:var(--t2);margin:0}
+.fstep .farr{position:absolute;top:44%;right:-11px;font-size:1rem;color:var(--acc);z-index:2;font-weight:800}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}
+.person{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden}
+.person::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--acc)}
+.person .pi{font-size:2rem;display:block;margin-bottom:2px}
+.person h5{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:800;margin:2px 0 2px;color:var(--t1)}
+.person .pa{font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+html.dark .person .pa{color:var(--acc)}
+.person p{font-size:.83rem;line-height:1.45;color:var(--t2);margin:0}
+.vennwrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px;margin:24px 0;text-align:center}
+.vennwrap h4{font-size:1rem;margin-bottom:6px}
+.vennwrap svg{max-width:520px;width:100%}
+.venncap{font-size:.85rem;color:var(--t2);margin-top:8px;text-align:left}
+html.dark .vennwrap svg text{fill:#E2E8F0}
+html.dark .vennwrap svg circle:first-of-type{fill:rgba(74,222,128,.22)}
+html.dark .vennwrap svg circle:last-of-type{fill:rgba(244,114,182,.20)}
+.riskgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+details.bib-drop{margin:34px 0 10px;font-size:.85rem;color:var(--t2)}
+details.bib-drop summary{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:800;color:var(--t1);cursor:pointer;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:12px;list-style:none}
+details.bib-drop summary::-webkit-details-marker{display:none}
+details.bib-drop summary::after{content:'▾';float:right;color:var(--acc)}
+details.bib-drop[open ] summary::after{content:'▴'}
+details.bib-drop .biblist{padding:12px 18px 4px}
+details.bib-drop li{margin:6px 0;list-style:none}
+details.bib-drop a{color:var(--acc)}
+html.dark details.bib-drop a{color:var(--acc)}
+@media print{details.bib-drop .biblist{display:block!important}}
+.stat .n{color:var(--acc)}
+html.dark .stat .n{color:var(--acc)}
+.kt{border-left-color:var(--acc)}
+.tl-date{color:var(--acc)}
+html.dark .tl-date{color:var(--acc)}
+.pullquote{border-left-color:var(--acc);background:var(--accsoft)}
+html.dark .pq-text{color:#D1FAE5}
+.tl-stop::before{background:rgba(23,114,69,.35)}
+.tl-stop::after{background:var(--acc)}
+.qgrid{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 8px}
+@media(min-width:641px){.qgrid{grid-template-columns:1fr 1fr}}
+.qcard{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--acc);border-radius:12px;padding:14px 18px}
+.qcard h5{font-family:'Outfit',sans-serif;font-size:.98rem;font-weight:800;margin-bottom:4px;color:var(--t1)}
+.qcard p{font-size:.86rem;line-height:1.5;color:var(--t2);margin:0}
+</style>
+
+<style id="banner-standard-css">
+/* ===== PEPTOPIA BANNER STANDARD v2 (approved Nov 11, 2026): this exact header goes on every page that carries the banner. Logo pair IMG_3345 (dark circle) on LIGHT theme / IMG_3346 (light circle) on DARK theme, both always in the markup. HOME + PHARMA are raised pill buttons, one shared width (the PHARMA pill). Print circle sits LEFT of the theme circle; printer icon magenta, moon + sun icons yellow, icons fill their circles. Both circles are shiny black like the logo disc, lit the SAME way as the logo: the light falls from the UPPER LEFT as a soft diagonal window reflection with two faint pane streaks - never a bright centered dome on top; in dark theme the print circle takes a magenta ring and the theme circle a yellow ring. */
+.peptopia-nav{gap:.55rem}
+.peptopia-nav>a.hdrbtn{width:80px;flex:none}
+a.hdrbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 0;text-decoration:none;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -4px 7px rgba(0,0,0,.34),0 9px 18px rgba(15,23,42,.38),0 2px 4px rgba(15,23,42,.35);transition:filter .2s,transform .05s}
+a.hdrbtn:hover{filter:brightness(1.12)}
+a.hdrbtn:active{transform:translateY(2px)}
+a.hdrbtn.b-purple{background:linear-gradient(135deg,#7E22CE,#9333EA);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+a.hdrbtn.b-emerald{background:linear-gradient(135deg,#059669,#10B981);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+a.hdrbtn.b-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;}
+.peptopia-iconbtn:active{transform:translateY(2px)}
+.peptopia-theme-toggle .pp-sun{display:none}
+html.dark .peptopia-theme-toggle .pp-sun{display:block}
+html.dark .peptopia-theme-toggle .pp-moon{display:none}
+.peptopia-logo.logo-light{display:none}
+html.dark .peptopia-logo.logo-light{display:block}
+html.dark .peptopia-logo.logo-dark{display:none}
+@media print{.peptopia-nav .peptopia-iconbtn{display:none!important}}
+</style>
+<style id="hdr-fit-css">
+@media(max-width:640px){.peptopia-hdr{padding:5px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
+@media(max-width:400px){.peptopia-hdr{padding:5px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-nav>a.hdrbtn{width:74px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
+</style>
+<meta property="og:title" content="Kratom Color Map">
+<meta property="og:description" content="129 kratom strains placed on two dimensions by their published review scores: color sets the base feel, the batch sets the speed.">
+<meta property="og:image" content="https://x-peps.com/X-Peps/og-kratom-color-map-ogc.png">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/X-Peps/og-kratom-color-map-ogc.png">
+<style id="gd-cal-css">
+.gd-cal{position:relative}
+.gd-cal .gd-cal-pop{position:absolute;top:calc(100% + 8px);right:0;transform:translateY(4px);background:#22402a;color:#fff;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:80;box-shadow:0 6px 18px rgba(20,40,20,.28)}
+.gd-cal .gd-cal-pop::before{content:"";position:absolute;top:-5px;right:15px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.gd-cal:hover .gd-cal-pop,.gd-cal:focus-visible .gd-cal-pop,.gd-cal.open .gd-cal-pop{opacity:1;transform:translateY(0)}
+@media print{.gd-cal .gd-cal-pop{display:none!important}}
+</style>
+<style>
+/* Dec 31, 2026 — UNIVERSAL HEADER ICON RULE (David): every icon in a header renders at exactly
+   the size of that page's Peptopia brand icon, at every breakpoint. The brand icon is never resized. */
+.peptopia-hdr .peptopia-iconbtn{width:46px !important;height:46px !important}
+.peptopia-hdr .peptopia-iconbtn img{width:46px !important;height:46px !important;max-width:none !important}
+.peptopia-hdr .gd-strip img{width:46px !important;height:46px !important}
+@media(max-width:640px){
+.peptopia-hdr .peptopia-iconbtn{width:38px !important;height:38px !important}
+.peptopia-hdr .peptopia-iconbtn img{width:38px !important;height:38px !important;max-width:none !important}
+.peptopia-hdr .gd-strip img{width:38px !important;height:38px !important}
+}
+@media(max-width:400px){
+.peptopia-hdr .peptopia-iconbtn{width:34px !important;height:34px !important}
+.peptopia-hdr .peptopia-iconbtn img{width:34px !important;height:34px !important;max-width:none !important}
+.peptopia-hdr .gd-strip img{width:34px !important;height:34px !important}
+}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/X-Peps/kratom-portal.html">
+<img class="peptopia-logo logo-dark" src="https://x-peps.com/X-Peps/kratom-science-favicon.png" alt="Peptopia Health &amp; Wellness"><img class="peptopia-logo logo-light" src="https://x-peps.com/logo-runner-only.png" alt="Peptopia Health &amp; Wellness">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">HEALTH &amp; WELLNESS</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+<a class="btn hdrbtn b-purple" href="https://x-peps.com/X-Peps/kratom-portal.html">HOME</a>
+<a class="btn hdrbtn b-emerald" href="https://x-peps.com/email/">PHARMA</a>
+<button type="button" class="peptopia-iconbtn gd-cal" title="Guide build date" aria-label="Guide built December 23, 2026"><img src="https://x-peps.com/btn-calendar-holo.png" alt="" style="width:38px;height:38px;border-radius:50%;display:block"><span class="gd-cal-pop" role="tooltip">Built December 23, 2026</span></button> <button type="button" class="peptopia-iconbtn hdr-print" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/X-Peps/btn-moon-holo.png?v=3" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/X-Peps/btn-sun-holo.png?v=3" alt="Light theme"></button>
+</nav>
+</header>
+<main id="top">
+<section class="hero" style="background:linear-gradient(135deg,#3a4152,#5b6474 55%,#8a93a3)">
+<span class="wk">KRATOM · COLOR &amp; EFFECT</span>
+<h1>The Kratom Color Map</h1>
+<p class="hero-line">129 strains on two dimensions — color sets the base feel, the batch sets the speed.</p>
+</section>
+
+<section class="card">
+<img src="https://x-peps.com/X-Peps/kratom-color-map-hd.png" alt="Scatter map of 129 kratom strains by color, speed, and character" style="width:100%;height:auto;border-radius:10px">
+<p style="margin-top:10px">Color is not just fast or slow. Each color has its own basic feel — its ground on this map. White sits low: clean lift. Red sits high: warm and heavy. Green holds the middle. Gold leans warm. Inside its color, every strain still spreads left to right, sedating to stimulating. That spread is the batch — how that one strain plays. So a slow white is not a slow red. They can sit at the same speed and still feel different, because the color under them is different. Two dimensions: the color sets the base feel, and the batch decides how that feel plays out.</p>
+</section>
+
+<h2>How the places are figured</h2>
+<div class="card">
+<p>Every strain on the map carries published review scores for six effects: Energy, Focus, Mood, Comfort, Calm, and Sleep, each scored 0 to 5 in the strain review guides. Two sums turn those scores into a place on the map:</p>
+<p><b>Speed (left–right)</b> = Energy minus Sleep. A strain lands right when its energy score beats its sleep score, and left when sleep wins.</p>
+<p><b>Character (bottom–top)</b> = Comfort + Calm + Sleep, minus Energy + Focus + Mood. A strain lands high when the warm, heavy side of its scores outweighs the clean-lift side.</p>
+<p>No strain is placed by name, color, or reputation — only by its scores. Blends are drawn as diamonds: a blend mixes colors, so it carries no single color's ground. Strains whose published scores cover only part of the six effects are left off the map rather than placed on partial numbers.</p>
+</div>
+
+<h2>The four grounds, by the numbers</h2>
+<div class="card">
+<p><b>White</b> — 21 strains. Average speed +2.6, average character -4.2. The clean-lift ground: energy, focus, and mood run ahead of comfort and sleep in nearly every white reviewed.</p>
+<p><b>Green</b> — 47 strains. Average speed +1.7, average character -2.5. The middle ground, and the widest: greens spread across more of the map than any other color, from near-sedating to fast.</p>
+<p><b>Red</b> — 29 strains. Average speed -0.9, average character +2.1. The warm, heavy ground: comfort, calm, and sleep dominate the scores, and reds hold the slowest places on the map.</p>
+<p><b>Gold / Yellow</b> — 14 strains. Average speed -0.5, average character +0.9. Warm-leaning and slow-to-middle on speed — closer to red's ground than to white's, with a lighter touch.</p>
+<p><b>Blends</b> — 18 strains. A blend's place depends on what went into it; the diamonds scatter across the middle of the map, between the grounds they mix.</p>
+</div>
+
+<h2>Take the map with you</h2>
+<div class="card">
+<p><a href="https://x-peps.com/X-Peps/kratom-color-map.pdf"><b>Download the landscape PDF</b></a> — the full map on one horizontal page, made for printing.</p>
+<p><a href="https://x-peps.com/X-Peps/kratom-color-map-hd.png"><b>Open the high-resolution image</b></a> — every strain label readable at full size.</p>
+</div>
+</main>
+<footer class="peptopia-ftr">
+<div>Peptopia Health, LLC</div>
+<div class="ficons">
+<a class="ftr-logo" href="https://x-peps.com/" title="Home" aria-label="Home"><img src="https://x-peps.com/logo-runner-only.png" alt="Peptopia Health &amp; Wellness"></a>
+</div>
+</footer>
+<script>
+function toggleTheme(){document.documentElement.classList.toggle('dark');return false}
+</script>
+
+<!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
+<!-- ===== FLOATING TRIO — STANDARD (Dec 7, 2026, §67) ===== -->
+<style id="pgt-trio-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+.pgt-pop{position:fixed;inset:0;background:rgba(10,20,14,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card{background:#16241b;color:#e8f2ea}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+@media print{.pgt-stack,.pgt-pop{display:none !important}}
+</style>
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  var ret=document.getElementById('pgtReturn'), up=document.getElementById('pgtUp'),
+      pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), pos=null, built=false;
+  if(!ret||!up||!pop) return;
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; }
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null) window.scrollTo({top:pos,behavior:'smooth'}); });
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  function build(){
+    if(built) return; built=true;
+    var seen={}, items=[];
+    var links=document.querySelectorAll('.index ol a[href^="#"]');
+    for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
+    if(!items.length) collect(document.querySelectorAll('h2'));
+    if(!items.length) collect(document.querySelectorAll('h1, h3'));
+    for(var k=0;k<items.length;k++){
+      if(!items[k].text) continue;
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.setAttribute('href',items[k].href); a.textContent=items[k].text;
+      a.addEventListener('click',function(){ pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    }
+    function collect(hs){
+      for(var j=0;j<hs.length;j++){
+        var hd=hs[j];
+        if(hd.closest&&(hd.closest('#pgtPop')||hd.closest('.idxpop'))) continue;
+        var id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        if(!id){
+          var slug=txt.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+          if(!slug) continue;
+          var base=slug, n=2;
+          while(seen['#'+slug]||document.getElementById(slug)){ slug=base+'-'+(n++); }
+          hd.id=slug; id=slug;
+        }
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
+        if(items.length>=40) break;
+      }
+    }
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(ev){ if(ev.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
+})();
+</script>
+<!-- ===== /FLOATING TRIO ===== -->
+
+<style id="glp-news-2026-11-02-outcomes-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in <head> */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
+<script id="gd-cal-js">
+document.querySelectorAll('.gd-cal').forEach(function(b){
+  b.addEventListener('click',function(e){e.stopPropagation();b.classList.toggle('open');});
+  b.addEventListener('mouseleave',function(){b.classList.remove('open');});
+  b.addEventListener('blur',function(){b.classList.remove('open');});
+  document.addEventListener('click',function(){b.classList.remove('open');});
+});
+</script>
+</body>
+</html>
