@@ -11,11 +11,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#F4F6FA;--card:#fff;--t1:#0F172A;--t2:#475569;--t3:#94A3B8;--border:rgba(15,23,42,.1);--purple:#7C3AED;--indigo:#4F46E5;--pink:#EC4899;--sh:0 2px 12px rgba(15,23,42,.06);--sh-h:0 8px 28px rgba(15,23,42,.12)}
 html.dark{--bg:#0B1120;--card:#111a2e;--t1:#F1F5F9;--t2:#94A3B8;--t3:#64748B;--border:rgba(255,255,255,.08);--sh:0 2px 12px rgba(0,0,0,.3);--sh-h:0 8px 28px rgba(0,0,0,.5)}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
 .hero{text-align:center;padding:56px 24px 32px;max-width:800px;margin:0 auto}
 .hero h1{font-size:2.4rem;font-weight:800;margin-bottom:12px}
 .hero h1 .grad{background:linear-gradient(135deg,var(--purple),var(--indigo));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--t2);font-size:1.05rem;max-width:600px;margin:0 auto}
+.hero p{color:var(--t2);font-size:var(--fs-body);max-width:600px;margin:0 auto}
 .section{max-width:1200px;margin:0 auto;padding:24px;width:100%}
 .section-title{font-size:1.4rem;font-weight:800;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--border)}
 .grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
@@ -32,9 +32,9 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .ac-teal .btn{background:linear-gradient(135deg,#0D9488,#0E7490)}
 .card h2{font-size:1.25rem;font-weight:800;margin:0}
 .card-tag{font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
-.card p{font-size:.9rem;color:var(--t2);line-height:1.55;margin-bottom:12px;flex:1}
-.tile-week{font-size:.72rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--purple),var(--indigo));padding:10px 20px;border-radius:24px;text-decoration:none}
+.card p{font-size:var(--fs-body);color:var(--t2);line-height:1.55;margin-bottom:12px;flex:1}
+.tile-week{font-size:var(--fs-small);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-small);font-weight:700;color:#fff;background:linear-gradient(135deg,var(--purple),var(--indigo));padding:10px 20px;border-radius:24px;text-decoration:none}
 .card:hover .btn{filter:brightness(1.1)}
 @media(max-width:768px){.hero h1{font-size:1.8rem}.card{flex:1 1 100%;max-width:100%}}
 @media print{.peptopia-hdr nav,.peptopia-theme-toggle,.btn{display:none!important}.card{break-inside:avoid;box-shadow:none}}
@@ -57,7 +57,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 var(--fs-small)/1.55 'DM Sans',sans-serif;color:#64748b}
 html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
 .peptopia-ftr .peptopia-ftr-icons{display:flex;gap:16px;justify-content:center;margin-top:10px}
 .peptopia-ftr .peptopia-ftr-icons a{color:#64748b;display:inline-flex}
@@ -94,7 +94,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 var(--fs-small)/1.55 'DM Sans',sans-serif;color:#64748b}
 html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
 .peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
 .peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
@@ -130,7 +130,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 var(--fs-small)/1.55 'DM Sans',sans-serif;color:#64748b}
 html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
 .peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
 .peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
@@ -166,7 +166,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 var(--fs-small)/1.55 'DM Sans',sans-serif;color:#64748b}
 html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
 .peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
 .peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
@@ -203,7 +203,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 var(--fs-small)/1.55 'DM Sans',sans-serif;color:#64748b}
 html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
 .peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
 .peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
@@ -244,7 +244,7 @@ html.dark .peptopia-iconbtn{background:rgba(255,255,255,.06);border-color:rgba(2
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon{display:none}
-.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 .8rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#64748b}
+.peptopia-ftr{border-top:1px solid rgba(15,23,42,.08);margin-top:48px;padding:22px 24px;text-align:center;font:500 var(--fs-small)/1.55 'DM Sans',sans-serif;color:#64748b}
 html.dark .peptopia-ftr{border-color:rgba(255,255,255,.08);color:#94a3b8}
 .peptopia-ftr .ftr-email-line{text-align:center;margin:6px 0}
 .peptopia-ftr .ftr-email-line a{color:#64748b;text-decoration:none}
@@ -288,7 +288,13 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 </style>
 <meta property="og:image" content="https://x-peps.com/X-Peps/og-health-psychology.jpg">
 <meta property="og:image:height" content="153">
-<meta property="og:image:width" content="888"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-guides-banner.png"></head>
+<meta property="og:image:width" content="888"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-guides-banner.png">
+<style>
+/* ===== MH PORTAL STANDARD (David, Jan 1, 2027): whole-card links, no in-card
+   buttons (same treatment as the Mental Health index); card tag = small print. */
+.card p.card-tag{font-size:var(--fs-small)}
+</style>
+</head>
 <body>
 <header class="peptopia-hdr">
 <a class="peptopia-brand" href="https://x-peps.com/mental-health/">
@@ -315,7 +321,7 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <section class="section">
 <h2 class="section-title">Study Guides</h2>
 <div class="grid center">
-<a href="dissociative-fugue-guide.html" class="card ac-purple">
+<a href="dissociative-fugue-guide.html" class="card ac-purple" target="_blank" rel="noopener">
 <div class="card-hdr">
 <div class="card-ico">🧠</div>
 <h2>Dissociative Fugue</h2>
@@ -323,9 +329,8 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <p class="card-tag">Dissociative Disorders • DSM-5-TR 300.13</p>
 <p>Sudden, unexpected travel with inability to recall one's past — covering diagnostic criteria, the trauma link, differential diagnosis, bipolar comorbidity, treatment, and inpatient nursing care.</p>
 <div class="tile-week">Study Guide</div>
-<span class="btn">Open Guide →</span>
 </a>
-<a href="dissociative-identity-disorder-guide.html" class="card ac-purple">
+<a href="dissociative-identity-disorder-guide.html" class="card ac-purple" target="_blank" rel="noopener">
 <div class="card-hdr">
 <div class="card-ico">🧩</div>
 <h2>Dissociative Identity Disorder</h2>
@@ -333,9 +338,8 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <p class="card-tag">Dissociative Disorders • DSM-5-TR 300.14</p>
 <p>Two or more distinct identity states with amnesic gaps — covering the trauma model, alter systems, phase-oriented treatment per ISSTD guidelines, famous cases, and inpatient nursing care.</p>
 <div class="tile-week">Study Guide</div>
-<span class="btn">Open Guide →</span>
 </a>
-<a href="tsh-mental-health-nursing-guide.html" class="card ac-purple">
+<a href="tsh-mental-health-nursing-guide.html" class="card ac-purple" target="_blank" rel="noopener">
 <div class="card-hdr">
 <div class="card-ico">🦋</div>
 <h2>TSH &amp; Mental Health</h2>
@@ -343,7 +347,6 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <p class="card-tag">Endocrine • Thyroid &amp; Psychiatric Nursing</p>
 <p>TSH level by level — normal results, the tests that get you there, and what a TSH of 15 through 100+ does to mood, cognition, and psychosis risk. Lithium, postpartum thyroiditis, and both thyroid emergencies included.</p>
 <div class="tile-week">Study Guide</div>
-<span class="btn">Open Guide →</span>
 </a>
 </div>
 </section>
@@ -380,7 +383,7 @@ body .peptopia-hdr{width:100%;max-width:1200px}
 html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
 .pgt-card ol{margin:0;padding-left:22px}
-.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card li{margin:7px 0;font-size:var(--fs-body)}
 .pgt-card a{color:inherit;text-decoration:none;font-weight:600}
 .pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
 .pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
